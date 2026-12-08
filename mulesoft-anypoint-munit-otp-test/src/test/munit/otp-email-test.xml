@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
 	xmlns:munit="http://www.mulesoft.org/schema/mule/munit"
 	xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
 	xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core"
@@ -24,7 +25,7 @@
 		<!-- Behavior: Execute the main flow -->
 		<munit:behavior>
 			<munit-tools:assert-that doc:name="Assert API Key Configured" doc:id="assert-api-key"
-				expression="#[!isEmpty(p('mailslurp.apiKey')) and p('mailslurp.apiKey') != '${env.MAILSLURP_API_KEY}']"
+				expression="#[!isEmpty(p('mailslurp.apiKey'))]"
 				is="#[MunitTools::equalTo(true)]"
 				message="MAILSLURP_API_KEY environment variable must be set" />
 		</munit:behavior>

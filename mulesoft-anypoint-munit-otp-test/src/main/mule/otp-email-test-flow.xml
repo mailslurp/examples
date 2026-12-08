@@ -103,7 +103,7 @@ payload.emailAddress]]></ee:set-variable>
 		</http:request>
 
 		<logger level="INFO" doc:name="Log Email Received" doc:id="log-email-received" 
-			message='#["Email received with subject: " ++ payload.subject default "unknown"]' />
+			message='#["Verification message received"]' />
 
 		<!-- Step 4: Extract 6-digit OTP from email body using DataWeave regex -->
 		<ee:transform doc:name="Extract OTP Code" doc:id="extract-otp">
@@ -133,7 +133,7 @@ if (sizeOf(codeMatch) > 0) codeMatch[0][1] else null]]></ee:set-variable>
 		</ee:transform>
 
 		<logger level="INFO" doc:name="Log OTP Extracted" doc:id="log-otp" 
-			message='#["Extracted OTP code: " ++ (vars.otpCode default "NOT FOUND")]' />
+			message='#["OTP extraction finished"]' />
 
 		<!-- Validate OTP was found -->
 		<choice doc:name="Validate OTP" doc:id="validate-otp">

@@ -156,6 +156,12 @@
 
 	<pluginRepositories>
 		<pluginRepository>
+			<id>MuleRepository</id>
+			<name>MuleSoft Enterprise runtime</name>
+			<url>https://repository.mulesoft.org/nexus-ee/content/repositories/releases-ee/</url>
+			<snapshots><enabled>false</enabled></snapshots>
+		</pluginRepository>
+		<pluginRepository>
 			<id>mulesoft-releases</id>
 			<name>MuleSoft Releases Repository</name>
 			<layout>default</layout>

@@ -42,7 +42,7 @@ test_maven: check-env ## Run Maven tests
 .PHONY: test_munit
 test_munit: check-env ## Run MUnit tests specifically
 	@echo "Running MUnit tests..."
-	$(MVN) test -DskipTests=true -Dmunit.test=*
+	$(MVN) test
 
 .PHONY: test_verbose
 test_verbose: check-env ## Run tests with verbose output

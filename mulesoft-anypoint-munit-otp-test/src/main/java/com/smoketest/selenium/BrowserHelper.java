@@ -112,7 +112,7 @@ public class BrowserHelper {
      * @return true if login successful and welcome message found
      */
     public boolean enterCodeAndLogin(String code, String emailAddress, String password) {
-        logger.info("Entering OTP code: {}", code);
+        logger.info("Entering the verification code");
         
         try {
             // Enter verification code

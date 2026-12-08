@@ -58,8 +58,8 @@ This project demonstrates **idiomatic MuleSoft development** for OTP email verif
 
 ## Prerequisites
 
-- Java 8 or higher
-- Maven 3.6+
+- OpenJDK 17 and Maven 3.9.9
+- Access to the MuleSoft Enterprise Maven repository for the embedded 4.9 runtime. Configure your Maven settings with the server ID `MuleRepository` using the [MUnit repository instructions](https://docs.mulesoft.com/munit/latest/munit-maven-plugin).
 - Google Chrome browser installed
 - MailSlurp API key (free at https://app.mailslurp.com)
 
