@@ -1,6 +1,8 @@
-# Copy to .github/workflows/email-tests.yml and add MAILSLURP_API_KEY as a repository secret.
+# Copy into .github/workflows/ in a repository containing the starter at its root.
 name: Email tests
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   playwright:
     runs-on: ubuntu-latest
@@ -11,6 +13,10 @@ jobs:
           node-version: 22
       - run: npm ci
       - run: npx playwright install --with-deps chromium
-      - run: npx playwright test
+      - name: Open the sign-in form
+        run: npx playwright test tests/seed.spec.ts --trace=off
+      - name: Verify real email on the default branch
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+        run: npx playwright test --trace=off
         env:
           MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY }}

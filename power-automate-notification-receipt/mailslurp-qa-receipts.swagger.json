@@ -1,0 +1,128 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "MailSlurp QA receipts",
+    "description": "Create an expiring test inbox and wait for the notification delivered to it.",
+    "version": "1.0"
+  },
+  "host": "api.mailslurp.com",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "apiKey": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "x-api-key"
+    }
+  },
+  "security": [
+    {
+      "apiKey": []
+    }
+  ],
+  "paths": {
+    "/inboxes": {
+      "post": {
+        "operationId": "CreateReceiptInbox",
+        "summary": "Create an expiring test inbox",
+        "description": "Create a fresh inbox for a single QA run. Choose a lifetime long enough for the entire flow.",
+        "parameters": [
+          {
+            "name": "expiresIn",
+            "in": "query",
+            "description": "Inbox lifetime in milliseconds.",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "default": 600000,
+            "minimum": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "emailAddress": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/waitForLatestEmail": {
+      "get": {
+        "operationId": "WaitForNotification",
+        "summary": "Wait for a notification",
+        "description": "Wait in this run\u2019s inbox and check the returned recipient and subject in the flow.",
+        "parameters": [
+          {
+            "name": "inboxId",
+            "in": "query",
+            "description": "ID returned by Create an expiring test inbox.",
+            "required": true,
+            "type": "string",
+            "format": "uuid"
+          },
+          {
+            "name": "timeout",
+            "in": "query",
+            "description": "Maximum wait in milliseconds.",
+            "required": true,
+            "type": "integer",
+            "format": "int64",
+            "default": 60000,
+            "minimum": 1
+          },
+          {
+            "name": "since",
+            "in": "query",
+            "description": "UTC time recorded before triggering the notification.",
+            "required": true,
+            "type": "string",
+            "format": "date-time"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "to": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "subject": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

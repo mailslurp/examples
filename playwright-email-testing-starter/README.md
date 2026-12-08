@@ -41,3 +41,11 @@ The free plan includes 100 temporary inboxes and 250 received emails a month, wh
 - Playwright guide: https://www.mailslurp.com/docs/playwright/
 - Waiting for emails, timeouts and matching: https://www.mailslurp.com/docs/wait-for/
 - Cypress version of these tests: [../cypress-email-testing-starter](../cypress-email-testing-starter)
+
+## Use Playwright Test Agents with a real inbox
+
+The [seed](tests/seed.spec.ts) opens the sign-in form. The [test plan](specs/email-sign-in.md) explains what to observe in the mailbox and what the browser should show afterwards. The [reviewed spec](tests/email-in-a-fresh-browser.spec.ts) follows the email link in a second, clean browser context. This demo allows a different browser to open the link. Adapt that expectation for an app that binds sign-in to the original browser.
+
+To initialize Playwright's agent definitions for your editor, run `npx playwright init-agents --loop=codex --project=chromium` in this directory (other supported loops are listed in `--help`). Keep the checked-in seed. Ask the generator to use the plan, import `test` and `expect` from `./fixtures`, and verify the final dashboard. Review its output before committing.
+
+To run the reviewed test using your own QA key, use `npx playwright test tests/email-in-a-fresh-browser.spec.ts --trace=off`. CI runs the TypeScript test directly. Authentication traces and reports can contain sign-in URLs, so keep them private.
