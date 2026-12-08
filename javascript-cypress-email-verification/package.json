@@ -1,0 +1,12 @@
+{
+  "name": "javascript-cypress-email-verification",
+  "private": true,
+  "description": "Test sign-up email verification in Cypress with a real MailSlurp inbox",
+  "scripts": {
+    "test": "cypress run"
+  },
+  "devDependencies": {
+    "cypress": "16.5.0",
+    "mailslurp-client": "17.6.0"
+  }
+}

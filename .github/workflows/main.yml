@@ -27,6 +27,7 @@ jobs:
         directory:
           - 'javascript-cypress-js'
           - 'javascript-cypress-mailslurp-plugin'
+          - 'javascript-cypress-email-verification'
           - 'python-device-render'
     steps:
     - uses: actions/checkout@v2
