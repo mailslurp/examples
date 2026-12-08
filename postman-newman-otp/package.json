@@ -1,0 +1,17 @@
+{
+  "name": "postman-newman-otp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman collection that tests email OTP sign-up, password reset, SMS codes and TOTP with MailSlurp, run in Newman",
+  "scripts": {
+    "test": "newman run mailslurp-otp.postman_collection.json --folder \"Email sign-up and password reset\" --folder \"TOTP authenticator\" --env-var apiKey=$MAILSLURP_API_KEY --timeout-request 75000 --reporters cli,htmlextra --reporter-htmlextra-skipHeaders x-api-key --reporter-htmlextra-export newman/report.html",
+    "test:sms": "newman run mailslurp-otp.postman_collection.json --folder \"SMS sign-up\" --env-var apiKey=$MAILSLURP_API_KEY --env-var phoneId=$MAILSLURP_PHONE_ID --timeout-request 75000 --reporters cli,htmlextra --reporter-htmlextra-skipHeaders x-api-key --reporter-htmlextra-export newman/report-sms.html"
+  },
+  "devDependencies": {
+    "newman": "6.2.3",
+    "newman-reporter-htmlextra": "1.23.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

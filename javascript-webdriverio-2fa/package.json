@@ -1,0 +1,24 @@
+{
+  "name": "javascript-webdriverio-2fa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node app/server.js",
+    "test": "wdio run ./wdio.conf.js",
+    "test:email": "wdio run ./wdio.conf.js --spec test/specs/email-2fa.e2e.js",
+    "test:sms": "wdio run ./wdio.conf.js --spec test/specs/sms-2fa.e2e.js",
+    "test:totp": "wdio run ./wdio.conf.js --spec test/specs/totp-2fa.e2e.js"
+  },
+  "devDependencies": {
+    "@wdio/cli": "10.2.0",
+    "@wdio/local-runner": "10.2.0",
+    "@wdio/mocha-framework": "10.2.0",
+    "@wdio/spec-reporter": "10.2.0",
+    "mailslurp-client": "17.6.0",
+    "otplib": "13.6.0"
+  }
+}

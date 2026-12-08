@@ -1,0 +1,19 @@
+{
+  "name": "javascript-cucumber-playwright-otp",
+  "private": true,
+  "description": "Cucumber scenarios that test email and SMS one-time codes with Playwright and MailSlurp",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "cucumber-js",
+    "test:email": "cucumber-js --tags @email",
+    "test:sms": "cucumber-js --profile sms"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "mailslurp-client": "17.6.0",
+    "playwright": "1.65.2"
+  }
+}

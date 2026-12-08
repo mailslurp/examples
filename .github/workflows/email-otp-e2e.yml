@@ -1,0 +1,47 @@
+# Runs playwright-github-actions-email-otp: real sign-up emails, an inbox per test,
+# split across two shards. Needs the MAILSLURP_API_KEY (or API_KEY) repository secret.
+name: email-otp-e2e
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "playwright-github-actions-email-otp/**"
+      - ".github/workflows/email-otp-e2e.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false # let the other shard finish, so one red run shows every failure
+      matrix:
+        shard: [1, 2]
+    defaults:
+      run:
+        working-directory: playwright-github-actions-email-otp
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      OTP_LIFETIME_MS: "120000"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: playwright-github-actions-email-otp/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --shard=${{ matrix.shard }}/2
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-shard-${{ matrix.shard }}
+          path: |
+            playwright-github-actions-email-otp/playwright-report/
+            playwright-github-actions-email-otp/test-results/
+          retention-days: 7

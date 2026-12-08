@@ -1,0 +1,5 @@
+node_modules/
+newman/
+.env
+*.postman_environment.json
+!mailslurp.postman_environment.example.json

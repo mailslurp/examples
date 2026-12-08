@@ -1,0 +1,19 @@
+{
+  "name": "playwright-github-actions-email-otp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright email OTP and verification tests that run in GitHub Actions with an inbox per test",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "22.20.5",
+    "mailslurp-client": "17.6.0",
+    "typescript": "5.9.3"
+  }
+}
