@@ -23,17 +23,28 @@ jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         directory:
           - 'javascript-cypress-js'
           - 'javascript-cypress-mailslurp-plugin'
           - 'javascript-cypress-email-verification'
           - 'python-device-render'
+          - 'power-automate-notification-receipt'
+          - 'playwright-email-testing-starter'
     steps:
     - uses: actions/checkout@v2
-    - name: Set up environment
-      run: echo "API_KEY=$API_KEY" > .env
-    - name: Run tests
+    - name: Run the Playwright seed
+      if: matrix.directory == 'playwright-email-testing-starter'
+      working-directory: playwright-email-testing-starter
       run: |
-        cd ${{ matrix.directory }}
-        make test
+        npm ci
+        npx playwright install --with-deps chromium
+        make test-seed
+    - name: Run tests
+      if: matrix.directory != 'playwright-email-testing-starter'
+      run: make test
+      working-directory: ${{ matrix.directory }}
+      env:
+        API_KEY: ${{ startsWith(matrix.directory, 'javascript-cypress-') && (secrets.MAILSLURP_API_KEY || secrets.API_KEY) || '' }}
+        MAILSLURP_API_KEY: ${{ startsWith(matrix.directory, 'javascript-cypress-') && (secrets.MAILSLURP_API_KEY || secrets.API_KEY) || '' }}

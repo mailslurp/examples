@@ -1,9 +1,14 @@
 -include ../.env
+.PHONY: test test-seed
 
-.PHONY: test
+node_modules: package-lock.json
+	npm ci
 
-node_modules:
-	npm install
+MAILSLURP_API_KEY ?= $(API_KEY)
+export MAILSLURP_API_KEY
 
 test: node_modules
-	MAILSLURP_API_KEY=$(or $(MAILSLURP_API_KEY),$(API_KEY)) npx playwright test
+	npx playwright test --trace=off
+
+test-seed: node_modules
+	npx playwright test tests/seed.spec.ts --trace=off

@@ -15,6 +15,8 @@ The connector declares only the fields used by these checks. The underlying API 
 
 [MailSlurp Power Automate documentation](https://www.mailslurp.com/docs/power-automate/) · [Microsoft OpenAPI connector tutorial](https://learn.microsoft.com/en-us/connectors/custom-connectors/define-openapi-definition) · [Upstream MailSlurp connector](https://github.com/microsoft/PowerPlatformConnectors/tree/dev/certified-connectors/MailSlurp)
 
+![Power Automate Definition tab after importing the two receipt actions](connector-actions.jpg)
+
 ## Check the API contract before wiring up the flow
 
-From this directory, set `MAILSLURP_API_KEY` in the environment and run `node verify-receipt.mjs` with Node.js 22. The script creates three ten-minute QA inboxes, sends one notification from one to another and checks its recipient, unique subject and delivery time. It also waits on the untouched third inbox and expects HTTP 408. It prints only the outcomes. This check runs over HTTPS. Use Power Automate run history separately to verify your connection, your sending action and your approval decision.
+Run `make test` to check the operation parameters, response fields and authentication definition offline. For a real delivery check, set `MAILSLURP_API_KEY` in the environment and run `node verify-receipt.mjs` with Node.js 22. The script creates three ten-minute QA inboxes, sends one notification from one to another and checks its recipient, unique subject and delivery time. It also waits on the untouched third inbox and expects HTTP 408. It prints only the outcomes. This check runs over HTTPS. Use Power Automate run history separately to verify your connection, your sending action and your approval decision.

@@ -9,5 +9,6 @@ docker:
 dev: node_modules
 	CYPRESS_API_KEY=$(API_KEY) npm run dev
 
+test: export CYPRESS_API_KEY = $(or $(MAILSLURP_API_KEY),$(API_KEY))
 test: node_modules
-	CYPRESS_API_KEY=$(API_KEY) npm run test
+	npm run test

@@ -3,5 +3,8 @@
 node_modules:
 	npm install
 
+MAILSLURP_API_KEY ?= $(API_KEY)
+export MAILSLURP_API_KEY
+
 test: node_modules
-	MAILSLURP_API_KEY=$(API_KEY) npm run test
+	npm run test

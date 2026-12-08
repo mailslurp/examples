@@ -19,5 +19,5 @@ matrix_dirs = workflow['jobs']['test']['strategy']['matrix']['directory']
 missing_dirs = [d for d in all_dirs if d not in matrix_dirs]
 
 if missing_dirs:
-    print(f"Missing directories in the matrix: {'\n'.join(missing_dirs)}")
+    print("Missing directories in the matrix:", *sorted(missing_dirs), sep="\n")
     exit(1)

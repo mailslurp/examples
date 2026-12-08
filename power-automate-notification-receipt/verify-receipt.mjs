@@ -4,7 +4,6 @@ import { readFile } from 'node:fs/promises';
 
 const definition = JSON.parse(await readFile(new URL('./mailslurp-qa-receipts.swagger.json', import.meta.url)));
 const key = process.env.MAILSLURP_API_KEY;
-if (!key) throw new Error('Set MAILSLURP_API_KEY to a QA workspace key.');
 
 const api = new URL('https://' + definition.host);
 assert.equal(api.origin, 'https://api.mailslurp.com');
@@ -24,6 +23,25 @@ const create = '/inboxes';
 const wait = '/waitForLatestEmail';
 assert.equal(definition.paths[create].post.operationId, 'CreateReceiptInbox');
 assert.equal(definition.paths[wait].get.operationId, 'WaitForNotification');
+const createAction = definition.paths[create].post;
+const waitAction = definition.paths[wait].get;
+assert.equal(definition.swagger, '2.0');
+assert.deepEqual(definition.schemes, ['https']);
+assert.deepEqual(definition.securityDefinitions.apiKey, { type: 'apiKey', in: 'header', name: 'x-api-key' });
+assert.deepEqual(definition.security, [{ apiKey: [] }]);
+for (const [action, inputs, outputs] of [
+  [createAction, ['expiresIn'], ['id', 'emailAddress']],
+  [waitAction, ['inboxId', 'timeout', 'since'], ['id', 'to', 'subject', 'createdAt']],
+]) {
+  assert.deepEqual(action.parameters.filter(p => p.required && p.in === 'query').map(p => p.name), inputs);
+  assert.deepEqual(Object.keys(action.responses['200'].schema.properties), outputs);
+}
+if (process.argv.includes('--check')) {
+  console.log('PASS: connector security, required inputs and receipt outputs match the example.');
+  process.exit(0);
+}
+if (!key) throw new Error('Set MAILSLURP_API_KEY to a QA workspace key.');
+
 async function freshInbox() {
   const response = await request('POST', create, { expiresIn: 600000 });
   assert.ok(response.ok, 'Inbox creation returned HTTP ' + response.status);
