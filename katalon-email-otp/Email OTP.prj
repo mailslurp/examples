@@ -1,8 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Project>
-   <name>Email OTP</name>
    <description>Verify email confirmation and sign-in on the MailSlurp playground.</description>
+   <name>Email OTP</name>
+   <tag></tag>
    <UUID>ba1f6458-916b-4da3-b1ea-f3ec00e180f9</UUID>
-   <migratedVersion>11.7.0</migratedVersion>
-   <type>GENERIC</type>
+   <createdEdition>ENTERPRISE</createdEdition>
+   <createdVersion>11.7.0</createdVersion>
+   <freeLicense>false</freeLicense>
+   <migratedVersion>5.9.0</migratedVersion>
+   <modifiedEdition>ENTERPRISE</modifiedEdition>
+   <modifiedVersion>11.7.0</modifiedVersion>
+   <pageLoadTimeout>0</pageLoadTimeout>
+   <sourceContent>
+      <sourceFolderList>
+         <sourceFolderConfiguration>
+            <url>Include/scripts/groovy</url>
+         </sourceFolderConfiguration>
+      </sourceFolderList>
+      <systemFolderList>
+         <systemFolderConfiguration>
+            <url>Include/scripts/groovy</url>
+         </systemFolderConfiguration>
+         <systemFolderConfiguration>
+            <url>Include/features</url>
+         </systemFolderConfiguration>
+         <systemFolderConfiguration>
+            <url>Include/config</url>
+         </systemFolderConfiguration>
+      </systemFolderList>
+   </sourceContent>
+   <timeStampInProperties>false</timeStampInProperties>
+   <type>WEBUI</type>
 </Project>

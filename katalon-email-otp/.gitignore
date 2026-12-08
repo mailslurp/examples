@@ -7,3 +7,8 @@
 /build/
 /.cache/
 /target/
+
+# Studio generates these paths when the project first opens.
+/settings/
+/console.properties
+/Test Suites/Email confirmation.groovy

@@ -2,5 +2,8 @@
 <TestCaseEntity>
    <description>Register a fresh test address, enter its delivered code and sign in with that account.</description>
    <name>Email OTP signup</name>
+   <tag></tag>
+   <comment></comment>
+   <recordOption>OTHER</recordOption>
    <testCaseGuid>536c96e3-7983-46ce-82c1-18abe22f77f6</testCaseGuid>
 </TestCaseEntity>

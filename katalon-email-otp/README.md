@@ -1,10 +1,10 @@
 # Verify an emailed signup code with Katalon
 
-Open **Email OTP.prj** in Katalon Studio. **Test Suites > Email confirmation** creates a ten-minute MailSlurp inbox, signs up at the MailSlurp playground, enters the delivered six-digit code and signs in with the same address and a new per-run password. It checks the recipient and subject before reading the code and finishes at the Welcome screen.
+In Katalon Studio, choose **File > Open Project** and select the folder containing **Email OTP.prj**. **Test Suites > Email confirmation** creates a ten-minute MailSlurp inbox, signs up at the MailSlurp playground, enters the delivered six-digit code and signs in with the same address and a new per-run password. It checks the recipient and subject before reading the code and finishes at the Welcome screen.
 
 ## Run in Studio
 
-Set `MAILSLURP_API_KEY` in the environment of the Studio process. On macOS you can start the app's `Contents/MacOS/katalon` executable from a shell that already has the variable set. After activating Studio, open the project and run the suite with **Chrome (headless)**. Keep the key in the runner environment. The case creates its own recipient, and MailSlurp expires the inbox automatically.
+Set `MAILSLURP_API_KEY` in the environment of the Studio process. On macOS you can start the app's `Contents/MacOS/katalon` executable from a shell that already has the variable set. After activating Studio, open the project and run the suite with **Chrome (headless)**. If Chrome has updated since your Studio install, use **Tools > Update WebDrivers > Chrome** before running the suite. Studio 11.7.0's bundled ChromeDriver 156 needed an update for Chrome 158. Keep the key in the runner environment. The case creates its own recipient, and MailSlurp expires the inbox automatically.
 
 The [test case script](Scripts/Email%20OTP%20signup/Script1796600000000.groovy) obtains Katalon's WebDriver and calls the [shared Groovy implementation](Keywords/qa/EmailOtpSignup.groovy). The implementation checks the completed login in a fresh browser. The playground displays a Welcome heading after successful sign-in.
 
