@@ -1,0 +1,9 @@
+/bin/
+/Libs/
+/Reports/
+/.settings/
+/.project
+/.classpath
+/build/
+/.cache/
+/target/

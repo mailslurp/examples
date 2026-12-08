@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Project>
+   <name>Email OTP</name>
+   <description>Verify email confirmation and sign-in on the MailSlurp playground.</description>
+   <UUID>ba1f6458-916b-4da3-b1ea-f3ec00e180f9</UUID>
+   <migratedVersion>11.7.0</migratedVersion>
+   <type>GENERIC</type>
+</Project>

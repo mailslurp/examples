@@ -32,6 +32,7 @@ jobs:
           - 'python-device-render'
           - 'power-automate-notification-receipt'
           - 'playwright-email-testing-starter'
+          - 'katalon-email-otp'
     steps:
     - uses: actions/checkout@v2
     - name: Run the Playwright seed

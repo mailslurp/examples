@@ -49,3 +49,5 @@ The [seed](tests/seed.spec.ts) opens the sign-in form. The [test plan](specs/ema
 To initialize Playwright's agent definitions for your editor, run `npx playwright init-agents --loop=codex --project=chromium` in this directory (other supported loops are listed in `--help`). Keep the checked-in seed. Ask the generator to use the plan, import `test` and `expect` from `./fixtures`, and verify the final dashboard. Review its output before committing.
 
 To run the reviewed test using your own QA key, use `npx playwright test tests/email-in-a-fresh-browser.spec.ts --trace=off`. CI runs the TypeScript test directly. Authentication traces and reports can contain sign-in URLs, so keep them private.
+
+The [logout scenario](specs/magic-link-logout.md) and its [generated test](tests/magic-link-logout.spec.ts) extend the example through sign-out. The planner saved the scenario, the generator exercised the form and the delivered email link, and the Test Agents runner passed the resulting spec. Run it again with `npx playwright test tests/magic-link-logout.spec.ts --trace=off`.

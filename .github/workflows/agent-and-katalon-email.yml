@@ -1,0 +1,46 @@
+name: Live Playwright and Katalon email examples
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'playwright-email-testing-starter/**'
+      - 'katalon-email-otp/**'
+      - '.github/workflows/agent-and-katalon-email.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playwright-email:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: playwright-email-testing-starter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --workers=2 --trace=off
+        env:
+          MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+  katalon-shared-groovy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: katalon-email-otp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: make test
+      - run: bash smoke/run.sh
+        env:
+          MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
