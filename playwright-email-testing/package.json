@@ -3,14 +3,18 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test tests/example.spec.ts --grep template --reporter=list",
+    "signup": "playwright test tests/example.spec.ts --grep Playground --reporter=list"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "devDependencies": {
-    "@playwright/test": "^1.22.2"
+    "@playwright/test": "1.66.0"
   },
   "dependencies": {
-    "mailslurp-client": "17.6.0"
+    "mailslurp-client": "17.4.0",
+    "parse5": "7.3.0"
   }
 }
