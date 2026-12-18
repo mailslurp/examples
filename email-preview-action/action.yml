@@ -1,0 +1,84 @@
+name: MailSlurp email device previews
+description: Render built HTML or EML emails on real email clients and devices, check links and images with Email Audit, and post the screenshots to the pull request.
+author: MailSlurp
+branding:
+  icon: mail
+  color: blue
+
+inputs:
+  api-key:
+    description: MailSlurp API key for an account with device previews. Pass it from a secret.
+    required: true
+  files:
+    description: Built .html or .eml files to render, as files, folders or glob patterns separated by newlines or commas, such as emails/out/*.html.
+    required: true
+  targets:
+    description: Comma-separated target IDs, such as gmail_chromium_web,ios_mail_physical_device_dark. Empty renders every client your plan includes.
+    required: false
+    default: ""
+  fail-on-audit:
+    description: Fail when Email Audit finds a broken link or image.
+    required: false
+    default: "true"
+  fail-on-incomplete:
+    description: Fail when any client didn't render, even after the retry.
+    required: false
+    default: "false"
+  timeout-seconds:
+    description: Time limit for all the renders, including one retry of clients that failed or timed out.
+    required: false
+    default: "600"
+  retry:
+    description: Rerun clients that failed or timed out once.
+    required: false
+    default: "true"
+  audit:
+    description: Run Email Audit on each email.
+    required: false
+    default: "true"
+  share-link:
+    description: Create a share link per email so reviewers can see the screenshots without a MailSlurp login. Anyone with the link can see them until it expires.
+    required: false
+    default: "true"
+  share-link-days:
+    description: Days until each share link, and the screenshots in the comment, expire. 0 means no expiry.
+    required: false
+    default: "90"
+  comment:
+    description: On pull request events, create one comment with the results and update it on later runs.
+    required: false
+    default: "true"
+  comment-tag:
+    description: Keeps separate comments when the action runs more than once for the same pull request, such as one per template folder.
+    required: false
+    default: ""
+  github-token:
+    description: Token used to comment on the pull request. The job needs "permissions pull-requests write".
+    required: false
+    default: ${{ github.token }}
+  output-dir:
+    description: Folder for the screenshots, results.json per email and report.json. Upload it with actions/upload-artifact to keep the PNG files.
+    required: false
+    default: email-previews
+  from:
+    description: From address shown with HTML renders and passed to Email Audit. EML files use their own.
+    required: false
+    default: ""
+
+outputs:
+  passed:
+    description: "true when every email rendered and passed the checks, otherwise false."
+  run-ids:
+    description: Device preview run IDs, one per line.
+  share-url:
+    description: Share link for the first email.
+  share-urls:
+    description: Share links, one per line, in the same order as run-ids.
+  results:
+    description: JSON array with file, runId, shareUrl, passed and message for each email.
+  report-file:
+    description: Path of the JSON report with every client's status and the audit results.
+
+runs:
+  using: node24
+  main: dist/index.cjs

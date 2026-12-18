@@ -1,0 +1,24 @@
+<mjml>
+  <mj-head>
+    <mj-attributes>
+      <mj-all font-family="Arial, Helvetica, sans-serif" />
+      <mj-text font-size="16px" line-height="24px" color="#18181b" padding="0 0 16px" />
+      <mj-button background-color="#2563eb" color="#ffffff" font-size="16px" font-weight="bold" border-radius="4px" inner-padding="12px 24px" align="left" padding="8px 0 24px" />
+      <mj-class name="muted" font-size="14px" line-height="20px" color="#52525b" />
+    </mj-attributes>
+    <mj-raw>
+      <meta name="color-scheme" content="light dark">
+      <meta name="supported-color-schemes" content="light dark">
+    </mj-raw>
+    <!-- Clients that support prefers-color-scheme use these colours in dark mode. mj-text puts its
+         colour on an inner div, so the rules target that div. -->
+    <mj-style>
+      @media (prefers-color-scheme: dark) {
+        .page, .page > div { background-color: #0b0f14 !important; }
+        .card, .card > table, .card td { background-color: #1f2933 !important; }
+        .text div { color: #e4e7eb !important; }
+        .muted div { color: #a1a1aa !important; }
+      }
+    </mj-style>
+  </mj-head>
+</mjml>

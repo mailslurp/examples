@@ -1,0 +1,19 @@
+{
+  "name": "maizzle-device-previews",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Maizzle templates built to HTML and rendered on real email clients and devices with MailSlurp device previews",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "maizzle serve",
+    "build": "maizzle build",
+    "preview": "npm run build && node ../email-preview-action/dist/index.cjs dist",
+    "postinstall": "maizzle prepare"
+  },
+  "dependencies": {
+    "@maizzle/framework": "6.4.3"
+  }
+}

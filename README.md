@@ -16,10 +16,15 @@ Use MailSlurp when your tests need real, private inboxes and phone numbers: each
 | Test email flows in Cypress | [cypress-email-testing-starter](./cypress-email-testing-starter) | [Cypress email testing](https://www.mailslurp.com/blog/cypress-email-testing/) |
 | Test SMS two-factor login with a real phone number | [playwright-sms-2fa-real-number](./playwright-sms-2fa-real-number) | [SMS OTP testing](https://www.mailslurp.com/guides/sms-otp-testing/) |
 | Render email templates on real email clients in CI | [email-rendering-ci](./email-rendering-ci) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
+| Comment real-client screenshots on pull requests that change your emails | [email-preview-action](./email-preview-action) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
+| Preview React Email, MJML or Maizzle templates on real clients | [react-email-device-previews](./react-email-device-previews), [mjml-device-previews](./mjml-device-previews), [maizzle-device-previews](./maizzle-device-previews) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
+| Preview Mailchimp and Klaviyo emails on devices from the editor | [esp-device-preview-extension](./esp-device-preview-extension) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
 | Fail a build when Gmail or Outlook put your email in spam | [inbox-placement-ci](./inbox-placement-ci) | [Inbox placement](https://www.mailslurp.com/docs/inbox-placement/) |
 
 ## Projects
 
+- [email-preview-action](./email-preview-action)
+- [esp-device-preview-extension](./esp-device-preview-extension)
 - [JavaScript-InboxPlacement-Test](./JavaScript-InboxPlacement-Test)
 - [android-mailslurp-examples](./android-mailslurp-examples)
 - [appwrite-email-otp](./appwrite-email-otp)
@@ -92,6 +97,8 @@ Use MailSlurp when your tests need real, private inboxes and phone numbers: each
 - [k6-email-load-test](./k6-email-load-test)
 - [keycloak-email-verification](./keycloak-email-verification)
 - [kotlin-email-test-example](./kotlin-email-test-example)
+- [maizzle-device-previews](./maizzle-device-previews)
+- [mjml-device-previews](./mjml-device-previews)
 - [mulesoft-anypoint-java-selenium-test](./mulesoft-anypoint-java-selenium-test)
 - [mulesoft-anypoint-munit-otp-test](./mulesoft-anypoint-munit-otp-test)
 - [n8n-email-otp-test](./n8n-email-otp-test)
@@ -120,6 +127,7 @@ Use MailSlurp when your tests need real, private inboxes and phone numbers: each
 - [python3-django-playwright](./python3-django-playwright)
 - [python3-pyunit](./python3-pyunit)
 - [python3-robotframework](./python3-robotframework)
+- [react-email-device-previews](./react-email-device-previews)
 - [readyapi-mailslurp-example](./readyapi-mailslurp-example)
 - [rlang-email-sending-in-r](./rlang-email-sending-in-r)
 - [ruby-capybara-cucumber-selenium](./ruby-capybara-cucumber-selenium)

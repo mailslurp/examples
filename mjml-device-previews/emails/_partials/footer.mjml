@@ -1,0 +1,8 @@
+<mj-section css-class="card" background-color="#ffffff" padding="0 32px 32px">
+  <mj-column>
+    <mj-divider border-width="1px" border-color="#e4e4e7" padding="16px 0" />
+    <mj-text css-class="muted" font-size="12px" line-height="18px" color="#71717a" padding="0">
+      Example Co, 100 Market Street, San Francisco, CA 94105
+    </mj-text>
+  </mj-column>
+</mj-section>

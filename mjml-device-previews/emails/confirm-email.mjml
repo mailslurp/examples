@@ -1,0 +1,32 @@
+<!-- Sent after sign-up. The link confirms the address and finishes creating the account. -->
+<mjml lang="en">
+  <mj-head>
+    <mj-title>Confirm your email address</mj-title>
+    <mj-preview>Confirm your address to finish creating your Example Co account</mj-preview>
+    <mj-include path="./_partials/head.mjml" />
+  </mj-head>
+  <mj-body background-color="#f4f4f5" width="560px" css-class="page">
+    <mj-wrapper padding="24px 0">
+      <mj-section css-class="card" background-color="#ffffff" padding="32px 32px 0">
+        <mj-column>
+          <mj-text css-class="text" font-size="18px" font-weight="bold" padding="0 0 24px">Example Co</mj-text>
+          <mj-text css-class="text" font-size="22px" line-height="28px">
+            <h1 style="margin:0;font-size:22px;line-height:28px;">Confirm your email address</h1>
+          </mj-text>
+          <mj-text css-class="text">
+            Hi Alex, thanks for signing up to Example Co. Confirm your address to finish creating your account.
+          </mj-text>
+          <mj-button href="https://example.com/?confirm=sample-token">Confirm email address</mj-button>
+          <mj-text css-class="muted" mj-class="muted">
+            If the button doesn't work, copy this link into your browser:<br>
+            <a href="https://example.com/?confirm=sample-token" style="color:#2563eb;">https://example.com/?confirm=sample-token</a>
+          </mj-text>
+          <mj-text css-class="muted" mj-class="muted">
+            You received this email because this address was used to sign up at Example Co. If that wasn't you, you can ignore it.
+          </mj-text>
+        </mj-column>
+      </mj-section>
+      <mj-include path="./_partials/footer.mjml" />
+    </mj-wrapper>
+  </mj-body>
+</mjml>

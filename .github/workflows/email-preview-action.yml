@@ -1,0 +1,110 @@
+# email-preview-action: the unit job tests the action and checks that dist/index.cjs matches the
+# source, and the recipes job builds the React Email, MJML and Maizzle templates. Neither needs
+# secrets. The preview job builds one recipe and renders its emails on real clients with the action,
+# so it uses one render per email from your MailSlurp plan. Here it runs only when started by hand.
+name: email-preview-action
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "email-preview-action/**"
+      - "react-email-device-previews/**"
+      - "mjml-device-previews/**"
+      - "maizzle-device-previews/**"
+      - ".github/workflows/email-preview-action.yml"
+  pull_request:
+    paths:
+      - "email-preview-action/**"
+      - "react-email-device-previews/**"
+      - "mjml-device-previews/**"
+      - "maizzle-device-previews/**"
+      - ".github/workflows/email-preview-action.yml"
+  workflow_dispatch:
+    inputs:
+      recipe:
+        description: Templates to render
+        type: choice
+        options: [react-email, mjml, maizzle]
+        default: react-email
+      targets:
+        description: Comma-separated target IDs. Leave empty for every client on the plan.
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: email-preview-action
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: email-preview-action/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - name: Check that dist/index.cjs is up to date
+        run: |
+          npm run build
+          git diff --exit-code -- dist || { echo "::error::dist/index.cjs is out of date. Run npm run build in email-preview-action and commit the result."; exit 1; }
+
+  recipes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        recipe: [react-email, mjml, maizzle]
+    defaults:
+      run:
+        working-directory: ${{ matrix.recipe }}-device-previews
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.recipe }}-device-previews/package-lock.json
+      - run: npm ci
+      - run: npm run build
+
+  preview:
+    if: github.event_name == 'workflow_dispatch'
+    needs: [unit, recipes]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Started by hand, there's no pull request to comment on, so the results go to the job summary.
+    # A workflow that runs on pull_request events needs "pull-requests: write" for the comment.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ inputs.recipe }}-device-previews/package-lock.json
+      - name: Build the templates
+        working-directory: ${{ inputs.recipe }}-device-previews
+        run: npm ci && npm run build
+      - name: Render the emails on real clients
+        id: preview
+        # Other repositories use: mailslurp/examples/email-preview-action@master
+        uses: ./email-preview-action
+        with:
+          api-key: ${{ secrets.MAILSLURP_API_KEY }}
+          files: ${{ inputs.recipe }}-device-previews/${{ inputs.recipe == 'maizzle' && 'dist' || 'out' }}/*.html
+          targets: ${{ inputs.targets }}
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: email-previews-${{ inputs.recipe }}
+          path: email-previews/
+          if-no-files-found: ignore

@@ -1,0 +1,17 @@
+{
+  "name": "mjml-device-previews",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MJML templates built to HTML and rendered on real email clients and devices with MailSlurp device previews",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "preview": "npm run build && node ../email-preview-action/dist/index.cjs out"
+  },
+  "dependencies": {
+    "mjml": "5.4.1"
+  }
+}

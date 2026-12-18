@@ -1,0 +1,24 @@
+{
+  "name": "email-preview-action",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Action and command line tool that render built HTML or EML emails on real email clients and devices with MailSlurp device previews",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && node --test 'test/**/*.test.ts'",
+    "build": "node scripts/build.mjs",
+    "preview": "node src/index.ts"
+  },
+  "dependencies": {
+    "mailslurp-client": "17.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "esbuild": "0.28.2",
+    "typescript": "5.9.3"
+  }
+}
