@@ -261,17 +261,22 @@
     const upgradeUrl = isAppUrl(plan && plan.upgradeUrl) ? plan.upgradeUrl : BILLING_URL;
     const remaining = Number(plan && plan.freeCreditsRemaining);
     const included = Number(plan && plan.freeCreditsIncluded);
+    // freeCreditsPeriod is MONTHLY when the free previews renew each month (API from December 2026).
+    const monthly = String((plan && plan.freeCreditsPeriod) || "").toUpperCase() === "MONTHLY";
     if (state === "FREE_CREDITS_AVAILABLE" && remaining > 0) {
-      const text =
+      const count =
         included > remaining
-          ? `${remaining} of ${plural(included, "free device preview", "free device previews")} left.`
-          : `${plural(remaining, "free device preview", "free device previews")} left.`;
+          ? `${remaining} of ${plural(included, "free device preview", "free device previews")}`
+          : plural(remaining, "free device preview", "free device previews");
+      const text = `${count} left${monthly ? " this month" : ""}.`;
       return { state: "free", text, upgradeUrl };
     }
     if (state === "UPGRADE_REQUIRED") {
       const text =
         included > 0
-          ? "You have used your free device previews. Upgrade to keep previewing."
+          ? monthly
+            ? "You have used this month's free device previews. Upgrade to keep previewing."
+            : "You have used your free device previews. Upgrade to keep previewing."
           : "Device previews are not included in your plan. Upgrade to use them.";
       return { state: "upgrade", text, upgradeUrl };
     }
@@ -279,6 +284,28 @@
       return { state: "disabled", text: "Device previews are unavailable right now. Try again later.", upgradeUrl: null };
     }
     return { state: "active", text: "", upgradeUrl: null };
+  }
+
+  // The device choices for the popup: every saved profile by name, with "all" (the account's
+  // default devices) first, and the saved address name kept even when no profile has it.
+  function profileOptions(profiles, selected, defaultTargetCount) {
+    const label = (name, count) => (Number(count) > 0 ? `${name} (${count})` : name);
+    const options = [];
+    const seen = new Set();
+    const add = (localPart, text) => {
+      if (!localPart || seen.has(localPart)) return;
+      seen.add(localPart);
+      options.push({ localPart, label: text });
+    };
+    const list = Array.isArray(profiles) ? profiles : [];
+    const fallback = list.find((profile) => profile && profile.localPart === DEFAULT_LOCAL_PART);
+    add(DEFAULT_LOCAL_PART, label("All devices", (fallback && fallback.targetCount) || defaultTargetCount));
+    for (const profile of list) {
+      if (!profile || !profile.localPart) continue;
+      add(profile.localPart, label(profile.displayName || profile.localPart, profile.targetCount));
+    }
+    if (selected) add(selected, selected);
+    return options;
   }
 
   function parseVersion(version) {
@@ -331,25 +358,6 @@
     );
   }
 
-  // How likely a form field is to take email recipients, from its labels and attributes.
-  // `description` is the lower-cased text of its name, placeholder, aria-label, id and labels.
-  // Positive: a recipient field. Zero: unknown. Negative: a field that must not get the address.
-  function scoreRecipientField(description, info) {
-    const text = String(description || "").toLowerCase();
-    const details = info || {};
-    if (/\b(search|subject|preview text|message body|password|first name|last name|company|phone)\b/.test(text)) {
-      return -10;
-    }
-    if (/\b(cc|bcc)\b/.test(text) && !/\bto\b/.test(text)) return -2;
-    let score = 0;
-    if (details.type === "email") score += 3;
-    if (/recipient/.test(text)) score += 4;
-    if (/send (a )?(test|preview)( email| message)? to|test (email |send )?(address|recipient)|send test/.test(text)) score += 5;
-    if (/(^|\s)to(\s|$|:)|^to$/.test(text.trim()) || details.name === "to") score += 4;
-    if (/e-?mail|address/.test(text)) score += 2;
-    if (details.role === "combobox") score += 1;
-    return score;
-  }
 
   function maskApiKey(apiKey) {
     const key = String(apiKey || "");
@@ -386,8 +394,8 @@
     normalizeRun,
     pairingPageUrl,
     platformLabel,
+    profileOptions,
     resultsUrl,
-    scoreRecipientField,
     selectNewRun,
     selectNewSubmission,
     splitRecipients,

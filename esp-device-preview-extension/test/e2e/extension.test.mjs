@@ -1,18 +1,10 @@
 // Loads the unpacked extension in Playwright's Chromium and runs it against local fixture pages
-// served at the real Mailchimp, Klaviyo, Gmail and Outlook.com hostnames. The MailSlurp API is
-// mocked (see harness.mjs), so this needs no account and sends no email. Run with: npm run test:e2e
+// served at the real Mailchimp and Klaviyo hostnames. The MailSlurp API is mocked (see
+// harness.mjs), so this needs no account and sends no email. Run with: npm run test:e2e
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { join } from "node:path";
-import {
-  ACCOUNT_EMAIL,
-  ADDRESS,
-  API_KEY,
-  PLANS,
-  launch,
-  optionsPage,
-  signIn,
-} from "./harness.mjs";
+import { ACCOUNT_EMAIL, ADDRESS, API_KEY, DOMAIN, PLANS, launch, optionsPage, signIn } from "./harness.mjs";
 
 let harness;
 // Set E2E_SCREENSHOTS to a folder to save screenshots of each step for review.
@@ -31,11 +23,24 @@ async function stopBackgroundWatch() {
   await harness.worker.evaluate(() => chrome.storage.session.remove("watch"));
 }
 
+async function waitForWatchStatus(status) {
+  await harness.worker.evaluate(async (expected) => {
+    for (let tries = 0; tries < 100; tries += 1) {
+      const { watch } = await chrome.storage.session.get("watch");
+      if (watch && watch.status === expected) return;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw new Error(`the background watch never reached "${expected}"`);
+  }, status);
+}
+
 function resultsTabFor(runId) {
   return new RegExp(
     `^https://app\\.mailslurp\\.com/(device-previews/${runId}|login\\?returnTo=%2Fdevice-previews%2F${runId})`,
   );
 }
+
+const rowFor = (popup, runId) => popup.locator(`#runs-body tr[data-run-id="${runId}"]`);
 
 before(async () => {
   harness = await launch();
@@ -50,9 +55,15 @@ test("the service worker loads its scripts", async () => {
   assert.equal(await harness.worker.evaluate(() => typeof self.MsdpLogic.describePlan), "function");
 });
 
-test("first install opens the options page; Sign in with MailSlurp pairs the browser", async () => {
+test("the manifest asks only for storage and the MailSlurp API", async () => {
+  const manifest = await harness.worker.evaluate(() => chrome.runtime.getManifest());
+  assert.deepEqual(manifest.permissions, ["storage"]);
+  assert.deepEqual(manifest.host_permissions, ["https://api.mailslurp.com/*"]);
+});
+
+test("first install opens settings; Sign in with MailSlurp pairs the browser", async () => {
   const options = await optionsPage(harness, { waitForInstallPage: true });
-  assert.ok(options, "the options page opens on install when the extension is not connected");
+  assert.ok(options, "the settings page opens on install when the extension is not connected");
   await options.locator("#sign-in").waitFor();
   assert.equal(
     await options.getAttribute("#sign-up", "href"),
@@ -64,31 +75,54 @@ test("first install opens the options page; Sign in with MailSlurp pairs the bro
   // The pairing request describes this browser, without personal data.
   const request = harness.api.lastPairingRequest;
   assert.equal(request.browser, "Chrome");
-  assert.equal(request.extensionVersion, "0.2.0");
+  assert.equal(request.extensionVersion, "0.3.0");
   assert.match(request.installId, /^[0-9a-f-]{36}$/);
   assert.ok(request.platform);
   // The approval tab closed and the credential is stored for the service worker.
   assert.deepEqual(await storageKeys(), { installation: true, apiKey: false });
   assert.equal(harness.api.exchanges, 1);
-  await options.getByText("1 free device preview left.").waitFor();
-  await options.locator("#address-preview").getByText(`Your preview address: ${ADDRESS}`).waitFor();
+  await options.locator("#plan-text").getByText("1 free device preview left.").waitFor();
   assert.ok(harness.api.keysSeen.has("installation"));
   await snap(options, "options-signed-in");
   await options.close();
 });
 
-test("the popup shows the address and free previews, an upgrade line, or nothing on a paid plan", async () => {
+test("the popup shows three steps: devices, the address, then previews", async () => {
   const popup = await harness.openPopup();
   await popup.locator("#address").getByText(ADDRESS).waitFor();
-  assert.equal(await popup.textContent("#account"), `Signed in as ${ACCOUNT_EMAIL}`);
-  assert.equal(await popup.textContent("#plan-text"), "1 free device preview left.");
+  const steps = await popup.locator(".step h2").allTextContents();
+  assert.deepEqual(steps, [
+    "Step 1: Choose devices",
+    "Step 2: Send your email to this address",
+    "Step 3: View the screenshots",
+  ]);
+  const options = await popup.locator("#profile option").allTextContents();
+  assert.deepEqual(options, ["All devices (17)", "Marketing (5)"]);
+  assert.equal(await popup.inputValue("#profile"), "all");
+  // No previews yet; the explanation stays behind the info button until asked for.
+  assert.equal(await popup.isVisible("#runs-empty"), true);
+  assert.equal(await popup.isHidden("#send-info"), true);
+  await popup.click(".info-toggle");
+  assert.equal(await popup.isVisible("#send-info"), true);
+  assert.equal(await popup.getAttribute(".info-toggle", "aria-expanded"), "true");
+  // No footer: settings live behind the cog.
+  assert.equal(await popup.locator("footer").count(), 0);
+  await snap(popup, "popup-steps");
+  await popup.close();
+});
+
+test("the plan line shows free previews, an upgrade, or nothing on a paid plan", async () => {
+  const popup = await harness.openPopup();
+  await popup.locator("#plan-text").getByText("1 free device preview left.").waitFor();
   assert.equal(await popup.isVisible("#plan-upgrade"), true);
-  await snap(popup, "popup-free");
+
+  harness.api.plan = { ...PLANS.free, freeCreditsPeriod: "MONTHLY" };
+  await popup.reload();
+  await popup.locator("#plan-text").getByText("1 free device preview left this month.").waitFor();
 
   harness.api.plan = PLANS.upgrade;
   await popup.reload();
   await popup.locator("#plan-text").getByText("You have used your free device previews. Upgrade to keep previewing.").waitFor();
-  assert.equal(await popup.isVisible("#plan-upgrade"), true);
   assert.match(await popup.getAttribute("#plan", "class"), /error/);
 
   harness.api.plan = PLANS.active;
@@ -99,98 +133,165 @@ test("the popup shows the address and free previews, an upgrade line, or nothing
   await popup.close();
 });
 
-test("Gmail compose: Insert puts the address in To as a recipient, not in the focused Subject", async () => {
-  harness.api.sent = false;
-  harness.api.runId = "run-gmail";
-  harness.api.runStatus = "rendering";
-  const gmail = await harness.context.newPage();
-  await gmail.goto("https://mail.google.com/mail/u/0/#inbox?compose=new");
-  await gmail.focus('input[name="subjectbox"]');
-
-  const popup = await harness.openPopup("https://mail.google.com/*");
+test("choosing devices changes the address and is remembered", async () => {
+  const popup = await harness.openPopup();
   await popup.locator("#address").getByText(ADDRESS).waitFor();
-  await popup.click("#insert");
-  await popup.locator("#insert-status").getByText('Added your preview address to "To recipients".').waitFor();
-  assert.deepEqual(await gmail.evaluate(() => window.__recipients()), [ADDRESS]);
-  assert.equal(await gmail.inputValue('input[aria-label="To recipients"]'), "");
-  assert.equal(await gmail.inputValue('input[name="subjectbox"]'), "December update");
-  assert.equal((await gmail.textContent('[aria-label="Message Body"]')).includes(ADDRESS), false);
-  assert.equal(await gmail.evaluate(() => window.__sent), null, "the extension never sends");
-  await popup.locator("#watch-text").getByText("Waiting for your email to arrive").waitFor();
-  await snap(gmail, "gmail-inserted");
-  await snap(popup, "popup-inserted");
+  await popup.selectOption("#profile", "marketing");
+  await popup.locator("#address").getByText(`marketing@${DOMAIN}`).waitFor();
+  assert.equal(await harness.worker.evaluate(async () => (await chrome.storage.local.get("localPart")).localPart), "marketing");
+  await popup.reload();
+  await popup.locator("#address").getByText(`marketing@${DOMAIN}`).waitFor();
+  assert.equal(await popup.inputValue("#profile"), "marketing");
+  await popup.selectOption("#profile", "all");
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await popup.close();
+});
 
-  // The user sends the email; the service worker sees the run and opens the results.
+test("copying the address waits for the email, opens the screenshots and lists the preview", async () => {
+  harness.api.sent = false;
+  harness.api.runId = "run-copy";
+  harness.api.runStatus = "rendering";
+  const popup = await harness.openPopup();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await harness.captureClipboard(popup);
+  await popup.click("#copy-address");
+  assert.deepEqual(await popup.evaluate(() => window.__copied), [ADDRESS]);
+  await popup.locator("#copy-address.done").waitFor();
+  await popup.locator("#watch-text").getByText("Waiting for your email").waitFor();
+  await snap(popup, "popup-waiting");
+
+  // The email arrives: the screenshots open in a new tab and the table lists the preview.
   const results = harness.context.waitForEvent("page");
   harness.api.sent = true;
   const resultsPage = await results;
-  await resultsPage.waitForURL(resultsTabFor("run-gmail"));
-  await harness.worker.evaluate(async () => {
-    for (let tries = 0; tries < 50; tries += 1) {
-      const { watch } = await chrome.storage.session.get("watch");
-      if (watch && watch.status === "run") return;
-      await new Promise((resolve) => setTimeout(resolve, 100));
-    }
-    throw new Error("the background watch did not record the run");
-  });
+  await resultsPage.waitForURL(resultsTabFor("run-copy"));
+  await waitForWatchStatus("run");
+  await rowFor(popup, "run-copy").locator(".subject").getByText("[Test] Shipping dates").waitFor();
+  assert.equal(await popup.isHidden("#watch"), true);
+  assert.equal(await rowFor(popup, "run-copy").locator(".screens").textContent(), "5/17");
+  // The table keeps counting while the preview renders.
+  harness.api.runStatus = "ready";
+  await rowFor(popup, "run-copy").locator(".screens.ready").getByText("17/17").waitFor({ timeout: 15000 });
+  await snap(popup, "popup-ready");
   await resultsPage.close();
   await popup.close();
-  await gmail.close();
 });
 
-test("Outlook.com compose: Insert resolves the address in the To well and leaves Cc alone", async () => {
+test("the table lists recent previews newest first, with open and share", async () => {
+  harness.api.history = [
+    { id: "run-older", subject: "[Test] November newsletter", minutesAgo: 90, status: "ready" },
+    { id: "run-failed", subject: "[Test] Broken template", minutesAgo: 300, status: "failed" },
+  ];
+  const popup = await harness.openPopup();
+  await rowFor(popup, "run-failed").waitFor();
+  const ids = await popup.locator("#runs-body tr").evaluateAll((rows) => rows.map((row) => row.dataset.runId));
+  assert.deepEqual(ids, ["run-copy", "run-older", "run-failed"]);
+  assert.equal(await rowFor(popup, "run-older").locator(".time").textContent(), "2h ago");
+  assert.equal(await rowFor(popup, "run-failed").locator(".screens").textContent(), "Failed");
+
+  await harness.captureClipboard(popup);
+  await rowFor(popup, "run-copy").locator(".share").click();
+  await rowFor(popup, "run-copy").locator(".share.done").waitFor();
+  assert.deepEqual(await popup.evaluate(() => window.__copied), [
+    "https://api.mailslurp.com/emails/device-previews/share/token/run-copy",
+  ]);
+
+  await snap(popup, "popup-table");
+
+  // Opening the screenshots closes the popup, as it does from the toolbar.
+  const results = harness.context.waitForEvent("page");
+  const closed = popup.waitForEvent("close");
+  await rowFor(popup, "run-copy").locator(".open").click();
+  const resultsPage = await results;
+  await resultsPage.waitForURL(resultsTabFor("run-copy"));
+  await closed;
+  await resultsPage.close();
+  harness.api.history = [];
+});
+
+test("the screenshots still open when a tab cannot be created, in a new window", async () => {
   harness.api.sent = false;
-  const outlook = await harness.context.newPage();
-  await outlook.goto("https://outlook.live.com/mail/0/deeplink/compose");
-  const popup = await harness.openPopup("https://outlook.live.com/*");
+  harness.api.runId = "run-window";
+  harness.api.runStatus = "rendering";
+  // chrome.tabs.create fails when Chrome has no open window; the extension falls back to one.
+  const overridden = await harness.worker.evaluate(() => {
+    self.__createTab = chrome.tabs.create;
+    chrome.tabs.create = () => Promise.reject(new Error("No current window"));
+    return chrome.tabs.create !== self.__createTab;
+  });
+  assert.equal(overridden, true, "the test can make tab creation fail");
+  try {
+    const popup = await harness.openPopup();
+    await popup.locator("#address").getByText(ADDRESS).waitFor();
+    await harness.captureClipboard(popup);
+    await popup.click("#copy-address");
+    await popup.locator("#watch-text").getByText("Waiting for your email").waitFor();
+    const results = harness.context.waitForEvent("page");
+    harness.api.sent = true;
+    const resultsPage = await results;
+    await resultsPage.waitForURL(resultsTabFor("run-window"));
+    await waitForWatchStatus("run");
+    const marked = await harness.worker.evaluate(async () => (await chrome.storage.session.get("opened:run-window"))["opened:run-window"]);
+    assert.ok(marked, "the run is marked opened once its window opened");
+    await resultsPage.close();
+    await popup.close();
+  } finally {
+    await harness.worker.evaluate(() => {
+      chrome.tabs.create = self.__createTab;
+    });
+  }
+});
+
+test("an email that could not start a preview says why", async () => {
+  harness.api.sent = false;
+  const popup = await harness.openPopup();
   await popup.locator("#address").getByText(ADDRESS).waitFor();
-  await popup.click("#insert");
-  await popup.locator("#insert-status").getByText('Added your preview address to "To".').waitFor();
-  assert.deepEqual(await outlook.evaluate(() => window.__recipients("to")), [ADDRESS]);
-  assert.deepEqual(await outlook.evaluate(() => window.__recipients("cc")), []);
-  assert.equal(await outlook.inputValue('input[aria-label="Add a subject"]'), "");
-  await snap(outlook, "outlook-inserted");
+  await harness.captureClipboard(popup);
+  await popup.click("#copy-address");
+  await popup.locator("#watch-text").getByText("Waiting for your email").waitFor();
+  harness.api.submissions = [
+    {
+      id: "sub-failed",
+      status: "FAILED",
+      failureStage: "INSPECTION",
+      latestError: "The email has no HTML body to render.",
+      receivedAt: new Date(Date.now() + 1000).toISOString(),
+    },
+  ];
+  await popup.locator("#watch.failed #watch-text").getByText("The email has no HTML body to render.").waitFor({ timeout: 30000 });
+  await snap(popup, "popup-failed");
+  harness.api.submissions = [];
   await stopBackgroundWatch();
   await popup.close();
-  await outlook.close();
 });
 
-test("Any email platform: Insert replaces the remembered test recipients and never clicks Send test", async () => {
-  harness.api.sent = false;
-  const esp = await harness.context.newPage();
-  await esp.goto("https://app.example-esp.test/campaigns/42/edit");
-  const popup = await harness.openPopup("https://app.example-esp.test/*");
+test("the cog opens settings", async () => {
+  const popup = await harness.openPopup();
   await popup.locator("#address").getByText(ADDRESS).waitFor();
-  await popup.click("#insert");
-  await popup.locator("#insert-status").getByText('Added your preview address to "Send test to".').waitFor();
-  assert.equal(await esp.inputValue("#test-recipients"), ADDRESS);
-  assert.equal(await esp.inputValue("#test-subject"), "[Test] December update");
-  assert.equal(await esp.evaluate(() => window.__sent), null);
-  // The platform's own Send test button sends to exactly the preview address.
-  await esp.click(".send");
-  assert.deepEqual(await esp.evaluate(() => window.__sent), [ADDRESS]);
-  // Stop waiting from the popup.
-  await popup.locator("#watch-stop").click();
-  await popup.locator("#watch-section").waitFor({ state: "hidden" });
-  assert.equal(await harness.worker.evaluate(async () => (await chrome.storage.session.get("watch")).watch), undefined);
-  await popup.close();
-  await esp.close();
-});
-
-test("A page without a recipient field gets the address on the clipboard instead", async () => {
-  const page = await harness.context.newPage();
-  await page.goto("https://app.example-esp.test/reports/");
-  const popup = await harness.openPopup("https://app.example-esp.test/*");
-  await popup.locator("#address").getByText(ADDRESS).waitFor();
-  await popup.click("#insert");
-  await popup.locator("#insert-status").getByText(/No recipient field found/).waitFor();
-  assert.equal(await page.inputValue('input[type="search"]'), "");
-  await stopBackgroundWatch();
-  await popup.close();
+  const settings = harness.context.waitForEvent("page");
+  await popup.click("#open-settings");
+  const page = await settings;
+  await page.waitForURL(/\/src\/options\/options\.html$/);
+  await page.locator("#account-text").getByText(ACCOUNT_EMAIL).waitFor();
   await page.close();
+  await popup.close();
+});
+
+test("settings switches save as soon as they change", async () => {
+  const options = await optionsPage(harness);
+  await options.locator("#account-text").getByText(ACCOUNT_EMAIL).waitFor();
+  assert.equal(await options.isChecked("#open-results"), true);
+  await options.click("#open-results");
+  await options.locator("#status").getByText("Saved").waitFor();
+  assert.equal(await harness.worker.evaluate(async () => (await chrome.storage.local.get("openResults")).openResults), false);
+  await options.click("#open-results");
+  await options.locator("#status").getByText("Saved").waitFor();
+  assert.equal(await harness.worker.evaluate(async () => (await chrome.storage.local.get("openResults")).openResults), true);
+  await options.close();
 });
 
 test("Mailchimp: the button opens the native dialog, fills the address and follows the run", async () => {
+  await stopBackgroundWatch();
   harness.api.sent = false;
   harness.api.runId = "run-mailchimp";
   harness.api.runStatus = "rendering";
@@ -205,7 +306,7 @@ test("Mailchimp: the button opens the native dialog, fills the address and follo
   );
   await control.click();
   await page.waitForFunction((address) => document.querySelector('input[name="sendToEmails"]')?.value === address, ADDRESS);
-  await page.getByText("Check the recipients, then click Send test").waitFor();
+  await page.getByText("Preview address added. Send the test.").waitFor();
   await page.getByText("1 free device preview left.").waitFor();
   await snap(page, "mailchimp-filled");
 
@@ -236,8 +337,8 @@ test("Klaviyo fixture: the address becomes a recipient chip; an exhausted plan s
     (address) => Array.from(document.querySelectorAll(".chip")).some((chip) => chip.textContent === address),
     ADDRESS,
   );
-  // The saved default recipient chip stays: the panel tells the user to check the recipients.
-  await page.getByText("Check the recipients").waitFor();
+  // The saved default recipient chip stays alongside the preview address.
+  await page.getByText("Preview address added. Send the test.").waitFor();
   await page.waitForTimeout(800);
   assert.equal(await page.locator('[data-msdp-own="inline"]').count(), 1, "one inline control per recipient field");
   await page.getByText("You have used your free device previews. Upgrade to keep previewing.").waitFor();
@@ -260,23 +361,19 @@ test("an unrecognised editor gets no control and no errors", async () => {
   await page.close();
 });
 
-test("the popup shows the latest preview with open and share actions", async () => {
-  harness.api.sent = true;
-  harness.api.runStatus = "ready";
-  const popup = await harness.openPopup();
-  await popup.getByText("[Test] Shipping dates").waitFor();
-  assert.match(await popup.textContent("#latest-status"), /Ready: 17 of 17 screenshots/);
-  assert.equal(await popup.isVisible("#share-latest"), true);
-  await popup.close();
-});
-
-test("Sign out forgets the credential; the editor button then offers sign-in and a free account", async () => {
-  const popup = await harness.openPopup();
-  await popup.locator("#address").getByText(ADDRESS).waitFor();
-  await popup.click("#sign-out");
-  await popup.locator("#sign-in").waitFor();
-  await popup.getByText(/Signed out of this browser/).waitFor();
+test("Sign out revokes this browser's sign-in; the editor button then offers sign-in", async () => {
+  await stopBackgroundWatch();
+  const options = await optionsPage(harness);
+  await options.locator("#account-text").getByText(ACCOUNT_EMAIL).waitFor();
+  await options.click("#sign-out");
+  await options.locator("#sign-in").waitFor();
+  assert.deepEqual(harness.api.signOuts, ["bex_e2einstall_secretpart"], "the API revoked the installation");
+  assert.equal(await options.textContent("#account-status"), "", "nothing left to revoke by hand");
   assert.deepEqual(await storageKeys(), { installation: false, apiKey: false });
+  await options.close();
+
+  const popup = await harness.openPopup();
+  await popup.locator("#sign-in").waitFor();
   await snap(popup, "popup-signed-out");
   await popup.close();
 
@@ -289,22 +386,27 @@ test("Sign out forgets the credential; the editor button then offers sign-in and
   await page.close();
 });
 
-test("Use an API key instead: the options page saves and checks a key", async () => {
+test("Connect with an API key: settings saves and checks a key; disconnecting never revokes it", async () => {
   const options = await optionsPage(harness);
   await options.click("#api-key-section summary");
   await options.fill("#api-key", API_KEY);
   await options.click("#save-key");
   await options.waitForFunction(() => document.querySelector("#key-status").textContent.startsWith("Connected"));
-  assert.match(await options.textContent("#key-status"), new RegExp(ADDRESS));
+  assert.equal(await options.textContent("#key-status"), `Connected: ${ADDRESS}`);
   assert.equal(await options.textContent("#saved-key"), "Saved key: ****-key.");
   assert.equal(await options.inputValue("#api-key"), "");
-  await options.getByText(`Connected with an API key for ${ACCOUNT_EMAIL}.`).waitFor();
+  await options.locator("#account-text").getByText(`API key for ${ACCOUNT_EMAIL}`).waitFor();
   assert.deepEqual(await storageKeys(), { installation: false, apiKey: true });
-  await options.close();
 
   const popup = await harness.openPopup();
-  await popup.locator("#account").getByText(`Connected with an API key for ${ACCOUNT_EMAIL}`).waitFor();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
   await popup.close();
+
+  await options.click("#sign-out");
+  await options.locator("#sign-in").waitFor();
+  assert.deepEqual(harness.api.signOuts, ["bex_e2einstall_secretpart"], "an API key is only forgotten");
+  assert.deepEqual(await storageKeys(), { installation: false, apiKey: false });
+  await options.close();
 });
 
 test("no page script errors", () => {

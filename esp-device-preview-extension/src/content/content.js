@@ -83,7 +83,8 @@
     .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .actions button, .address button { border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
       border-radius: 6px; padding: 4px 10px; font: inherit; cursor: pointer; }
-    .actions button.primary { background: #15803d; border-color: #15803d; color: #fff; }
+    .actions button.primary { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+    .actions button.primary:hover { background: #4338ca; border-color: #4338ca; }
     .actions button:hover, .address button:hover { border-color: #64748b; }
   `;
 
@@ -161,7 +162,7 @@
       label: label || "Sign in with MailSlurp",
       primary: true,
       onClick: () => {
-        panel.show({ text: "Approve the connection in the MailSlurp tab, then click Preview on devices again." });
+        panel.show({ text: "Approve in the MailSlurp tab, then click Preview on devices again." });
         send("startSignIn").catch((error) => showError(error));
       },
     };
@@ -235,12 +236,12 @@
         if (adapters.isSendClick(event, container)) {
           watchState.sent = true;
           document.removeEventListener("click", onClick, true);
-          if (!watchState.run) panel.show({ text: "Test sent. Waiting for MailSlurp to receive it..." });
+          if (!watchState.run) panel.show({ text: "Test sent. Waiting for it to arrive..." });
         }
       };
       document.addEventListener("click", onClick, true);
       panel.show({
-        text: `Your preview address is in the ${logic.espName(esp)} test recipients. Check the recipients, then click Send test.`,
+        text: "Preview address added. Send the test.",
         address: watch.address,
         note: planNote(watch.plan),
         actions: planActions(watch.plan),
@@ -248,7 +249,7 @@
     } else {
       const copied = await copyText(watch.address);
       panel.show({
-        text: `${copied ? "Copied your preview address. Paste it" : "Copy your preview address and paste it"} into the ${logic.espName(esp)} test recipient field, then send the test.`,
+        text: `${copied ? "Address copied." : "Copy this address."} Paste it into the ${logic.espName(esp)} test recipients and send the test.`,
         address: watch.address,
         note: planNote(watch.plan),
         actions: planActions(watch.plan),
@@ -295,7 +296,7 @@
     }
     if (!watchState.cancelled) {
       panel.show({
-        text: "No test email has reached your preview address yet. Check that the test went to this address, then try again.",
+        text: "No email has arrived yet. Check the test went to this address.",
         address: watch.address,
         actions: [{ label: "Try again", onClick: () => startPreview({}) }],
       });
@@ -315,7 +316,7 @@
           const { shareUrl } = await send("createShareLink", { runId: run.runId });
           const copied = shareUrl ? await copyText(shareUrl) : false;
           panel.show({
-            text: copied ? "Copied a share link that works without a MailSlurp login for 30 days." : `Share link: ${shareUrl}`,
+            text: copied ? "Share link copied. It works for 30 days without a login." : `Share link: ${shareUrl}`,
             actions: [openAction],
           });
         } catch (error) {
@@ -348,11 +349,11 @@
   const BUTTON_STYLE = `
     :host { all: initial; display: inline-flex; vertical-align: middle; margin: 0 8px; }
     button { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
-      border: 1px solid #15803d; border-radius: 6px; background: #fff; color: #14532d; cursor: pointer;
+      border: 1px solid #c7d2fe; border-radius: 6px; background: #fff; color: #3730a3; cursor: pointer;
       font: 600 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       white-space: nowrap; }
-    button:hover { background: #f0fdf4; }
-    button:focus-visible { outline: 2px solid #15803d; outline-offset: 2px; }
+    button:hover { background: #eef2ff; border-color: #818cf8; }
+    button:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
     img { width: 16px; height: 16px; }
     :host(.inline) { display: flex; margin: 8px 0 0; }
     :host(.inline) button { height: 28px; font-weight: 500; }

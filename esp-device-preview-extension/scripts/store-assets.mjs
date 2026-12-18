@@ -11,51 +11,37 @@ const out = (name) => join(root, "store", name);
 const harness = await launch({ viewport: { width: 1280, height: 800 } });
 const { context, api, worker } = harness;
 
+// The popup drawn at 1.5x with CSS zoom, so its text stays sharp in a 1280x800 image.
+const POPUP_ZOOM = 1.5;
 async function capturePopup(popup) {
+  await popup.evaluate((zoom) => {
+    document.body.style.zoom = String(zoom);
+  }, POPUP_ZOOM);
+  await popup.setViewportSize({ width: Math.ceil(360 * POPUP_ZOOM), height: 1000 });
+  // Chrome reports the zoomed size, so this is already in screenshot pixels.
   const height = await popup.evaluate(() => Math.ceil(document.body.getBoundingClientRect().height));
-  const png = await popup.screenshot({ clip: { x: 0, y: 0, width: 360, height } });
+  if (height > 760) throw new Error(`the popup is ${height}px tall and would not fit a 1280x800 image`);
+  const png = await popup.screenshot({ clip: { x: 0, y: 0, width: Math.ceil(360 * POPUP_ZOOM), height } });
   return `data:image/png;base64,${png.toString("base64")}`;
 }
 
-// Shows the popup where Chrome draws it: under the toolbar button, at the top right of the page.
-async function overlayPopup(page, dataUrl) {
-  await page.evaluate(async (src) => {
-    const image = document.createElement("img");
-    image.src = src;
-    image.alt = "";
-    Object.assign(image.style, {
-      position: "fixed",
-      top: "8px",
-      right: "16px",
-      width: "360px",
-      border: "1px solid #cbd5e1",
-      borderRadius: "8px",
-      boxShadow: "0 12px 32px rgba(15, 23, 42, 0.22)",
-      background: "#fff",
-      zIndex: "2147483647",
-    });
-    document.body.appendChild(image);
-    await image.decode();
-  }, dataUrl);
-}
-
-// Chrome draws the popup over the top right of the page, so move the field it filled into view.
-async function layoutForPopup(page, css) {
-  await page.addStyleTag({ content: css });
-}
-
-async function insertWithPopup(page, urlPattern) {
-  const popup = await harness.openPopup(urlPattern);
-  await popup.locator("#address").getByText(ADDRESS).waitFor();
-  await popup.getByText("[Test] Shipping dates").waitFor();
-  await popup.click("#insert");
-  await popup.locator("#insert-status").getByText(/Added your preview address/).waitFor();
-  await popup.locator("#watch-text").waitFor();
-  const dataUrl = await capturePopup(popup);
-  await worker.evaluate(() => chrome.storage.session.remove("watch"));
-  await popup.close();
-  await page.bringToFront();
-  await overlayPopup(page, dataUrl);
+// A store image: one line of text on the left, the real popup on the right.
+async function popupImage(dataUrl, title, line, file) {
+  const page = await context.newPage();
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setContent(`<!doctype html><html><body style="margin:0">
+    <div style="box-sizing:border-box;width:1280px;height:800px;padding:0 72px;background:#f8fafc;display:flex;
+      align-items:center;gap:72px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a">
+      <div style="flex:1">
+        <div style="font-size:40px;font-weight:700;line-height:1.15">${title}</div>
+        <div style="margin-top:18px;font-size:22px;line-height:1.45;color:#475569">${line}</div>
+      </div>
+      <img src="${dataUrl}" alt="" style="width:${Math.ceil(360 * POPUP_ZOOM)}px;border:1px solid #cbd5e1;border-radius:12px;
+        box-shadow:0 18px 40px rgba(15,23,42,0.16);background:#fff">
+    </div></body></html>`);
+  await page.locator("img").evaluate((image) => image.decode());
+  await page.screenshot({ path: out(file) });
+  await page.close();
 }
 
 try {
@@ -90,21 +76,42 @@ try {
   await editor.screenshot({ path: out("screenshot-3-results-ready.png") });
   await editor.close();
 
-  // 2. Gmail-style compose: the popup puts the address in To.
-  const gmail = await context.newPage();
-  await gmail.goto("https://mail.google.com/mail/u/0/#inbox?compose=new");
-  await layoutForPopup(gmail, ".compose { right: 420px !important; }");
-  await insertWithPopup(gmail, "https://mail.google.com/*");
-  await gmail.screenshot({ path: out("screenshot-2-any-page-insert.png") });
-  await gmail.close();
+  // 2. The popup: choose devices, send to the address, and it waits for the email.
+  api.sent = false;
+  api.history = [];
+  let popup = await harness.openPopup();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await harness.captureClipboard(popup);
+  await popup.click("#copy-address");
+  await popup.locator("#watch-text").getByText("Waiting for your email").waitFor();
+  await popup.locator("#copy-address").evaluate((button) => button.classList.remove("done"));
+  await popupImage(
+    await capturePopup(popup),
+    "Send your email to your preview address",
+    "Use the test send in your email platform, Gmail or Outlook. MailSlurp captures it on real phones and email apps.",
+    "screenshot-2-popup-steps.png",
+  );
+  await worker.evaluate(() => chrome.storage.session.remove("watch"));
+  await popup.close();
 
-  // 4. Any email platform's test-send field.
-  const esp = await context.newPage();
-  await esp.goto("https://app.example-esp.test/campaigns/42/edit");
-  await layoutForPopup(esp, 'main { grid-template-columns: 420px 1fr 380px !important; } [role="dialog"] { grid-column: 1; grid-row: 1; } .canvas { grid-column: 2; grid-row: 1; }');
-  await insertWithPopup(esp, "https://app.example-esp.test/*");
-  await esp.screenshot({ path: out("screenshot-4-test-send-field.png") });
-  await esp.close();
+  // 4. Recent previews, ready to open or share.
+  api.sent = true;
+  api.runId = "run-store";
+  api.runStatus = "ready";
+  api.history = [
+    { id: "run-store-2", subject: "[Test] November newsletter", minutesAgo: 95, status: "ready" },
+    { id: "run-store-3", subject: "[Test] Welcome series, email 2", minutesAgo: 26 * 60, status: "ready" },
+  ];
+  popup = await harness.openPopup();
+  await popup.locator('#runs-body tr[data-run-id="run-store-3"]').waitFor();
+  await popupImage(
+    await capturePopup(popup),
+    "Open or share every preview",
+    "Your recent previews stay in the toolbar. Share a link with your team, no MailSlurp login needed.",
+    "screenshot-4-recent-previews.png",
+  );
+  await popup.close();
+  api.history = [];
 
   // Small promo tile, 440 x 280.
   const icon = readFileSync(join(root, "icons/icon-128.png")).toString("base64");

@@ -1,7 +1,7 @@
 # Submitting to the Chrome Web Store
 
 What to do in the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole)
-to publish version 0.2.0. Copy the text from [STORE_LISTING.md](STORE_LISTING.md).
+to publish version 0.3.0. Copy the text from [STORE_LISTING.md](STORE_LISTING.md).
 
 ## Before you start
 
@@ -24,29 +24,28 @@ npm run test:e2e
 npm run build
 ```
 
-Upload `dist/esp-device-preview-extension-0.2.0.zip`.
+Upload `dist/esp-device-preview-extension-0.3.0.zip`.
 
 ## Create the item
 
 1. Click **New item** and upload the zip.
 2. **Package** tab: check the name `MailSlurp Email Preview: real device screenshots`, version
-   `0.2.0` and the summary. They come from `manifest.json`.
+   `0.3.0` and the summary. They come from `manifest.json`.
 3. **Store listing** tab:
    - **Description**: paste the description block.
    - **Category**: Developer Tools.
    - **Language**: English.
    - **Store icon**: `icons/icon-128.png`.
    - **Screenshots**: upload `store/screenshot-1-editor-button.png`,
-     `store/screenshot-2-any-page-insert.png`, `store/screenshot-3-results-ready.png` and
-     `store/screenshot-4-test-send-field.png`, in that order.
+     `store/screenshot-2-popup-steps.png`, `store/screenshot-3-results-ready.png` and
+     `store/screenshot-4-recent-previews.png`, in that order.
    - **Small promo tile**: `store/promo-small-440x280.png`. Leave the marquee tile empty.
    - **Homepage URL**: `https://www.mailslurp.com/docs/device-renders/`.
    - **Support URL**: `https://www.mailslurp.com/support/`.
    - **Mature content**: No.
 4. **Privacy** tab:
    - **Single purpose**: paste the single purpose text.
-   - **Permission justifications**: paste the texts for `activeTab`, `scripting`, `storage` and
-     the host permission.
+   - **Permission justifications**: paste the texts for `storage` and the host permission.
    - **Remote code**: No.
    - **Data usage**: tick **Authentication information** only, then tick the three certifications.
    - **Privacy policy URL**:
@@ -62,12 +61,11 @@ Review usually takes a few days. Google emails the contact address if a reviewer
 
 ## Before or soon after launch
 
-- Raise `recommendedVersion` in the API's `/extensions/v1/config` to `0.2.0` once the store version
+- Raise `recommendedVersion` in the API's `/extensions/v1/config` to `0.3.0` once the store version
   is live; `minimumSupportedVersion` can stay at `0.1.0`.
 - Once the store listing has a URL, link it from the device preview pages and docs.
-- Try **Insert into this page** in a signed-in Gmail and Outlook.com compose window, and the
-  **Preview on devices** button in a signed-in Klaviyo account. So far these are tested against
-  local pages shaped like them.
+- Try the **Preview on devices** button in a signed-in Mailchimp and Klaviyo account. So far it
+  is tested against local pages shaped like their editors.
 
 ## Releasing an update
 

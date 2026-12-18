@@ -173,6 +173,13 @@
       },
 
       // A public link to the screenshots that works without a MailSlurp login, until it expires.
+      // Revokes this browser's sign-in (an extension installation credential) on the server.
+      // Answers 400 for an ordinary API key, which is never revoked this way.
+      async signOut() {
+        const { data } = await request("POST", "/extensions/v1/sign-out", { timeoutMs: 10000 });
+        return data;
+      },
+
       async createShareLink(runId, { label, expiresInDays } = {}) {
         const days = expiresInDays || 30;
         const { data } = await request(
@@ -188,14 +195,20 @@
         return data;
       },
 
-      // Received test emails, including ones that could not start a preview and why. This is a
-      // public device preview endpoint, so only API-key users can call it.
+      // Received test emails, including ones that could not start a preview and why. A sign-in
+      // reads the extension endpoint (APIs from December 2026); null when the API is older.
       async listEmailSubmissions({ since, localPart, limit }) {
-        if (authType !== "apiKey") return null;
-        const { data } = await request("GET", "/emails/device-previews/email-submissions", {
-          query: { since, localPart, limit: limit || 20 },
-        });
-        return data || [];
+        const path =
+          authType === "apiKey"
+            ? "/emails/device-previews/email-submissions"
+            : "/extensions/v1/device-previews/email-submissions";
+        try {
+          const { data } = await request("GET", path, { query: { since, localPart, limit: limit || 20 } });
+          return Array.isArray(data) ? data : [];
+        } catch (error) {
+          if (error.status === 404) return null;
+          throw error;
+        }
       },
     };
   }

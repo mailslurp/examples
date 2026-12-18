@@ -2,7 +2,7 @@ const logic = self.MsdpLogic;
 const $ = (id) => document.getElementById(id);
 
 let savedKey = "";
-let fullDomain = "";
+let statusTimer = null;
 
 function send(type, payload) {
   return chrome.runtime.sendMessage({ type, ...(payload || {}) }).then((response) => {
@@ -16,37 +16,9 @@ function send(type, payload) {
 }
 
 function setText(id, text, isError) {
-  $(id).textContent = text || "";
-  $(id).className = isError ? "hint error" : "hint";
-}
-
-function updateAddressPreview() {
-  if (!fullDomain) {
-    $("address-preview").textContent = "";
-    return;
-  }
-  try {
-    const address = logic.buildPreviewAddress($("local-part").value, fullDomain);
-    setText("address-preview", `Your preview address: ${address}`);
-  } catch (error) {
-    setText("address-preview", error.message, true);
-  }
-}
-
-function showProfiles(profiles) {
-  const list = $("profiles");
-  list.replaceChildren();
-  const seen = new Set();
-  for (const profile of [{ localPart: logic.DEFAULT_LOCAL_PART, displayName: "Default clients" }, ...(profiles || [])]) {
-    if (!profile.localPart || seen.has(profile.localPart)) continue;
-    seen.add(profile.localPart);
-    const option = document.createElement("option");
-    option.value = profile.localPart;
-    option.label = profile.targetCount
-      ? `${profile.displayName} (${profile.targetCount} clients)`
-      : profile.displayName;
-    list.appendChild(option);
-  }
+  const element = $(id);
+  element.textContent = text || "";
+  element.classList.toggle("error", Boolean(isError));
 }
 
 function showAccount(section) {
@@ -59,7 +31,7 @@ function showPlan(plan) {
   const hasText = Boolean(plan && plan.text);
   $("plan").hidden = !hasText;
   if (!hasText) return;
-  $("plan").className = plan.state === "upgrade" || plan.state === "disabled" ? "hint error" : "hint";
+  $("plan").className = plan.state === "upgrade" || plan.state === "disabled" ? "sub error" : "sub";
   $("plan-text").textContent = plan.text;
   $("plan-upgrade").hidden = !plan.upgradeUrl;
   if (plan.upgradeUrl) $("plan-upgrade").href = plan.upgradeUrl;
@@ -83,8 +55,6 @@ async function loadAccount() {
     );
   }
   if (!state.configured) {
-    fullDomain = "";
-    updateAddressPreview();
     const pending = state.pendingSignIn;
     if (pending && !pending.status) {
       showAccount("account-pending");
@@ -106,13 +76,10 @@ async function loadAccount() {
   showAccount("account-signed-in");
   $("account-text").textContent =
     state.authType === "installation"
-      ? `Signed in as ${state.accountEmail || "your MailSlurp account"}.`
-      : `Connected with an API key${state.accountEmail ? ` for ${state.accountEmail}` : ""}.`;
+      ? state.accountEmail || "Signed in"
+      : `API key${state.accountEmail ? ` for ${state.accountEmail}` : ""}`;
   $("sign-out").textContent = state.authType === "installation" ? "Sign out" : "Disconnect";
   showPlan(state.plan);
-  fullDomain = logic.domainFromAddress(state.address);
-  showProfiles(state.profiles);
-  updateAddressPreview();
 }
 
 async function signIn() {
@@ -126,11 +93,24 @@ async function signIn() {
 }
 
 async function signOut() {
-  await send("signOut");
+  const result = await send("signOut");
   savedKey = "";
   $("saved-key").textContent = "";
   await loadAccount();
-  setText("account-status", "Signed out of this browser.");
+  setText("account-status", "");
+  // A sign-in the API could not revoke (older API, offline) is still listed in MailSlurp.
+  if (result.hadInstallation && !result.revoked) {
+    $("account-status").replaceChildren(
+      "Signed out here. To revoke the sign-in too, open ",
+      Object.assign(document.createElement("a"), {
+        href: logic.EXTENSIONS_SETTINGS_URL,
+        target: "_blank",
+        rel: "noopener",
+        textContent: "Extensions in MailSlurp",
+      }),
+      ".",
+    );
+  }
 }
 
 async function testConnection() {
@@ -141,8 +121,9 @@ async function testConnection() {
   }
   setText("key-status", "Checking your MailSlurp account...");
   try {
-    const result = await send("testConnection", { apiKey, localPart: $("local-part").value });
-    setText("key-status", `Connected. Send emails to ${result.address} to preview them on devices.`);
+    const { localPart } = await chrome.storage.local.get("localPart");
+    const result = await send("testConnection", { apiKey, localPart });
+    setText("key-status", `Connected: ${result.address}`);
     return true;
   } catch (error) {
     setText("key-status", error.message, true);
@@ -173,30 +154,21 @@ async function clearKey() {
   await loadAccount();
 }
 
-async function saveSettings(event) {
-  event.preventDefault();
-  let localPart;
-  try {
-    localPart = logic.normalizeLocalPart($("local-part").value);
-  } catch (error) {
-    setText("status", error.message, true);
-    return;
-  }
+// Switches save as soon as they change.
+async function saveSettings() {
   await chrome.storage.local.set({
-    localPart,
     openResults: $("open-results").checked,
     keepOtherRecipients: $("keep-others").checked,
   });
-  $("local-part").value = localPart;
-  updateAddressPreview();
-  setText("status", "Saved.");
+  setText("status", "Saved");
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => setText("status", ""), 1500);
 }
 
 async function init() {
   const stored = await chrome.storage.local.get(Object.keys(logic.DEFAULT_SETTINGS));
   const settings = { ...logic.DEFAULT_SETTINGS, ...stored };
   savedKey = settings.apiKey || "";
-  $("local-part").value = settings.localPart || logic.DEFAULT_LOCAL_PART;
   $("open-results").checked = settings.openResults !== false;
   $("keep-others").checked = Boolean(settings.keepOtherRecipients);
   if (savedKey) {
@@ -216,8 +188,8 @@ async function init() {
   $("key-form").addEventListener("submit", saveKey);
   $("test").addEventListener("click", testConnection);
   $("clear").addEventListener("click", clearKey);
-  $("settings-form").addEventListener("submit", saveSettings);
-  $("local-part").addEventListener("input", updateAddressPreview);
+  $("open-results").addEventListener("change", saveSettings);
+  $("keep-others").addEventListener("change", saveSettings);
   chrome.storage.onChanged.addListener((changes, area) => {
     // A removed request needs no reload: cancelling clears it after its reason is shown.
     if (area === "session" && changes.pendingSignIn && changes.pendingSignIn.newValue) loadAccount();

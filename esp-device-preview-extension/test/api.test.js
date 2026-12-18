@@ -110,15 +110,40 @@ test("createShareLink posts a label and an expiry about 30 days out", async () =
   assert.ok(days > 29.9 && days < 30.1);
 });
 
-test("submissions are read only with an API key", async () => {
+test("submissions: an API key reads the device preview endpoint, a sign-in the extension endpoint", async () => {
   const { impl, calls } = fakeFetch({
     "GET /emails/device-previews/email-submissions": () => ({ body: [{ id: "s1" }] }),
+    "GET /extensions/v1/device-previews/email-submissions": () => ({ body: [{ id: "s2", status: "FAILED" }] }),
   });
   const keyClient = createClient({ apiKey: "k", authType: "apiKey", fetchImpl: impl });
   assert.deepEqual(await keyClient.listEmailSubmissions({ since: "x", localPart: "all" }), [{ id: "s1" }]);
   const signedIn = createClient({ apiKey: "bex_x_y", authType: "installation", fetchImpl: impl });
+  assert.deepEqual(await signedIn.listEmailSubmissions({ since: "x", localPart: "all" }), [{ id: "s2", status: "FAILED" }]);
+  assert.equal(calls[1].url.searchParams.get("localPart"), "all");
+  assert.equal(calls[1].init.headers["x-api-key"], "bex_x_y");
+});
+
+test("submissions: an API without the extension endpoint gives null, other errors throw", async () => {
+  const older = fakeFetch({
+    "GET /extensions/v1/device-previews/email-submissions": () => ({ status: 404, body: { message: "Not found" } }),
+  });
+  const signedIn = createClient({ apiKey: "bex_x_y", authType: "installation", fetchImpl: older.impl });
   assert.equal(await signedIn.listEmailSubmissions({ since: "x", localPart: "all" }), null);
-  assert.equal(calls.length, 1);
+  const failing = fakeFetch({
+    "GET /extensions/v1/device-previews/email-submissions": () => ({ status: 500, body: "boom" }),
+  });
+  await assert.rejects(
+    createClient({ apiKey: "bex_x_y", authType: "installation", fetchImpl: failing.impl }).listEmailSubmissions({}),
+  );
+});
+
+test("signOut revokes the extension's own sign-in", async () => {
+  const { impl, calls } = fakeFetch({
+    "POST /extensions/v1/sign-out": () => ({ body: { id: "inst-1", deleted: true } }),
+  });
+  const client = createClient({ apiKey: "bex_x_y", authType: "installation", fetchImpl: impl });
+  assert.deepEqual(await client.signOut(), { id: "inst-1", deleted: true });
+  assert.equal(calls[0].init.headers["x-api-key"], "bex_x_y");
 });
 
 test("the pairing flow: start, status and a one-time exchange, with no credential", async () => {

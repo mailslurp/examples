@@ -60,7 +60,7 @@ for (const file of filesUnder(join(root, "src"))) {
 }
 
 // Every permission must be one the README and store listing explain.
-const expectedPermissions = ["activeTab", "scripting", "storage"];
+const expectedPermissions = ["storage"];
 const permissions = [...(manifest.permissions || [])].sort();
 if (JSON.stringify(permissions) !== JSON.stringify(expectedPermissions)) {
   fail(`unexpected permissions ${permissions.join(", ")}; update the README and store listing first`);

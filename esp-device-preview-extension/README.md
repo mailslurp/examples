@@ -2,8 +2,9 @@
 
 A Chrome extension that shows how an email looks on real phones and email apps. Send the email to
 your MailSlurp preview address from Gmail, Outlook.com, Mailchimp, Klaviyo or any other email
-platform, and MailSlurp captures screenshots on real email clients and devices. The extension puts
-the address where it needs to go and opens the results when they are ready.
+platform, and MailSlurp captures screenshots on real email clients and devices. The extension gives
+you the address, opens the screenshots when they are ready and keeps your recent previews a click
+away.
 
 The extension never sends anything itself. You click your own **Send** or **Send test** button,
 so you always see who the email goes to.
@@ -13,7 +14,7 @@ so you always see who the email goes to.
 1. Download or clone this folder.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
 3. Click **Load unpacked** and choose this folder (the one that contains `manifest.json`).
-4. The options page opens. Click **Sign in with MailSlurp**. A MailSlurp tab opens; sign in if
+4. The settings page opens. Click **Sign in with MailSlurp**. A MailSlurp tab opens; sign in if
    asked, check that the code matches the one the extension shows, and click **Approve**. The tab
    closes and the extension shows your preview address, such as `all@abc123.emailondevice.com`.
 
@@ -22,26 +23,31 @@ device previews, the popup shows how many are left.
 
 ### Use an API key instead
 
-If you prefer, open **Use an API key instead** on the options page and paste a key from
-[API keys](https://app.mailslurp.com/developers/api-keys/). Signing in is recommended: it gives
-the extension its own credential that you can revoke separately, without changing your API keys.
+If you prefer, open **Connect with an API key instead** in the extension's settings and paste a key
+from [API keys](https://app.mailslurp.com/developers/api-keys/). Signing in is recommended: it
+gives the extension its own credential that you can revoke separately, without changing your API
+keys.
 
 ## Using it
 
-### Any email page: Insert into this page
+### The popup: three steps
 
-Open a compose window or a test-send dialog, click the MailSlurp icon in the toolbar and click
-**Insert into this page**. The extension looks for the recipient field (the focused field if it is
-a recipient field, otherwise the most likely To or test-recipient field) and puts your preview
-address in it. In fields that turn addresses into chips, such as Gmail's and Outlook.com's To
-fields, it commits the address so it becomes a recipient. It never touches the subject or the
-message body and never clicks Send.
+Click the MailSlurp icon in the toolbar.
 
-If the page has no recipient field, or Chrome does not let extensions change the page, the
-address is copied to the clipboard instead and the popup says so.
+1. **Choose devices.** `All devices` renders on your account's default clients. Each saved
+   [device preview profile](https://app.mailslurp.com/device-previews/profiles/) is listed by name
+   and changes the address to that profile's, such as `marketing@abc123.emailondevice.com`.
+2. **Send your email to this address.** Copy the address and use it as the recipient of a test
+   send in your email platform, or of an email from Gmail or Outlook. After you copy it, the
+   extension waits up to 15 minutes for MailSlurp to receive the email and opens the screenshots
+   in a new tab when the preview starts. The info button explains this in the popup.
+3. **View the screenshots.** A table lists the previews sent to this address in the last 7 days,
+   newest first, with how many screenshots are ready. Each row opens the screenshots or copies a
+   share link (a link that opens without a MailSlurp login for 30 days).
 
-After inserting, the extension waits up to 15 minutes for MailSlurp to receive the email and opens
-the results in a new tab when the preview starts.
+If your account is using free previews, one line at the bottom shows how many are left, for
+example "1 free device preview left." When they are used up it says so and links to **Upgrade**.
+Paid plans see nothing extra. The cog at the top right opens the settings.
 
 ### Mailchimp and Klaviyo: Preview on devices
 
@@ -52,26 +58,16 @@ after you click the platform's **Send test**, and offers **Open results** and **
 when the screenshots are ready. When the test dialog is already open, a **Use my MailSlurp preview
 address** button appears under the recipient field.
 
-### The popup
+## Settings
 
-The popup shows who you are signed in as, your preview address with **Copy**, **Insert into this
-page**, and your latest preview from the last 7 days with **Open latest preview** and **Copy share
-link** (a link that opens without a MailSlurp login for 30 days).
+- **Account**: who you are signed in as, free previews left, and **Sign out**.
+- **Open screenshots automatically**: on by default. Turn it off to open them from the popup.
+- **Keep other test recipients**: off by default, so on Mailchimp and Klaviyo the preview address
+  replaces whatever the test-send dialog remembered from the last test. Turn it on to add the
+  preview address to the existing recipients instead.
+- **Connect with an API key instead**: see above.
 
-If your account is using free previews, one line shows how many are left, for example "1 free
-device preview left." When they are used up it says so and links to **Upgrade**. Paid plans see
-nothing extra.
-
-## Options
-
-- **Address name**: the part before the `@`. `all` renders on your default clients. Use the name
-  of a [device preview profile](https://app.mailslurp.com/device-previews/profiles/) to render on
-  that profile's clients instead; the field suggests your saved profiles.
-- **Open the results in a new tab when MailSlurp receives the email**: on by default.
-- **Keep other addresses already in a test recipient field**: off by default, so the preview
-  address replaces whatever a test-send dialog remembered from the last test. Turn it on to add
-  the preview address to the existing recipients instead. Compose windows such as Gmail and
-  Outlook.com always keep the recipients already there.
+Switches save as soon as you change them.
 
 ## Signing in and out
 
@@ -90,33 +86,35 @@ All other calls use that credential with the `/extensions/v1` API: `config` (ver
 `device-previews/bootstrap` (account, address, profiles, plan and recent runs), `wait`,
 `runs/{id}` and `runs/{id}/share-link`.
 
-**Sign out** removes the credential from this browser. To revoke the extension's access on the
-server as well, open [Extensions](https://app.mailslurp.com/settings/extensions/) in your MailSlurp
-settings and remove the browser there.
+**Sign out** revokes this browser's sign-in on the server (`POST /extensions/v1/sign-out`) and
+removes the credential from the browser. If the API cannot be reached, the credential is still
+removed and the settings page links to [Extensions](https://app.mailslurp.com/settings/extensions/)
+in your MailSlurp settings, where you can remove the browser. An API key is only forgotten, never
+revoked: it belongs to your account, not to the extension.
 
 ## Permissions
 
 | Permission | Why |
 | --- | --- |
-| `storage` | Saves the sign-in credential (or API key), the address name and two on/off settings in this browser profile. Local storage is limited to the extension's own pages and service worker. |
-| `activeTab` | Lets **Insert into this page** act on the tab you are looking at, only after you click the toolbar button, and only for that tab. |
-| `scripting` | Runs the insert script in that tab when you click **Insert into this page**. |
+| `storage` | Saves the sign-in credential (or API key), the chosen devices and two on/off settings in this browser profile. Local storage is limited to the extension's own pages and service worker. |
 | `https://api.mailslurp.com/*` | Signs in, gets the preview address and follows preview runs. Only the extension's service worker calls it. |
 | Content script on `https://*.admin.mailchimp.com/*` and `https://www.klaviyo.com/*` | Adds the **Preview on devices** button and fills the test recipient field. It does not read your email content, lists or audiences. |
 
 The extension does not ask for access to all websites, your browsing history, your tabs or your
 clipboard contents. Copying the address uses the standard clipboard write that follows your click.
-The content scripts and the insert script never see the credential: they talk to the service
-worker, which makes every MailSlurp request and checks that messages come from this extension.
+The content scripts never see the credential: they talk to the service worker, which makes every
+MailSlurp request and checks that messages come from this extension.
 
 ## Design choices
 
 - **You send the email.** The extension fills the recipient and stops. Sending through each
   platform's API would need Mailchimp OAuth, a Klaviyo private key and so on; filling the native
   field needs none of them and keeps the final send in your hands.
-- **No broad host access.** Gmail, Outlook.com, HubSpot, Brevo and every other platform are
-  handled by `activeTab`, which Chrome grants for one tab when you click the toolbar button. The
-  install prompt therefore only mentions Mailchimp, Klaviyo and MailSlurp.
+- **No broad host access.** On Gmail, Outlook.com, HubSpot, Brevo and every other platform you
+  paste the copied address yourself, so the extension needs no access to those sites. The install
+  prompt only mentions Mailchimp, Klaviyo and MailSlurp.
+- **Copying is the cue.** Copying the address is the moment an email is on its way, so the
+  extension starts waiting for it then, without a separate button.
 - **The preview address replaces old test recipients by default.** Test-send dialogs prefill the
   last recipients. Replacing them avoids an accidental send to colleagues; the option above
   restores the old behaviour.
@@ -130,21 +128,16 @@ worker, which makes every MailSlurp request and checks that messages come from t
 
 - Platforms change their pages without notice. The Mailchimp and Klaviyo button is placed by the
   button text (`Send test`, `Send a Test Email`, `Preview & test`) and, in the Mailchimp builder,
-  by the button's `data-id`. If a new layout hides it, use **Insert into this page** or copy the
-  address from the popup.
-- **Insert into this page** is tested against local pages shaped like Gmail compose, Outlook.com
-  compose and a generic test-send dialog, not against signed-in Gmail or Outlook.com accounts.
-  Chrome does not let extensions change the Chrome Web Store or `chrome://` pages, and the insert
-  cannot reach fields inside cross-origin frames; the address is copied in those cases.
+  by the button's `data-id`. If a new layout hides it, copy the address from the popup.
 - The Klaviyo flow is built from Klaviyo's documented previewer and tested against a local
   fixture, not a signed-in Klaviyo account. Klaviyo counts each test recipient towards its monthly
   preview email limit. Mailchimp's own limits on test emails apply.
 - Results open in the MailSlurp app. If the browser is not signed in to MailSlurp, the tab asks you
   to sign in and then shows the run. **Copy share link** gives a link that opens without signing in.
-- The extension watches for 15 minutes after a click, then follows rendering for up to 10 minutes.
-  Longer runs are still available from the popup and in MailSlurp.
-- When you are signed in (rather than using an API key), the extension cannot yet tell you why
-  MailSlurp rejected an email; it shows the run once it starts.
+- The extension waits for 15 minutes after you copy the address, then follows rendering for up to
+  10 minutes. Longer runs are still listed in the popup and in MailSlurp.
+- On APIs older than December 2026, a signed-in browser (rather than an API key) cannot tell you
+  why MailSlurp rejected an email; it shows the run once it starts.
 - Chrome and Chromium based browsers from version 116.
 
 ## Development
@@ -154,19 +147,36 @@ npm install
 npx playwright install chromium   # once, for the end-to-end tests and store images
 npm test                # unit tests for the address, recipient, plan, run and error logic and the API client
 npm run test:e2e        # loads the extension in Playwright Chromium against local fixtures and a mocked API
+npm run test:e2e:live   # the same browser, against the real MailSlurp API (see below)
 npm run build           # checks the manifest and writes dist/esp-device-preview-extension-<version>.zip
 npm run store-assets    # re-captures the Chrome Web Store screenshots and promo tile in store/
 npm run icons           # re-renders icons/*.png from icons/mailslurp-icon-source.svg
 ```
 
-The end-to-end tests serve the fixtures in `test/fixtures/` on the real Mailchimp, Klaviyo, Gmail
-and Outlook.com host names and answer the MailSlurp API with a mock (`test/e2e/harness.mjs`), so
-they need no account and send no email. They cover sign-in, the plan states, the editor buttons,
-**Insert into this page** in Gmail-like, Outlook.com-like and generic test-send pages, the
-clipboard fallback, sign out and the API key option. Playwright cannot click Chrome's toolbar
-button, so the tests load a temporary copy of the extension that has host access to the fixture
-hosts in place of the `activeTab` grant; the published manifest is unchanged. Set
+The end-to-end tests serve the fixtures in `test/fixtures/` on the real Mailchimp and Klaviyo host
+names and answer the MailSlurp API with a mock (`test/e2e/harness.mjs`), so they need no account
+and send no email. They cover sign-in, the three popup steps, choosing devices, copying the
+address and waiting for the email, the recent previews table, opening results when Chrome has no
+window, the settings page, the plan states, the editor buttons, sign out and the API key option.
+Playwright cannot click Chrome's toolbar button, so the tests open the popup in a tab. Set
 `E2E_SCREENSHOTS=<folder>` to save screenshots of each step.
+
+`npm run test:e2e:live` runs the same browser tests against the real MailSlurp API. Put an API key
+in `.env` in this folder (it is git-ignored):
+
+```bash
+MAILSLURP_API_KEY=your-api-key
+# MAILSLURP_API_URL=https://api-staging.mailslurp.com   # optional: another environment
+# MAILSLURP_APP_URL=https://app-staging.mailslurp.com
+# LIVE_SEND=0                                          # optional: skip the real test email
+```
+
+The key stands in for the signed-in user: it approves the extension's pairing as the dashboard
+does, sends one test email to the account's preview address after the popup copies it, waits for
+the screenshots tab and every screenshot, copies and opens the share link, then signs out, which
+revokes the installation. Mailchimp and Klaviyo are the same local stand-in pages as the mocked
+tests. Without a key the live tests skip. A full run uses one device preview, or a free preview
+credit, and takes a few minutes.
 
 `npm run live-check` checks a real account without the browser. Put `MAILSLURP_API_KEY` in your
 environment, then:

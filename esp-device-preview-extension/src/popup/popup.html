@@ -6,74 +6,109 @@
     <link rel="stylesheet" href="../ui.css" />
   </head>
   <body class="popup" data-component="Popup">
-    <header class="title">
-      <img src="../../icons/icon-32.png" alt="" width="20" height="20" />
-      <h1>MailSlurp Email Preview</h1>
+    <header class="bar">
+      <span class="brand">
+        <img src="../../icons/icon-32.png" alt="" width="20" height="20" />
+        <span>Email Preview</span>
+      </span>
+      <button id="open-settings" type="button" class="icon-button" aria-label="Settings" title="Settings">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M7.84 1.804A1 1 0 0 1 8.82 1h2.36a1 1 0 0 1 .98.804l.331 1.652a6.993 6.993 0 0 1 1.929 1.115l1.598-.54a1 1 0 0 1 1.186.447l1.18 2.044a1 1 0 0 1-.205 1.251l-1.267 1.113a7.047 7.047 0 0 1 0 2.228l1.267 1.113a1 1 0 0 1 .206 1.25l-1.18 2.045a1 1 0 0 1-1.187.447l-1.598-.54a6.993 6.993 0 0 1-1.929 1.115l-.33 1.652a1 1 0 0 1-.98.804H8.82a1 1 0 0 1-.98-.804l-.331-1.652a6.993 6.993 0 0 1-1.929-1.115l-1.598.54a1 1 0 0 1-1.186-.447l-1.18-2.044a1 1 0 0 1 .205-1.251l1.267-1.114a7.05 7.05 0 0 1 0-2.227L1.821 7.773a1 1 0 0 1-.206-1.25l1.18-2.045a1 1 0 0 1 1.187-.447l1.598.54A6.992 6.992 0 0 1 7.51 3.456l.33-1.652ZM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd"/></svg>
+      </button>
     </header>
 
-    <p id="message" class="muted" role="status">Loading...</p>
+    <main>
+      <p id="message" role="status" hidden></p>
 
-    <section id="signed-out" hidden>
-      <p>See your email on real phones and email apps. Send it to your MailSlurp preview address and get screenshots.</p>
-      <div class="actions">
-        <button id="sign-in" type="button" class="primary">Sign in with MailSlurp</button>
-      </div>
-      <p class="small">
-        New to MailSlurp? <a id="sign-up" href="#">Create a free account</a>
-      </p>
-    </section>
+      <section id="signed-out" class="intro" hidden>
+        <h1>See your email on real phones and email apps</h1>
+        <button id="sign-in" type="button" class="primary block">Sign in with MailSlurp</button>
+        <p class="sub">New to MailSlurp? <a id="sign-up" href="#">Create a free account</a></p>
+      </section>
 
-    <section id="pending" hidden>
-      <p id="pending-text">Approve the connection in the MailSlurp tab. Check that it shows this code:</p>
-      <p class="code" id="pending-code"></p>
-      <div class="actions">
-        <button id="pending-open" type="button" class="primary">Open approval page</button>
-        <button id="pending-cancel" type="button">Cancel</button>
-      </div>
-    </section>
-
-    <section id="signed-in" hidden>
-      <p id="account" class="muted small"></p>
-      <p id="plan" class="small" hidden><span id="plan-text"></span> <a id="plan-upgrade" href="#" hidden>Upgrade</a></p>
-
-      <h2>Your preview address</h2>
-      <div class="address">
-        <code id="address"></code>
-        <button id="copy-address" type="button">Copy</button>
-      </div>
-      <div class="actions">
-        <button id="insert" type="button" class="primary">Insert into this page</button>
-      </div>
-      <p id="insert-status" class="small" role="status" hidden></p>
-      <p class="muted small">
-        Send your email to this address from Gmail, Outlook, your email platform's test send or anywhere else.
-        MailSlurp captures it on real email apps and devices.
-      </p>
-
-      <section id="watch-section" hidden>
-        <p id="watch-text" class="small" role="status"></p>
-        <div class="actions">
-          <button id="watch-stop" type="button">Stop waiting</button>
+      <section id="pending" class="intro" hidden>
+        <h1>Approve in MailSlurp</h1>
+        <p class="sub">Check that the MailSlurp tab shows this code.</p>
+        <p class="code" id="pending-code"></p>
+        <div class="row">
+          <button id="pending-open" type="button" class="primary">Open approval page</button>
+          <button id="pending-cancel" type="button" class="ghost">Cancel</button>
         </div>
       </section>
 
-      <section id="latest-section" hidden>
-        <h2>Latest preview</h2>
-        <p id="latest-subject"></p>
-        <p id="latest-status" class="muted small"></p>
-        <div class="actions">
-          <button id="open-latest" type="button" class="primary">Open latest preview</button>
-          <button id="share-latest" type="button">Copy share link</button>
-        </div>
-      </section>
-    </section>
+      <section id="signed-in" hidden>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">1</span>
+              <h2><label for="profile"><span class="sr-only">Step 1: </span>Choose devices</label></h2>
+            </div>
+            <div class="select">
+              <select id="profile"></select>
+            </div>
+          </li>
 
-    <footer class="footer">
-      <a id="open-options" href="#">Options</a>
-      <a id="use-api-key" href="#" hidden>Use an API key instead</a>
-      <a id="sign-out" href="#" hidden>Sign out</a>
-      <a href="https://www.mailslurp.com/docs/device-renders/" target="_blank" rel="noopener">Help</a>
-    </footer>
+          <li class="step">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">2</span>
+              <h2><span class="sr-only">Step 2: </span>Send your email to this address</h2>
+              <button type="button" class="info-toggle" aria-expanded="false" aria-controls="send-info" aria-label="How to send it" title="How to send it">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-7-4a1 1 0 1 1-2 0 1 1 0 0 1 2 0ZM9 9a.75.75 0 0 0 0 1.5h.253a.25.25 0 0 1 .244.304l-.459 2.066A1.75 1.75 0 0 0 10.747 15H11a.75.75 0 0 0 0-1.5h-.253a.25.25 0 0 1-.244-.304l.459-2.066A1.75 1.75 0 0 0 9.253 9H9Z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+            <p id="send-info" class="info" hidden>
+              Use your email platform's test send, or send from Gmail or Outlook. The screenshots open in a new tab
+              when MailSlurp receives the email.
+            </p>
+            <div class="field">
+              <code id="address"></code>
+              <button id="copy-address" type="button" class="icon-button" aria-label="Copy address" title="Copy address">
+                <svg class="when-idle" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3.5A1.5 1.5 0 0 1 8.5 2h3.879a1.5 1.5 0 0 1 1.06.44l3.122 3.12A1.5 1.5 0 0 1 17 6.622V12.5a1.5 1.5 0 0 1-1.5 1.5h-1v-3.379a3 3 0 0 0-.879-2.121L10.5 5.379A3 3 0 0 0 8.379 4.5H7v-1Z"/><path d="M4.5 6A1.5 1.5 0 0 0 3 7.5v9A1.5 1.5 0 0 0 4.5 18h7a1.5 1.5 0 0 0 1.5-1.5v-5.879a1.5 1.5 0 0 0-.44-1.06L9.44 6.439A1.5 1.5 0 0 0 8.378 6H4.5Z"/></svg>
+                <svg class="when-done" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>
+              </button>
+            </div>
+            <p id="watch" class="status" role="status" hidden><span class="spinner" aria-hidden="true"></span><span id="watch-text"></span></p>
+          </li>
+
+          <li class="step">
+            <div class="step-head">
+              <span class="num" aria-hidden="true">3</span>
+              <h2><span class="sr-only">Step 3: </span>View the screenshots</h2>
+            </div>
+            <table id="runs" hidden>
+              <thead>
+                <tr>
+                  <th scope="col">Email</th>
+                  <th scope="col" class="num-col">Screens</th>
+                  <th scope="col"><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="runs-body"></tbody>
+            </table>
+            <p id="runs-empty" class="sub" hidden>Your previews appear here.</p>
+          </li>
+        </ol>
+
+        <p id="plan" class="plan" hidden><span id="plan-text"></span> <a id="plan-upgrade" href="#" hidden>Upgrade</a></p>
+      </section>
+    </main>
+
+    <p id="announce" class="sr-only" role="status" aria-live="polite"></p>
+
+    <template id="run-row">
+      <tr>
+        <td class="email"><span class="subject"></span><span class="time"></span></td>
+        <td class="num-col"><span class="screens"></span></td>
+        <td class="row-actions">
+          <button type="button" class="icon-button open" aria-label="Open screenshots" title="Open screenshots">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 0 0-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 0 0 .75-.75v-4a.75.75 0 0 1 1.5 0v4A2.25 2.25 0 0 1 12.75 17h-8.5A2.25 2.25 0 0 1 2 14.75v-8.5A2.25 2.25 0 0 1 4.25 4h5a.75.75 0 0 1 0 1.5h-5Z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M6.194 12.753a.75.75 0 0 0 1.06.053L16.5 4.44v2.81a.75.75 0 0 0 1.5 0v-4.5a.75.75 0 0 0-.75-.75h-4.5a.75.75 0 0 0 0 1.5h2.553l-9.056 8.194a.75.75 0 0 0-.053 1.06Z" clip-rule="evenodd"/></svg>
+          </button>
+          <button type="button" class="icon-button share" aria-label="Copy share link" title="Copy share link">
+            <svg class="when-idle" viewBox="0 0 20 20" aria-hidden="true"><path d="M12.232 4.232a2.5 2.5 0 0 1 3.536 3.536l-1.225 1.224a.75.75 0 0 0 1.061 1.06l1.224-1.224a4 4 0 0 0-5.656-5.656l-3 3a4 4 0 0 0 .225 5.865.75.75 0 0 0 .977-1.138 2.5 2.5 0 0 1-.142-3.667l3-3Z"/><path d="M11.603 7.963a.75.75 0 0 0-.977 1.138 2.5 2.5 0 0 1 .142 3.667l-3 3a2.5 2.5 0 0 1-3.536-3.536l1.225-1.224a.75.75 0 0 0-1.061-1.06l-1.224 1.224a4 4 0 1 0 5.656 5.656l3-3a4 4 0 0 0-.225-5.865Z"/></svg>
+            <svg class="when-done" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>
+          </button>
+        </td>
+      </tr>
+    </template>
 
     <script src="../shared/logic.js"></script>
     <script src="popup.js"></script>

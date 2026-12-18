@@ -32,19 +32,17 @@ The extension talks only to the MailSlurp API at `https://api.mailslurp.com`:
   name (such as macOS) and the extension version. You approve the sign-in on
   `app.mailslurp.com`; the extension never sees your MailSlurp password.
 - With your credential, it gets your account email, preview address, device preview profiles,
-  plan status (such as how many free previews are left) and recent preview runs; waits for new
-  runs; reads the status of a run; and creates a share link when you click **Copy share link**.
+  plan status (such as how many free previews are left) and recent preview runs, including each
+  email's subject so the popup can list them; waits for new runs; reads the status of a run; and
+  creates a share link when you click **Copy share link**.
 
 It sends nothing to Google, Microsoft, Mailchimp, Klaviyo or anyone else. It has no analytics,
 tracking or advertising code and loads no code from the internet.
 
 ## What it does on web pages
 
-**Insert into this page.** Only when you click the toolbar button and then **Insert into this
-page**, Chrome lets the extension run its insert script in that one tab. The script reads the
-labels of the page's text fields to find the recipient field, writes your preview address into it,
-and reads that field to check the address was added. It does not read or change the subject or
-message body, does not click Send, and sends nothing from the page anywhere.
+Apart from Mailchimp and Klaviyo, the extension does not run on or read any web page. On other
+sites you paste the preview address yourself.
 
 **Mailchimp and Klaviyo.** On `*.admin.mailchimp.com` and `www.klaviyo.com` the extension:
 
@@ -62,14 +60,16 @@ you can see.
 
 ## Clipboard
 
-The extension writes your preview address or a share link to the clipboard when you click
-**Copy**, or when it cannot insert the address into a page. It never reads the clipboard.
+The extension writes your preview address or a share link to the clipboard when you click a copy
+button, or when it cannot fill the address into a Mailchimp or Klaviyo field. It never reads the
+clipboard.
 
 ## Revoking access
 
-Signing out removes the credential from this browser. To revoke it on MailSlurp's side as well,
-open [Extensions](https://app.mailslurp.com/settings/extensions/) in your MailSlurp settings and
-remove the browser.
+Signing out revokes the credential on MailSlurp's side and removes it from this browser. You can
+also remove the browser at any time under
+[Extensions](https://app.mailslurp.com/settings/extensions/) in your MailSlurp settings, which
+works even if the extension is no longer installed.
 
 ## Contact
 

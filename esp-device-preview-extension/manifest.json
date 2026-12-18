@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MailSlurp Email Preview: real device screenshots",
   "short_name": "MailSlurp Preview",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "See any email on real phones and email apps. Works with Gmail, Outlook.com, Mailchimp, Klaviyo and other email platforms.",
   "homepage_url": "https://www.mailslurp.com/docs/device-renders/",
   "minimum_chrome_version": "116",
@@ -28,9 +28,7 @@
     "service_worker": "src/background/service-worker.js"
   },
   "permissions": [
-    "storage",
-    "activeTab",
-    "scripting"
+    "storage"
   ],
   "host_permissions": [
     "https://api.mailslurp.com/*"

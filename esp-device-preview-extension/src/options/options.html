@@ -2,100 +2,85 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>MailSlurp Email Preview options</title>
+    <title>MailSlurp Email Preview settings</title>
     <link rel="stylesheet" href="../ui.css" />
   </head>
   <body class="options" data-component="Options">
-    <header class="title">
-      <img src="../../icons/icon-48.png" alt="" width="28" height="28" />
-      <h1>MailSlurp Email Preview</h1>
+    <header class="bar">
+      <span class="brand">
+        <img src="../../icons/icon-32.png" alt="" width="22" height="22" />
+        <h1>Email Preview settings</h1>
+      </span>
+      <a href="https://www.mailslurp.com/docs/device-renders/" target="_blank" rel="noopener">Help</a>
     </header>
-    <p class="muted">
-      See how your email looks on real email apps and devices. Send it to your MailSlurp preview address from Gmail,
-      Outlook.com, Mailchimp, Klaviyo or any other email platform, and MailSlurp captures screenshots. The extension
-      sends nothing itself: it puts the address in the recipient field and opens the results.
-    </p>
 
-    <section id="account-section">
-      <h2>Account</h2>
-      <div id="account-signed-out" hidden>
-        <div class="actions">
+    <main>
+      <section class="panel" id="account-section" aria-labelledby="account-heading">
+        <h2 id="account-heading">Account</h2>
+        <div id="account-signed-out" class="setting" hidden>
+          <span>
+            <span class="label">Not signed in</span>
+            <span class="sub">New to MailSlurp? <a id="sign-up" href="https://app.mailslurp.com/sign-up/?onboardingRequest=devicePreview&amp;source=chrome-extension" target="_blank" rel="noopener">Create a free account</a></span>
+          </span>
           <button id="sign-in" type="button" class="primary">Sign in with MailSlurp</button>
         </div>
-        <p class="hint">
-          New to MailSlurp?
-          <a id="sign-up" href="https://app.mailslurp.com/sign-up/?onboardingRequest=devicePreview&amp;source=chrome-extension" target="_blank" rel="noopener">Create a free account</a>,
-          then sign in here.
-        </p>
-      </div>
-      <div id="account-pending" hidden>
-        <p>Approve the connection in the MailSlurp tab. Check that it shows this code:</p>
-        <p class="code" id="pending-code"></p>
-        <div class="actions">
-          <button id="pending-open" type="button" class="primary">Open approval page</button>
-          <button id="pending-cancel" type="button">Cancel</button>
+        <div id="account-pending" class="setting" hidden>
+          <span>
+            <span class="label">Approve in the MailSlurp tab</span>
+            <span class="sub">Check that it shows <strong id="pending-code"></strong></span>
+          </span>
+          <span>
+            <button id="pending-cancel" type="button" class="ghost">Cancel</button>
+            <button id="pending-open" type="button" class="primary">Open approval page</button>
+          </span>
         </div>
-      </div>
-      <div id="account-signed-in" hidden>
-        <p id="account-text"></p>
-        <p id="plan" class="hint" hidden><span id="plan-text"></span> <a id="plan-upgrade" href="#" target="_blank" rel="noopener" hidden>Upgrade</a></p>
-        <div class="actions">
-          <button id="sign-out" type="button">Sign out</button>
+        <div id="account-signed-in" class="setting" hidden>
+          <span>
+            <span id="account-text" class="label"></span>
+            <span id="plan" class="sub" hidden><span id="plan-text"></span> <a id="plan-upgrade" href="#" target="_blank" rel="noopener" hidden>Upgrade</a></span>
+          </span>
+          <button id="sign-out" type="button" class="secondary">Sign out</button>
         </div>
-        <p class="hint">
-          Signing out removes the sign-in from this browser. To revoke it as well, open
-          <a href="https://app.mailslurp.com/settings/extensions/" target="_blank" rel="noopener">Extensions</a> in your MailSlurp settings.
-        </p>
-      </div>
-      <p id="account-status" role="status" class="hint"></p>
-    </section>
+        <p id="account-status" role="status" class="sub panel-status"></p>
+      </section>
 
-    <details id="api-key-section">
-      <summary>Use an API key instead</summary>
-      <form id="key-form">
-        <label for="api-key">API key</label>
-        <input id="api-key" type="password" autocomplete="off" spellcheck="false" />
-        <p class="hint">
-          Copy a key from <a href="https://app.mailslurp.com/developers/api-keys/" target="_blank" rel="noopener">API keys</a>
-          in MailSlurp. It is stored only in this browser profile and sent only to api.mailslurp.com. While you are signed
-          in, the extension uses the sign-in instead. <span id="saved-key"></span>
-        </p>
-        <div class="actions">
-          <button id="save-key" type="submit" class="primary">Save key</button>
-          <button id="test" type="button">Test connection</button>
-          <button id="clear" type="button">Remove key</button>
-        </div>
-        <p id="key-status" role="status" class="hint"></p>
-      </form>
-    </details>
+      <section class="panel" aria-labelledby="results-heading">
+        <h2 id="results-heading">Results</h2>
+        <label class="setting">
+          <span>
+            <span class="label">Open screenshots automatically</span>
+            <span class="sub">In a new tab, when MailSlurp receives your email</span>
+          </span>
+          <input id="open-results" type="checkbox" class="switch" role="switch" />
+        </label>
+        <label class="setting">
+          <span>
+            <span class="label">Keep other test recipients</span>
+            <span class="sub">When filling Mailchimp and Klaviyo test sends</span>
+          </span>
+          <input id="keep-others" type="checkbox" class="switch" role="switch" />
+        </label>
+        <p id="status" role="status" class="sub panel-status"></p>
+      </section>
 
-    <form id="settings-form">
-      <h2>Preview address</h2>
-      <label for="local-part">Address name</label>
-      <input id="local-part" type="text" list="profiles" autocomplete="off" spellcheck="false" placeholder="all" />
-      <datalist id="profiles"></datalist>
-      <p class="hint">
-        <code>all</code> renders on your default email apps and devices. Use a
-        <a href="https://app.mailslurp.com/device-previews/profiles/" target="_blank" rel="noopener">device preview profile</a>
-        name to render on that profile's clients instead.
-      </p>
-      <p id="address-preview" class="hint"></p>
-
-      <h2>Settings</h2>
-      <label class="check">
-        <input id="open-results" type="checkbox" />
-        <span>Open the results in a new tab when MailSlurp receives the email</span>
-      </label>
-      <label class="check">
-        <input id="keep-others" type="checkbox" />
-        <span>Keep other addresses already in a test recipient field and add the preview address to them</span>
-      </label>
-
-      <div class="actions">
-        <button id="save" type="submit" class="primary">Save settings</button>
-      </div>
-      <p id="status" role="status" class="hint"></p>
-    </form>
+      <details class="panel" id="api-key-section">
+        <summary>Connect with an API key instead</summary>
+        <form id="key-form" class="key-form">
+          <label for="api-key" class="sr-only">API key</label>
+          <input id="api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste a MailSlurp API key" />
+          <div class="row">
+            <button id="save-key" type="submit" class="primary">Save key</button>
+            <button id="test" type="button" class="secondary">Test</button>
+            <button id="clear" type="button" class="ghost">Remove</button>
+          </div>
+          <p class="sub">
+            From <a href="https://app.mailslurp.com/developers/api-keys/" target="_blank" rel="noopener">API keys</a> in MailSlurp.
+            Stored only in this browser. <span id="saved-key"></span>
+          </p>
+          <p id="key-status" role="status" class="sub"></p>
+        </form>
+      </details>
+    </main>
 
     <script src="../shared/logic.js"></script>
     <script src="options.js"></script>

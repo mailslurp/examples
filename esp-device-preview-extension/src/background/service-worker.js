@@ -101,6 +101,7 @@ async function getState(message) {
     accountEmail: (data.account && data.account.email) || "",
     address,
     localPart,
+    targetCount: data.targetCount,
     profiles: data.profiles,
     plan: logic.describePlan(data.plan),
     keepOtherRecipients: Boolean(settings.keepOtherRecipients),
@@ -234,13 +235,24 @@ async function openSignInPage() {
   return { opened: true };
 }
 
-// The extension API has no call that revokes its own credential, so signing out forgets it in
-// this browser. The installation can be revoked under Settings > Extensions in MailSlurp.
+// Signing out revokes this browser's sign-in on the server where the API offers it
+// (POST /extensions/v1/sign-out), then forgets the credentials here either way. An API key is
+// only forgotten: it belongs to the account, not to this browser.
 async function signOut() {
+  const { installationKey } = await chrome.storage.local.get("installationKey");
+  let revoked = false;
+  if (installationKey) {
+    try {
+      await createClient({ apiKey: installationKey, authType: "installation" }).signOut();
+      revoked = true;
+    } catch (_) {
+      // Older API or offline: the sign-in can still be revoked under Settings > Extensions.
+    }
+  }
   await chrome.storage.local.remove(["installationKey", "apiKey"]);
   await chrome.storage.session.remove(["watch", "pendingSignIn"]);
   bootstrapCache = null;
-  return { signedOut: true, manageUrl: logic.EXTENSIONS_SETTINGS_URL };
+  return { signedOut: true, revoked, hadInstallation: Boolean(installationKey), manageUrl: logic.EXTENSIONS_SETTINGS_URL };
 }
 
 // ---------- Following a test email ----------
@@ -269,16 +281,24 @@ async function startWatch() {
   };
 }
 
+// chrome.tabs.create fails when no browser window is open (all windows closed while Chrome keeps
+// running), so fall back to a new window.
 async function openResultsTab(runId) {
-  await chrome.tabs.create({ url: logic.resultsUrl(runId), active: true });
+  const url = logic.resultsUrl(runId);
+  try {
+    await chrome.tabs.create({ url, active: true });
+  } catch (_) {
+    await chrome.windows.create({ url, focused: true });
+  }
 }
 
+// Marks the run only once its tab has opened, so a failed attempt is retried on the next round.
 async function openResultsOnce(runId) {
   const key = `opened:${runId}`;
   const seen = await chrome.storage.session.get(key);
   if (seen[key]) return false;
-  await chrome.storage.session.set({ [key]: Date.now() });
   await openResultsTab(runId);
+  await chrome.storage.session.set({ [key]: Date.now() });
   return true;
 }
 
@@ -296,7 +316,7 @@ function runSummary(run) {
 }
 
 // One round: waits up to 15 seconds for a new run, then looks for a received email that could not
-// start one (API-key users only; the extension endpoints do not list submissions).
+// start one, so the popup can say why.
 async function pollOnce(client, settings, watch) {
   const { since, localPart, knownRunIds, knownSubmissionIds } = watch;
   const runs = await client.waitForRuns({ since, localPart, timeoutMillis: 15000 });
@@ -319,7 +339,7 @@ async function pollWatch(message) {
   return pollOnce(await clientFor(settings), settings, message);
 }
 
-// After "Insert into this page" the popup closes, so the service worker follows the email itself.
+// The popup closes while the user sends the email, so the service worker follows it itself.
 async function watchInBackground() {
   const started = await startWatch();
   if (!started.configured) return { configured: false };
@@ -394,14 +414,17 @@ async function getRun(runId) {
   return { run: runSummary(await client.getRun(runId)) };
 }
 
-async function latestRun() {
+// The popup's table: this address's previews from the last 7 days, newest first.
+async function recentRuns() {
   const settings = await readSettings();
-  if (!logic.credentialFrom(settings)) return { configured: false };
+  if (!logic.credentialFrom(settings)) return { configured: false, runs: [] };
   const localPart = logic.normalizeLocalPart(settings.localPart);
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
   const runs = await (await clientFor(settings)).listRecentRuns({ since, localPart, limit: 20 });
-  const run = logic.selectNewRun(runs, []);
-  return { configured: true, run: run ? runSummary(run) : null };
+  const sorted = (runs || [])
+    .filter((run) => run && run.runId)
+    .sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
+  return { configured: true, runs: sorted.map(runSummary) };
 }
 
 async function createShareLink(runId) {
@@ -440,7 +463,7 @@ const handlers = {
   watchInBackground: () => watchInBackground(),
   stopWatch: () => stopWatch(),
   getRun: (message) => getRun(message.runId),
-  latestRun: () => latestRun(),
+  recentRuns: () => recentRuns(),
   openResults: (message) => openResultsTab(message.runId).then(() => ({ opened: true })),
   createShareLink: (message) => createShareLink(message.runId),
   testConnection: (message) => testConnection(message),

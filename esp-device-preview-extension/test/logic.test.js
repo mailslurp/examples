@@ -132,6 +132,15 @@ test("describePlan shows free previews left, an upgrade line, or nothing", () =>
   assert.equal(none.upgradeUrl, logic.BILLING_URL);
   assert.deepEqual(logic.describePlan({ state: "ACTIVE" }), { state: "active", text: "", upgradeUrl: null });
   assert.equal(logic.describePlan(null).text, "");
+  const monthly = { freeCreditsPeriod: "MONTHLY", freeCreditsResetAt: "2027-01-01T00:00:00Z" };
+  assert.equal(
+    logic.describePlan({ state: "FREE_CREDITS_AVAILABLE", freeCreditsIncluded: 1, freeCreditsRemaining: 1, ...monthly }).text,
+    "1 free device preview left this month.",
+  );
+  assert.equal(
+    logic.describePlan({ state: "UPGRADE_REQUIRED", freeCreditsIncluded: 1, freeCreditsRemaining: 0, ...monthly }).text,
+    "You have used this month's free device previews. Upgrade to keep previewing.",
+  );
   assert.equal(logic.describePlan({ state: "FEATURE_DISABLED" }).state, "disabled");
 });
 
@@ -176,19 +185,22 @@ test("the sign-up link carries the device preview onboarding request", () => {
   assert.equal(url.searchParams.get("source"), "chrome-extension");
 });
 
-test("scoreRecipientField prefers To and test-send fields and rejects subject, search and body", () => {
-  const score = logic.scoreRecipientField;
-  assert.ok(score("to recipients", { role: "combobox" }) >= 3, "Gmail To");
-  assert.ok(score("to", {}) >= 3, "Outlook.com To");
-  assert.ok(score("send a test to sendtoemails", { type: "email" }) >= 3, "Mailchimp test send");
-  assert.ok(score("recipients", {}) >= 3, "generic recipients");
-  assert.ok(score("email addresses separated by commas", {}) >= 2);
-  assert.ok(score("subject", {}) < 0);
-  assert.ok(score("add a subject", {}) < 0);
-  assert.ok(score("search mail", {}) < 0);
-  assert.ok(score("message body", {}) < 0);
-  assert.ok(score("cc", {}) < 0);
-  assert.equal(score("", {}), 0);
+test("profileOptions lists all devices first, then saved profiles, and keeps an unknown saved name", () => {
+  const profiles = [
+    { localPart: "all", displayName: "All targets", targetCount: 17 },
+    { localPart: "marketing", displayName: "Marketing", targetCount: 5 },
+    { localPart: "dark", displayName: "Dark mode", targetCount: null },
+  ];
+  assert.deepEqual(logic.profileOptions(profiles, "all", 17), [
+    { localPart: "all", label: "All devices (17)" },
+    { localPart: "marketing", label: "Marketing (5)" },
+    { localPart: "dark", label: "Dark mode" },
+  ]);
+  assert.deepEqual(logic.profileOptions([], "qa-team", 12), [
+    { localPart: "all", label: "All devices (12)" },
+    { localPart: "qa-team", label: "qa-team" },
+  ]);
+  assert.deepEqual(logic.profileOptions(undefined, "", null), [{ localPart: "all", label: "All devices" }]);
 });
 
 test("domainFromAddress and platformLabel", () => {
