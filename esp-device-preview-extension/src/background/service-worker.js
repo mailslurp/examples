@@ -1,14 +1,21 @@
-// Service worker: holds the API key, talks to MailSlurp and opens result tabs.
-// Content scripts and the popup send it messages; the API key never leaves this context.
+// Service worker: holds the MailSlurp credential, talks to MailSlurp, runs sign-in and opens tabs.
+// Content scripts, the popup and the options page send it messages; the credential never leaves
+// this context.
 importScripts("../shared/logic.js", "../shared/api.js");
 
 const logic = self.MsdpLogic;
-const { createClient } = self.MsdpApi;
+const { createClient, createPublicClient } = self.MsdpApi;
+const publicClient = createPublicClient();
 
-const SETTINGS_TTL_MS = 5 * 60 * 1000;
-let settingsCache = null;
+const BOOTSTRAP_TTL_MS = 60 * 1000;
+const CONFIG_TTL_MS = 6 * 60 * 60 * 1000;
+const SIGN_IN_POLL_MS = 2000;
+const BACKGROUND_WATCH_MS = 15 * 60 * 1000;
+let bootstrapCache = null;
+let signInLoop = null;
+let backgroundWatchLoop = null;
 
-// Keep the stored API key away from content scripts, which share a process with the ESP page.
+// Keep the stored credential away from content scripts, which share a process with the ESP page.
 try {
   const restricted = chrome.storage.local.setAccessLevel?.({ accessLevel: "TRUSTED_CONTEXTS" });
   if (restricted && restricted.catch) restricted.catch(() => {});
@@ -16,58 +23,239 @@ try {
   // Older Chrome versions only support this for storage.session. Content scripts never read it.
 }
 
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 async function readSettings() {
   const stored = await chrome.storage.local.get(Object.keys(logic.DEFAULT_SETTINGS));
   return { ...logic.DEFAULT_SETTINGS, ...stored };
 }
 
-async function previewSettings(settings, force) {
+async function clientFor(settings) {
+  const credential = logic.credentialFrom(settings || (await readSettings()));
+  if (!credential) throw Object.assign(new Error("Sign in to MailSlurp first."), { status: 401 });
+  return createClient({ apiKey: credential.key, authType: credential.type });
+}
+
+async function bootstrap(settings, force) {
+  const credential = logic.credentialFrom(settings);
   const now = Date.now();
   if (
     !force &&
-    settingsCache &&
-    settingsCache.apiKey === settings.apiKey &&
-    now - settingsCache.at < SETTINGS_TTL_MS
+    bootstrapCache &&
+    bootstrapCache.key === credential.key &&
+    now - bootstrapCache.at < BOOTSTRAP_TTL_MS
   ) {
-    return settingsCache.value;
+    return bootstrapCache.value;
   }
-  const value = await createClient({ apiKey: settings.apiKey }).getPreviewSettings();
-  settingsCache = { apiKey: settings.apiKey, at: now, value };
+  const value = await createClient({ apiKey: credential.key, authType: credential.type }).getBootstrap();
+  bootstrapCache = { key: credential.key, at: now, value };
   return value;
 }
 
-async function currentAddress(settings, force) {
-  const preview = await previewSettings(settings, force);
+function addressFor(settings, data) {
   const localPart = logic.normalizeLocalPart(settings.localPart);
+  return { address: logic.buildPreviewAddress(localPart, data.fullDomain), localPart };
+}
+
+// The API can retire old extension versions. Failing to check never blocks the extension.
+async function compatibility() {
+  const { configCheck } = await chrome.storage.session.get("configCheck");
+  if (configCheck && Date.now() - configCheck.at < CONFIG_TTL_MS) return configCheck;
+  let result;
+  try {
+    const config = await publicClient.getConfig();
+    const version = chrome.runtime.getManifest().version;
+    const tooOld =
+      Boolean(config.minimumSupportedVersion) &&
+      logic.compareVersions(version, config.minimumSupportedVersion) < 0;
+    result = { at: Date.now(), supported: config.compatible !== false && !tooOld, message: config.message || null };
+  } catch (_) {
+    // Offline or a transient error: check again next time.
+    return { supported: true, message: null };
+  }
+  await chrome.storage.session.set({ configCheck: result });
+  return result;
+}
+
+async function getState(message) {
+  const settings = await readSettings();
+  const credential = logic.credentialFrom(settings);
+  const [{ pendingSignIn, watch }, config] = await Promise.all([
+    chrome.storage.session.get(["pendingSignIn", "watch"]),
+    compatibility(),
+  ]);
+  const base = {
+    supported: config.supported,
+    configMessage: config.message,
+    pendingSignIn: pendingSignIn || null,
+    watch: watch || null,
+  };
+  if (pendingSignIn && !pendingSignIn.status) pollSignIn();
+  if (!credential) return { ...base, configured: false };
+  const data = await bootstrap(settings, Boolean(message && message.fresh));
+  const { address, localPart } = addressFor(settings, data);
   return {
-    address: logic.buildPreviewAddress(localPart, preview.fullDomain),
+    ...base,
+    configured: true,
+    authType: credential.type,
+    accountEmail: (data.account && data.account.email) || "",
+    address,
     localPart,
-    profiles: preview.profiles,
-    serverDate: preview.serverDate,
+    profiles: data.profiles,
+    plan: logic.describePlan(data.plan),
+    keepOtherRecipients: Boolean(settings.keepOtherRecipients),
   };
 }
 
-async function getState() {
-  const settings = await readSettings();
-  if (!settings.apiKey) {
-    return { configured: false };
-  }
-  const { address, localPart, profiles } = await currentAddress(settings, false);
-  return { configured: true, address, localPart, profiles };
+// ---------- Sign in with MailSlurp (pairing) ----------
+
+async function installId() {
+  const { installId: existing } = await chrome.storage.local.get("installId");
+  if (existing) return existing;
+  const created = crypto.randomUUID();
+  await chrome.storage.local.set({ installId: created });
+  return created;
 }
+
+function browserName() {
+  const brands = (navigator.userAgentData && navigator.userAgentData.brands) || [];
+  if (brands.some((brand) => /edge/i.test(brand.brand))) return "Edge";
+  if (brands.some((brand) => /opera/i.test(brand.brand))) return "Opera";
+  if (brands.some((brand) => /brave/i.test(brand.brand))) return "Brave";
+  return "Chrome";
+}
+
+async function startSignIn(message, sender) {
+  const platform = await chrome.runtime.getPlatformInfo().then(
+    (info) => logic.platformLabel(info.os),
+    () => "unknown",
+  );
+  const start = await publicClient.startPairing({
+    installId: await installId(),
+    browser: browserName(),
+    platform,
+    extensionVersion: chrome.runtime.getManifest().version,
+  });
+  const returnTabId = (message && message.returnTabId) || (sender && sender.tab && sender.tab.id) || null;
+  const tab = await chrome.tabs.create({ url: logic.pairingPageUrl(start), active: true });
+  const pendingSignIn = {
+    pairingId: start.pairingId,
+    verificationCode: start.verificationCode,
+    expiresAt: start.expiresAt,
+    tabId: tab.id,
+    returnTabId,
+    status: null,
+  };
+  await chrome.storage.session.set({ pendingSignIn });
+  pollSignIn();
+  return { verificationCode: start.verificationCode, expiresAt: start.expiresAt };
+}
+
+async function finishSignIn(pending, exchangeCode) {
+  const { extensionKey } = await publicClient.exchangePairing(exchangeCode);
+  if (!extensionKey) throw new Error("MailSlurp did not return a sign-in credential.");
+  await chrome.storage.local.set({ installationKey: extensionKey });
+  await chrome.storage.session.remove(["pendingSignIn", "configCheck"]);
+  bootstrapCache = null;
+  // Close the approval tab and go back to where the user started.
+  if (pending.tabId) await chrome.tabs.remove(pending.tabId).catch(() => {});
+  if (pending.returnTabId) await chrome.tabs.update(pending.returnTabId, { active: true }).catch(() => {});
+  try {
+    await chrome.action.openPopup?.();
+  } catch (_) {
+    // Opening the popup needs a focused window and a recent Chrome; the next click shows it anyway.
+  }
+}
+
+// Polls the pairing until the user approves or rejects it in MailSlurp, or it expires. Every
+// round calls an extension API, which keeps this service worker alive while it waits.
+function pollSignIn() {
+  if (signInLoop) return signInLoop;
+  signInLoop = (async () => {
+    try {
+      for (;;) {
+        const { pendingSignIn: pending } = await chrome.storage.session.get("pendingSignIn");
+        if (!pending || pending.status) return;
+        if (Date.parse(pending.expiresAt) <= Date.now()) {
+          await chrome.storage.session.set({ pendingSignIn: { ...pending, status: "expired" } });
+          return;
+        }
+        let status = null;
+        try {
+          status = await publicClient.getPairingStatus(pending.pairingId);
+        } catch (error) {
+          if (error.status === 404) {
+            await chrome.storage.session.set({ pendingSignIn: { ...pending, status: "expired" } });
+            return;
+          }
+        }
+        if (status && status.status === "approved" && status.exchangeCode) {
+          try {
+            await finishSignIn(pending, status.exchangeCode);
+          } catch (error) {
+            await chrome.storage.session.set({
+              pendingSignIn: { ...pending, status: "failed", error: error.message },
+            });
+          }
+          return;
+        }
+        if (status && (status.status === "rejected" || status.status === "expired")) {
+          await chrome.storage.session.set({ pendingSignIn: { ...pending, status: status.status } });
+          return;
+        }
+        await sleep(SIGN_IN_POLL_MS);
+      }
+    } finally {
+      signInLoop = null;
+    }
+  })();
+  return signInLoop;
+}
+
+async function cancelSignIn() {
+  const { pendingSignIn } = await chrome.storage.session.get("pendingSignIn");
+  await chrome.storage.session.remove("pendingSignIn");
+  if (pendingSignIn && !pendingSignIn.status && pendingSignIn.tabId) {
+    await chrome.tabs.remove(pendingSignIn.tabId).catch(() => {});
+  }
+  return { cancelled: true };
+}
+
+async function openSignInPage() {
+  const { pendingSignIn } = await chrome.storage.session.get("pendingSignIn");
+  if (!pendingSignIn) return { opened: false };
+  try {
+    await chrome.tabs.update(pendingSignIn.tabId, { active: true });
+  } catch (_) {
+    const url = logic.pairingPageUrl({ pairingId: pendingSignIn.pairingId });
+    const tab = await chrome.tabs.create({ url, active: true });
+    await chrome.storage.session.set({ pendingSignIn: { ...pendingSignIn, tabId: tab.id } });
+  }
+  return { opened: true };
+}
+
+// The extension API has no call that revokes its own credential, so signing out forgets it in
+// this browser. The installation can be revoked under Settings > Extensions in MailSlurp.
+async function signOut() {
+  await chrome.storage.local.remove(["installationKey", "apiKey"]);
+  await chrome.storage.session.remove(["watch", "pendingSignIn"]);
+  bootstrapCache = null;
+  return { signedOut: true, manageUrl: logic.EXTENSIONS_SETTINGS_URL };
+}
+
+// ---------- Following a test email ----------
 
 async function startWatch() {
   const settings = await readSettings();
-  if (!settings.apiKey) {
-    return { configured: false };
-  }
-  // Fresh settings so a changed subdomain or profile is picked up, and the server clock for `since`.
-  const { address, localPart, serverDate } = await currentAddress(settings, true);
-  const since = logic.watchSince(serverDate, Date.now());
-  const client = createClient({ apiKey: settings.apiKey });
+  if (!logic.credentialFrom(settings)) return { configured: false };
+  const client = await clientFor(settings);
+  // Fresh bootstrap so a changed subdomain or plan is picked up, and the server clock for `since`.
+  const data = await bootstrap(settings, true);
+  const { address, localPart } = addressFor(settings, data);
+  const since = logic.watchSince(data.serverTime, Date.now());
   const [runs, submissions] = await Promise.all([
-    client.listEmailRuns({ since, localPart, limit: 50 }),
-    client.listEmailSubmissions({ since, localPart, limit: 50 }),
+    client.listRecentRuns({ since, localPart, limit: 50 }),
+    client.listEmailSubmissions({ since, localPart, limit: 50 }).catch(() => null),
   ]);
   return {
     configured: true,
@@ -75,8 +263,9 @@ async function startWatch() {
     localPart,
     since,
     knownRunIds: runs.map((run) => run.runId),
-    knownSubmissionIds: submissions.map((submission) => submission.id),
+    knownSubmissionIds: (submissions || []).map((submission) => submission.id),
     keepOtherRecipients: Boolean(settings.keepOtherRecipients),
+    plan: logic.describePlan(data.plan),
   };
 }
 
@@ -106,19 +295,18 @@ function runSummary(run) {
   };
 }
 
-async function pollWatch(message) {
-  const settings = await readSettings();
-  const client = createClient({ apiKey: settings.apiKey });
-  const { since, localPart, knownRunIds, knownSubmissionIds } = message;
-  const runs = await client.waitForEmailRuns({ since, localPart, timeoutMillis: 15000 });
+// One round: waits up to 15 seconds for a new run, then looks for a received email that could not
+// start one (API-key users only; the extension endpoints do not list submissions).
+async function pollOnce(client, settings, watch) {
+  const { since, localPart, knownRunIds, knownSubmissionIds } = watch;
+  const runs = await client.waitForRuns({ since, localPart, timeoutMillis: 15000 });
   const run = logic.selectNewRun(runs, knownRunIds);
   if (run) {
     const opened = settings.openResults ? await openResultsOnce(run.runId) : false;
     return { status: "run", run: runSummary(run), opened };
   }
-  // No run yet. A submission tells us the email arrived, or why it could not start a preview.
-  const submissions = await client.listEmailSubmissions({ since, localPart, limit: 20 });
-  const submission = logic.selectNewSubmission(submissions, knownSubmissionIds);
+  const submissions = await client.listEmailSubmissions({ since, localPart, limit: 20 }).catch(() => null);
+  const submission = submissions && logic.selectNewSubmission(submissions, knownSubmissionIds);
   if (submission) {
     const description = logic.describeSubmission(submission);
     return { status: description.failed ? "failed" : "received", text: description.text };
@@ -126,53 +314,138 @@ async function pollWatch(message) {
   return { status: "waiting" };
 }
 
-async function getRun(runId) {
+async function pollWatch(message) {
   const settings = await readSettings();
-  const run = await createClient({ apiKey: settings.apiKey }).getRun(runId);
-  return { run: runSummary(run) };
+  return pollOnce(await clientFor(settings), settings, message);
+}
+
+// After "Insert into this page" the popup closes, so the service worker follows the email itself.
+async function watchInBackground() {
+  const started = await startWatch();
+  if (!started.configured) return { configured: false };
+  const watch = {
+    id: crypto.randomUUID(),
+    address: started.address,
+    localPart: started.localPart,
+    since: started.since,
+    knownRunIds: started.knownRunIds,
+    knownSubmissionIds: started.knownSubmissionIds,
+    startedAt: Date.now(),
+    status: "waiting",
+  };
+  await chrome.storage.session.set({ watch });
+  runBackgroundWatch();
+  return { watching: true, address: watch.address };
+}
+
+// Every round awaits extension storage, which keeps the worker alive for the whole watch.
+function runBackgroundWatch() {
+  if (backgroundWatchLoop) return backgroundWatchLoop;
+  backgroundWatchLoop = (async () => {
+    try {
+      for (;;) {
+        const { watch } = await chrome.storage.session.get("watch");
+        if (!watch || watch.status !== "waiting") return;
+        if (Date.now() - watch.startedAt > BACKGROUND_WATCH_MS) {
+          await chrome.storage.session.set({ watch: { ...watch, status: "timeout" } });
+          return;
+        }
+        const settings = await readSettings();
+        if (!logic.credentialFrom(settings)) return;
+        let result;
+        try {
+          result = await pollOnce(await clientFor(settings), settings, watch);
+        } catch (error) {
+          if (error.status === 401) {
+            await chrome.storage.session.set({ watch: { ...watch, status: "failed", text: error.message } });
+            return;
+          }
+          await sleep(5000);
+          continue;
+        }
+        const { watch: current } = await chrome.storage.session.get("watch");
+        if (!current || current.id !== watch.id) return;
+        if (result.status === "run") {
+          await chrome.storage.session.set({ watch: { ...current, status: "run", run: result.run } });
+          return;
+        }
+        if (result.status === "failed") {
+          await chrome.storage.session.set({ watch: { ...current, status: "failed", text: result.text } });
+          return;
+        }
+        if (result.status === "received" && current.text !== result.text) {
+          await chrome.storage.session.set({ watch: { ...current, text: result.text } });
+        }
+      }
+    } finally {
+      backgroundWatchLoop = null;
+    }
+  })();
+  return backgroundWatchLoop;
+}
+
+async function stopWatch() {
+  await chrome.storage.session.remove("watch");
+  return { stopped: true };
+}
+
+async function getRun(runId) {
+  const client = await clientFor();
+  return { run: runSummary(await client.getRun(runId)) };
 }
 
 async function latestRun() {
   const settings = await readSettings();
-  if (!settings.apiKey) return { configured: false };
+  if (!logic.credentialFrom(settings)) return { configured: false };
   const localPart = logic.normalizeLocalPart(settings.localPart);
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-  const runs = await createClient({ apiKey: settings.apiKey }).listEmailRuns({
-    since,
-    localPart,
-    limit: 20,
-  });
+  const runs = await (await clientFor(settings)).listRecentRuns({ since, localPart, limit: 20 });
   const run = logic.selectNewRun(runs, []);
   return { configured: true, run: run ? runSummary(run) : null };
 }
 
 async function createShareLink(runId) {
-  const settings = await readSettings();
-  const link = await createClient({ apiKey: settings.apiKey }).createShareLink(runId, {});
+  const link = await (await clientFor()).createShareLink(runId, {});
   return { shareUrl: link && link.shareUrl };
 }
 
 async function testConnection(message) {
   const apiKey = String(message.apiKey || "").trim();
   const localPart = logic.normalizeLocalPart(message.localPart);
-  const preview = await createClient({ apiKey }).getPreviewSettings();
+  const data = await createClient({ apiKey, authType: "apiKey" }).getBootstrap();
   return {
-    address: logic.buildPreviewAddress(localPart, preview.fullDomain),
-    fullDomain: preview.fullDomain,
-    profiles: preview.profiles,
+    address: logic.buildPreviewAddress(localPart, data.fullDomain),
+    fullDomain: data.fullDomain,
+    profiles: data.profiles,
+    plan: logic.describePlan(data.plan),
   };
 }
 
+// Only MailSlurp app pages the extension itself links to (sign-up, upgrade, settings).
+async function openAppUrl(message) {
+  const url = String(message.url || "");
+  if (!logic.isAppUrl(url)) throw new Error("The extension only opens MailSlurp pages.");
+  await chrome.tabs.create({ url, active: true });
+  return { opened: true };
+}
+
 const handlers = {
-  getState: () => getState(),
+  getState: (message) => getState(message),
+  startSignIn: (message, sender) => startSignIn(message, sender),
+  cancelSignIn: () => cancelSignIn(),
+  openSignInPage: () => openSignInPage(),
+  signOut: () => signOut(),
   startWatch: () => startWatch(),
   pollWatch: (message) => pollWatch(message),
+  watchInBackground: () => watchInBackground(),
+  stopWatch: () => stopWatch(),
   getRun: (message) => getRun(message.runId),
   latestRun: () => latestRun(),
   openResults: (message) => openResultsTab(message.runId).then(() => ({ opened: true })),
   createShareLink: (message) => createShareLink(message.runId),
   testConnection: (message) => testConnection(message),
   openOptions: () => chrome.runtime.openOptionsPage().then(() => ({ opened: true })),
+  openAppUrl: (message) => openAppUrl(message),
 };
 
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
@@ -180,7 +453,7 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (sender.id !== chrome.runtime.id || !message || !handlers[message.type]) {
     return false;
   }
-  handlers[message.type](message)
+  handlers[message.type](message, sender)
     .then((result) => sendResponse({ ok: true, result }))
     .catch((error) =>
       sendResponse({
@@ -193,15 +466,33 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 });
 
 chrome.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && (changes.apiKey || changes.localPart)) {
-    settingsCache = null;
+  if (area === "local" && (changes.apiKey || changes.installationKey || changes.localPart)) {
+    bootstrapCache = null;
   }
+});
+
+// Reloading or closing the approval tab wakes the worker, so a sign-in finishes even if Chrome
+// stopped the worker while the user was signing in.
+function resumeSignInForTab(tabId) {
+  chrome.storage.session.get("pendingSignIn").then(({ pendingSignIn }) => {
+    if (pendingSignIn && pendingSignIn.tabId === tabId && !pendingSignIn.status) pollSignIn();
+  });
+}
+chrome.tabs.onRemoved.addListener((tabId) => resumeSignInForTab(tabId));
+chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
+  if (changeInfo.status === "complete") resumeSignInForTab(tabId);
 });
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   if (details.reason !== "install") return;
   const settings = await readSettings();
-  if (!settings.apiKey) {
+  if (!logic.credentialFrom(settings)) {
     chrome.runtime.openOptionsPage();
   }
+});
+
+// Resume work after Chrome restarts the worker.
+chrome.storage.session.get(["pendingSignIn", "watch"]).then(({ pendingSignIn, watch }) => {
+  if (pendingSignIn && !pendingSignIn.status) pollSignIn();
+  if (watch && watch.status === "waiting") runBackgroundWatch();
 });

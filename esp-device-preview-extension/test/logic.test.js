@@ -93,6 +93,7 @@ test("describeSubmission surfaces a failed submission's reason", () => {
 
 test("friendlyApiError explains common API failures", () => {
   assert.match(logic.friendlyApiError(401, ""), /API key/);
+  assert.match(logic.friendlyApiError(401, "", "installation"), /Sign in again/);
   assert.equal(logic.friendlyApiError(403, JSON.stringify({ message: "Upgrade to use device previews" })), "Upgrade to use device previews");
   assert.match(logic.friendlyApiError(503, "<html>"), /not responding/);
   assert.equal(logic.friendlyApiError(400, "{}"), "MailSlurp returned HTTP 400.");
@@ -102,4 +103,97 @@ test("resultsUrl and maskApiKey", () => {
   assert.equal(logic.resultsUrl("abc-123"), "https://app.mailslurp.com/device-previews/abc-123");
   assert.equal(logic.maskApiKey("1234567890abcdef"), "****cdef");
   assert.equal(logic.maskApiKey(""), "");
+});
+
+test("credentialFrom prefers the sign-in over a pasted API key", () => {
+  assert.equal(logic.credentialFrom({}), null);
+  assert.deepEqual(logic.credentialFrom({ apiKey: " k " }), { type: "apiKey", key: "k" });
+  assert.deepEqual(logic.credentialFrom({ apiKey: "k", installationKey: "bex_a_b" }), { type: "installation", key: "bex_a_b" });
+});
+
+test("describePlan shows free previews left, an upgrade line, or nothing", () => {
+  const free = logic.describePlan({ state: "FREE_CREDITS_AVAILABLE", freeCreditsIncluded: 1, freeCreditsRemaining: 1 });
+  assert.deepEqual([free.state, free.text], ["free", "1 free device preview left."]);
+  assert.equal(
+    logic.describePlan({ state: "FREE_CREDITS_AVAILABLE", freeCreditsIncluded: 3, freeCreditsRemaining: 2 }).text,
+    "2 of 3 free device previews left.",
+  );
+  const used = logic.describePlan({
+    state: "UPGRADE_REQUIRED",
+    freeCreditsIncluded: 1,
+    freeCreditsRemaining: 0,
+    upgradeUrl: "https://app.mailslurp.com/account/billing",
+  });
+  assert.equal(used.state, "upgrade");
+  assert.match(used.text, /used your free device previews/);
+  assert.equal(used.upgradeUrl, "https://app.mailslurp.com/account/billing");
+  const none = logic.describePlan({ state: "UPGRADE_REQUIRED", freeCreditsIncluded: null, upgradeUrl: "https://evil.example/" });
+  assert.match(none.text, /not included in your plan/);
+  assert.equal(none.upgradeUrl, logic.BILLING_URL);
+  assert.deepEqual(logic.describePlan({ state: "ACTIVE" }), { state: "active", text: "", upgradeUrl: null });
+  assert.equal(logic.describePlan(null).text, "");
+  assert.equal(logic.describePlan({ state: "FEATURE_DISABLED" }).state, "disabled");
+});
+
+test("normalizeRun accepts extension API runs and device preview runs", () => {
+  assert.deepEqual(logic.normalizeRun({ id: "r1", status: "ready", subject: "Hi", targetCount: 3, screenshotCount: 3 }), {
+    runId: "r1",
+    status: "COMPLETE",
+    sourceSubject: "Hi",
+    createdAt: null,
+    targetCount: 3,
+    screenshotCount: 3,
+    latestError: null,
+  });
+  assert.equal(logic.normalizeRun({ runId: "r2", status: "CAPTURING" }).status, "CAPTURING");
+  assert.equal(logic.normalizeRun({ id: "r3", status: "blocked" }).status, "FAILED");
+  assert.equal(logic.describeRun(logic.normalizeRun({ id: "r4", status: "rendering", targetCount: 17, screenshotCount: 5 })).text,
+    "Rendering: 5 of 17 screenshots ready");
+});
+
+test("compareVersions orders dotted versions", () => {
+  assert.ok(logic.compareVersions("0.2.0", "0.1.0") > 0);
+  assert.equal(logic.compareVersions("0.2", "0.2.0"), 0);
+  assert.ok(logic.compareVersions("0.9.9", "0.10.0") < 0);
+});
+
+test("pairingPageUrl only opens the MailSlurp app", () => {
+  assert.equal(
+    logic.pairingPageUrl({ pairingId: "pair_1", pairingUrl: "https://app.mailslurp.com/extensions/connect/?pairingId=pair_1&native=0" }),
+    "https://app.mailslurp.com/extensions/connect/?pairingId=pair_1&native=0",
+  );
+  assert.equal(
+    logic.pairingPageUrl({ pairingId: "pair_1", pairingUrl: "https://app.mailslurp.com.evil.example/x" }),
+    "https://app.mailslurp.com/extensions/connect/?pairingId=pair_1&native=0",
+  );
+  assert.equal(logic.isAppUrl("http://app.mailslurp.com/"), false);
+  assert.equal(logic.isAppUrl(logic.SIGNUP_URL), true);
+});
+
+test("the sign-up link carries the device preview onboarding request", () => {
+  const url = new URL(logic.SIGNUP_URL);
+  assert.equal(url.searchParams.get("onboardingRequest"), "devicePreview");
+  assert.equal(url.searchParams.get("source"), "chrome-extension");
+});
+
+test("scoreRecipientField prefers To and test-send fields and rejects subject, search and body", () => {
+  const score = logic.scoreRecipientField;
+  assert.ok(score("to recipients", { role: "combobox" }) >= 3, "Gmail To");
+  assert.ok(score("to", {}) >= 3, "Outlook.com To");
+  assert.ok(score("send a test to sendtoemails", { type: "email" }) >= 3, "Mailchimp test send");
+  assert.ok(score("recipients", {}) >= 3, "generic recipients");
+  assert.ok(score("email addresses separated by commas", {}) >= 2);
+  assert.ok(score("subject", {}) < 0);
+  assert.ok(score("add a subject", {}) < 0);
+  assert.ok(score("search mail", {}) < 0);
+  assert.ok(score("message body", {}) < 0);
+  assert.ok(score("cc", {}) < 0);
+  assert.equal(score("", {}), 0);
+});
+
+test("domainFromAddress and platformLabel", () => {
+  assert.equal(logic.domainFromAddress("all@Acme.EmailOnDevice.com"), "acme.emailondevice.com");
+  assert.equal(logic.domainFromAddress(""), "");
+  assert.equal(logic.platformLabel("mac"), "macOS");
+  assert.equal(logic.platformLabel("other"), "unknown");
 });

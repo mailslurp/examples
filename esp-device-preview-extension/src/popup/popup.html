@@ -2,47 +2,77 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>MailSlurp device preview</title>
+    <title>MailSlurp Email Preview</title>
     <link rel="stylesheet" href="../ui.css" />
   </head>
   <body class="popup" data-component="Popup">
     <header class="title">
       <img src="../../icons/icon-32.png" alt="" width="20" height="20" />
-      <h1>MailSlurp device preview</h1>
+      <h1>MailSlurp Email Preview</h1>
     </header>
 
     <p id="message" class="muted" role="status">Loading...</p>
 
-    <section id="setup" hidden>
-      <p>Add your MailSlurp API key to preview Mailchimp and Klaviyo emails on real devices.</p>
-      <button id="open-options-setup" type="button" class="primary">Open options</button>
+    <section id="signed-out" hidden>
+      <p>See your email on real phones and email apps. Send it to your MailSlurp preview address and get screenshots.</p>
+      <div class="actions">
+        <button id="sign-in" type="button" class="primary">Sign in with MailSlurp</button>
+      </div>
+      <p class="small">
+        New to MailSlurp? <a id="sign-up" href="#">Create a free account</a>
+      </p>
     </section>
 
-    <section id="address-section" hidden>
+    <section id="pending" hidden>
+      <p id="pending-text">Approve the connection in the MailSlurp tab. Check that it shows this code:</p>
+      <p class="code" id="pending-code"></p>
+      <div class="actions">
+        <button id="pending-open" type="button" class="primary">Open approval page</button>
+        <button id="pending-cancel" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <section id="signed-in" hidden>
+      <p id="account" class="muted small"></p>
+      <p id="plan" class="small" hidden><span id="plan-text"></span> <a id="plan-upgrade" href="#" hidden>Upgrade</a></p>
+
       <h2>Your preview address</h2>
       <div class="address">
         <code id="address"></code>
         <button id="copy-address" type="button">Copy</button>
       </div>
-      <p class="muted small">
-        Send a test email to this address from Mailchimp, Klaviyo or any other email platform. MailSlurp
-        captures it on real email clients and devices.
-      </p>
-    </section>
-
-    <section id="latest-section" hidden>
-      <h2>Latest preview</h2>
-      <p id="latest-subject"></p>
-      <p id="latest-status" class="muted small"></p>
       <div class="actions">
-        <button id="open-latest" type="button" class="primary">Open latest preview</button>
-        <button id="share-latest" type="button">Copy share link</button>
+        <button id="insert" type="button" class="primary">Insert into this page</button>
       </div>
+      <p id="insert-status" class="small" role="status" hidden></p>
+      <p class="muted small">
+        Send your email to this address from Gmail, Outlook, your email platform's test send or anywhere else.
+        MailSlurp captures it on real email apps and devices.
+      </p>
+
+      <section id="watch-section" hidden>
+        <p id="watch-text" class="small" role="status"></p>
+        <div class="actions">
+          <button id="watch-stop" type="button">Stop waiting</button>
+        </div>
+      </section>
+
+      <section id="latest-section" hidden>
+        <h2>Latest preview</h2>
+        <p id="latest-subject"></p>
+        <p id="latest-status" class="muted small"></p>
+        <div class="actions">
+          <button id="open-latest" type="button" class="primary">Open latest preview</button>
+          <button id="share-latest" type="button">Copy share link</button>
+        </div>
+      </section>
     </section>
 
     <footer class="footer">
       <a id="open-options" href="#">Options</a>
-      <a href="https://www.mailslurp.com/docs/device-renders/" target="_blank" rel="noopener">How device previews work</a>
+      <a id="use-api-key" href="#" hidden>Use an API key instead</a>
+      <a id="sign-out" href="#" hidden>Sign out</a>
+      <a href="https://www.mailslurp.com/docs/device-renders/" target="_blank" rel="noopener">Help</a>
     </footer>
 
     <script src="../shared/logic.js"></script>

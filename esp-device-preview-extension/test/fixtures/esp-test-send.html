@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    A generic email platform's "Send a test email" dialog, the common shape on HubSpot, Brevo,
+    Campaign Monitor and similar tools: a plain text field for comma-separated test recipients
+    that the platform prefills with the last recipients, next to the platform's own Send test
+    button. Like a React controlled input, the dialog only learns the value from input events.
+    "Send test" records the recipients in window.__sent instead of sending anything.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Campaign editor | Email platform fixture</title>
+    <style>
+      body { margin: 0; font: 14px/1.45 -apple-system, "Segoe UI", Arial, sans-serif; color: #1e293b; background: #f8fafc; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 12px 24px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+      header input { width: 260px; padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+      main { display: grid; grid-template-columns: 1fr 380px; gap: 24px; padding: 24px; }
+      .canvas { background: #fff; border: 1px solid #e2e8f0; min-height: 520px; padding: 32px; }
+      .canvas h1 { margin: 0 0 12px; font-size: 26px; }
+      .canvas .block { height: 160px; margin: 20px 0; background: #e2e8f0; }
+      [role="dialog"] { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 20px; align-self: start; }
+      [role="dialog"] h2 { margin: 0 0 12px; font-size: 18px; }
+      label { display: block; margin: 12px 0 4px; font-weight: 600; }
+      [role="dialog"] input { width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font: inherit; }
+      .buttons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+      .buttons button { padding: 8px 14px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; font: inherit; }
+      .buttons .primary { background: #1d4ed8; border-color: #1d4ed8; color: #fff; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>December update</strong>
+      <input type="search" placeholder="Search campaigns" aria-label="Search campaigns" />
+    </header>
+    <main>
+      <section class="canvas">
+        <h1>Your December update</h1>
+        <p>New features, shipping dates and a few things we learned this year.</p>
+        <div class="block"></div>
+        <p>Read the full post on our blog.</p>
+      </section>
+      <div role="dialog" aria-labelledby="test-title">
+        <h2 id="test-title">Send a test email</h2>
+        <label for="test-subject">Subject line</label>
+        <input id="test-subject" type="text" value="[Test] December update" />
+        <label for="test-recipients">Send test to</label>
+        <input id="test-recipients" type="text" placeholder="name@example.com, team@example.com" />
+        <div class="buttons">
+          <button type="button" class="cancel">Cancel</button>
+          <button type="button" class="primary send">Send test</button>
+        </div>
+      </div>
+    </main>
+    <script>
+      window.__sent = null;
+      let recipients = "me@example.com, boss@example.com";
+      const input = document.getElementById("test-recipients");
+      input.value = recipients;
+      input.addEventListener("input", () => {
+        recipients = input.value;
+      });
+      document.querySelector(".send").addEventListener("click", () => {
+        window.__sent = recipients.split(",").map((value) => value.trim()).filter(Boolean);
+      });
+    </script>
+  </body>
+</html>

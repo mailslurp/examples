@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    A neutral campaign editor used only to capture the Chrome Web Store screenshots. It has the
+    same test-send controls as Mailchimp's email builder (the header "Send test" button with
+    data-id="ipd-nuni-send-test" and the "Send a Test Email" dialog with input[name=sendToEmails]),
+    so the extension's content script behaves exactly as it does there, but no Mailchimp branding.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <title>December update - campaign editor</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; color: #1e293b; background: #f1f5f9; }
+      header { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; background: #fff; border-bottom: 1px solid #e2e8f0; }
+      header h1 { margin: 0; font-size: 17px; }
+      header .meta { color: #64748b; font-size: 13px; margin-left: 12px; }
+      .actions { display: flex; align-items: center; gap: 10px; }
+      .actions button { height: 34px; padding: 0 14px; border: 1px solid #cbd5e1; border-radius: 6px; background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; color: #1e293b; }
+      .actions .save { background: #1e293b; border-color: #1e293b; color: #fff; }
+      main { display: grid; grid-template-columns: 240px 1fr; height: calc(100vh - 64px); }
+      aside { background: #fff; border-right: 1px solid #e2e8f0; padding: 20px; }
+      aside h2 { margin: 0 0 12px; font-size: 13px; color: #64748b; font-weight: 600; }
+      aside div { padding: 10px 12px; margin-bottom: 8px; border: 1px solid #e2e8f0; border-radius: 6px; }
+      .stage { overflow: hidden; padding: 28px 0; }
+      .email { width: 600px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; }
+      .email .hero { height: 190px; background: #0f766e; color: #fff; display: flex; align-items: flex-end; padding: 24px 32px; font: 700 30px/1.2 Georgia, serif; }
+      .email .copy { padding: 24px 32px; font-size: 16px; line-height: 1.6; }
+      .email .button { display: inline-block; margin-top: 8px; padding: 12px 22px; background: #0f766e; color: #fff; border-radius: 4px; font-weight: 600; }
+      .email .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 0 32px 32px; }
+      .email .grid div { height: 120px; background: #e2e8f0; }
+      #dialog-root [role="dialog"] { position: fixed; top: 150px; left: 50%; transform: translateX(-50%); width: 500px; background: #fff; border-radius: 8px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25); padding: 24px; }
+      [role="dialog"] h1 { margin: 0 0 16px; font-size: 20px; }
+      [role="dialog"] label { display: block; font-weight: 600; margin-bottom: 6px; }
+      [role="dialog"] input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #94a3b8; border-radius: 6px; font: inherit; }
+      [role="dialog"] p { color: #64748b; font-size: 13px; margin: 6px 0 18px; }
+      [role="dialog"] .row { display: flex; justify-content: flex-end; gap: 10px; }
+      [role="dialog"] button { height: 36px; padding: 0 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff; font-family: inherit; font-size: 13px; font-weight: 600; }
+      [role="dialog"] button[type="submit"] { background: #1e293b; color: #fff; border-color: #1e293b; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div><h1 style="display: inline">December update</h1><span class="meta">Changes saved</span></div>
+      <div class="actions">
+        <button data-id="ipd-nuni-send-test" type="button">Send test</button>
+        <button type="button" class="save">Save and exit</button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <h2>Content</h2>
+        <div>Image</div>
+        <div>Text</div>
+        <div>Button</div>
+        <div>Product grid</div>
+      </aside>
+      <div class="stage">
+        <div class="email">
+          <div class="hero">Your December update</div>
+          <div class="copy">
+            New features, shipping dates and a few things we learned this year.
+            <br />
+            <span class="button">Read the update</span>
+          </div>
+          <div class="grid"><div></div><div></div></div>
+        </div>
+      </div>
+    </main>
+    <div id="dialog-root"></div>
+    <script>
+      window.__sent = null;
+      let recipients = "teammate@example.com";
+      document.querySelector('[data-id="ipd-nuni-send-test"]').addEventListener("click", () => {
+        if (document.querySelector('[role="dialog"]')) return;
+        const root = document.getElementById("dialog-root");
+        root.innerHTML = `<div role="dialog" aria-labelledby="test-title">
+            <form>
+              <h1 id="test-title">Send a Test Email</h1>
+              <label for="test-to">Send a test to</label>
+              <input id="test-to" type="email" name="sendToEmails" placeholder="name@example.com">
+              <p>Use commas to separate multiple emails.</p>
+              <div class="row"><button type="button" class="cancel">Cancel</button><button type="submit">Send test</button></div>
+            </form>
+          </div>`;
+        const input = root.querySelector("input");
+        input.value = recipients;
+        input.addEventListener("input", () => { recipients = input.value; });
+        root.querySelector(".cancel").addEventListener("click", () => { root.innerHTML = ""; });
+        root.querySelector("form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          window.__sent = recipients.split(",").map((value) => value.trim()).filter(Boolean);
+          root.innerHTML = "";
+        });
+      });
+    </script>
+  </body>
+</html>

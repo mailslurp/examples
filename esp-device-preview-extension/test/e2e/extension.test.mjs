@@ -1,133 +1,200 @@
 // Loads the unpacked extension in Playwright's Chromium and runs it against local fixture pages
-// served at the real Mailchimp and Klaviyo hostnames. The MailSlurp API is mocked, so this needs
-// no API key and sends no email. Run with: npm run test:e2e
+// served at the real Mailchimp, Klaviyo, Gmail and Outlook.com hostnames. The MailSlurp API is
+// mocked (see harness.mjs), so this needs no account and sends no email. Run with: npm run test:e2e
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import {
+  ACCOUNT_EMAIL,
+  ADDRESS,
+  API_KEY,
+  PLANS,
+  launch,
+  optionsPage,
+  signIn,
+} from "./harness.mjs";
 
-// Lets context.route() see requests from the extension's service worker.
-process.env.PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS = "1";
-
-const root = fileURLToPath(new URL("../..", import.meta.url));
-const fixture = (name) => readFileSync(join(root, "test/fixtures", name), "utf8");
-const DOMAIN = "acme.emailondevice.com";
-const ADDRESS = `all@${DOMAIN}`;
-
-let context;
-let extensionId;
-let userDataDir;
-const api = { sent: false, runStatus: "CAPTURING", calls: [] };
-const errors = [];
+let harness;
 // Set E2E_SCREENSHOTS to a folder to save screenshots of each step for review.
 async function snap(page, name) {
   if (process.env.E2E_SCREENSHOTS) await page.screenshot({ path: join(process.env.E2E_SCREENSHOTS, `${name}.png`) });
 }
 
-function json(route, body, status = 200) {
-  return route.fulfill({
-    status,
-    contentType: "application/json",
-    headers: { date: new Date().toUTCString() },
-    body: JSON.stringify(body),
+async function storageKeys() {
+  return harness.worker.evaluate(async () => {
+    const stored = await chrome.storage.local.get(["installationKey", "apiKey"]);
+    return { installation: Boolean(stored.installationKey), apiKey: Boolean(stored.apiKey) };
   });
 }
 
-function run(status) {
-  return {
-    runId: "run-e2e-1",
-    status,
-    sourceSubject: "[Test] Shipping dates",
-    createdAt: new Date().toISOString(),
-    targetCount: 3,
-    screenshotCount: status === "COMPLETE" ? 3 : 1,
-  };
+async function stopBackgroundWatch() {
+  await harness.worker.evaluate(() => chrome.storage.session.remove("watch"));
 }
 
-async function mockApi(route) {
-  const request = route.request();
-  const url = new URL(request.url());
-  api.calls.push(`${request.method()} ${url.pathname}`);
-  if (request.headers()["x-api-key"] !== "test-key") return json(route, { message: "Unauthorized" }, 401);
-  if (url.pathname === "/emails/device-previews/email-domain") {
-    return json(route, {
-      domain: { fullDomain: DOMAIN },
-      profiles: [{ localPart: "marketing", displayName: "Marketing", enabled: true, targets: ["a", "b"] }],
-    });
-  }
-  if (url.pathname === "/emails/device-previews/email-runs") {
-    return json(route, api.sent ? [run(api.runStatus)] : []);
-  }
-  if (url.pathname === "/emails/device-previews/email-runs/wait") {
-    if (!api.sent) await new Promise((resolve) => setTimeout(resolve, 1000));
-    return json(route, { timedOut: !api.sent, runs: api.sent ? [run(api.runStatus)] : [] });
-  }
-  if (url.pathname === "/emails/device-previews/email-submissions") return json(route, []);
-  if (url.pathname === "/emails/device-previews/run-e2e-1") return json(route, run(api.runStatus));
-  return json(route, { message: "not mocked" }, 404);
+function resultsTabFor(runId) {
+  return new RegExp(
+    `^https://app\\.mailslurp\\.com/(device-previews/${runId}|login\\?returnTo=%2Fdevice-previews%2F${runId})`,
+  );
 }
 
 before(async () => {
-  userDataDir = mkdtempSync(join(tmpdir(), "msdp-e2e-"));
-  context = await chromium.launchPersistentContext(userDataDir, {
-    channel: "chromium",
-    headless: true,
-    args: [`--disable-extensions-except=${root}`, `--load-extension=${root}`],
-  });
-  await context.route("https://api.mailslurp.com/**", mockApi);
-  await context.route("https://us12.admin.mailchimp.com/**", (route) =>
-    route.fulfill({ contentType: "text/html", body: fixture("mailchimp-editor.html") }),
-  );
-  await context.route("https://www.klaviyo.com/**", (route) =>
-    route.fulfill({ contentType: "text/html", body: fixture("klaviyo-editor.html") }),
-  );
-  await context.route("https://app.mailslurp.com/**", (route) =>
-    route.fulfill({ contentType: "text/html", body: "<title>Results</title><p>MailSlurp results stub</p>" }),
-  );
-  context.on("page", (page) => page.on("pageerror", (error) => errors.push(`${page.url()}: ${error.message}`)));
-
-  let [worker] = context.serviceWorkers();
-  if (!worker) worker = await context.waitForEvent("serviceworker");
-  extensionId = new URL(worker.url()).host;
+  harness = await launch();
 });
 
 after(async () => {
-  await context?.close();
-  rmSync(userDataDir, { recursive: true, force: true });
+  await harness?.close();
 });
 
 test("the service worker loads its scripts", async () => {
-  const worker = context.serviceWorkers()[0];
-  assert.equal(await worker.evaluate(() => typeof self.MsdpApi.createClient), "function");
-  assert.equal(await worker.evaluate(() => typeof self.MsdpLogic.resultsUrl), "function");
+  assert.equal(await harness.worker.evaluate(() => typeof self.MsdpApi.createPublicClient), "function");
+  assert.equal(await harness.worker.evaluate(() => typeof self.MsdpLogic.describePlan), "function");
 });
 
-test("first install opens the options page, which saves the key and shows the address", async () => {
-  const isOptions = (page) => page.url().includes("/src/options/options.html");
-  let options = null;
-  for (let tries = 0; tries < 50 && !options; tries += 1) {
-    options = context.pages().find(isOptions) || null;
-    if (!options) await new Promise((resolve) => setTimeout(resolve, 200));
-  }
-  assert.ok(options, "the options page opens on install when no key is saved");
-  await options.waitForLoadState();
-  await options.fill("#api-key", "test-key");
-  await options.click("#save");
-  await options.waitForFunction(() => document.querySelector("#status").textContent.startsWith("Connected"));
-  await snap(options, "options");
-  assert.match(await options.textContent("#status"), new RegExp(ADDRESS));
-  assert.equal(await options.textContent("#saved-key"), "Saved key: ****-key.");
-  assert.equal(await options.inputValue("#api-key"), "");
+test("first install opens the options page; Sign in with MailSlurp pairs the browser", async () => {
+  const options = await optionsPage(harness, { waitForInstallPage: true });
+  assert.ok(options, "the options page opens on install when the extension is not connected");
+  await options.locator("#sign-in").waitFor();
+  assert.equal(
+    await options.getAttribute("#sign-up", "href"),
+    "https://app.mailslurp.com/sign-up/?onboardingRequest=devicePreview&source=chrome-extension",
+  );
+  await snap(options, "options-signed-out");
+
+  await signIn(harness, options);
+  // The pairing request describes this browser, without personal data.
+  const request = harness.api.lastPairingRequest;
+  assert.equal(request.browser, "Chrome");
+  assert.equal(request.extensionVersion, "0.2.0");
+  assert.match(request.installId, /^[0-9a-f-]{36}$/);
+  assert.ok(request.platform);
+  // The approval tab closed and the credential is stored for the service worker.
+  assert.deepEqual(await storageKeys(), { installation: true, apiKey: false });
+  assert.equal(harness.api.exchanges, 1);
+  await options.getByText("1 free device preview left.").waitFor();
+  await options.locator("#address-preview").getByText(`Your preview address: ${ADDRESS}`).waitFor();
+  assert.ok(harness.api.keysSeen.has("installation"));
+  await snap(options, "options-signed-in");
   await options.close();
 });
 
+test("the popup shows the address and free previews, an upgrade line, or nothing on a paid plan", async () => {
+  const popup = await harness.openPopup();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  assert.equal(await popup.textContent("#account"), `Signed in as ${ACCOUNT_EMAIL}`);
+  assert.equal(await popup.textContent("#plan-text"), "1 free device preview left.");
+  assert.equal(await popup.isVisible("#plan-upgrade"), true);
+  await snap(popup, "popup-free");
+
+  harness.api.plan = PLANS.upgrade;
+  await popup.reload();
+  await popup.locator("#plan-text").getByText("You have used your free device previews. Upgrade to keep previewing.").waitFor();
+  assert.equal(await popup.isVisible("#plan-upgrade"), true);
+  assert.match(await popup.getAttribute("#plan", "class"), /error/);
+
+  harness.api.plan = PLANS.active;
+  await popup.reload();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  assert.equal(await popup.isHidden("#plan"), true);
+  harness.api.plan = PLANS.free;
+  await popup.close();
+});
+
+test("Gmail compose: Insert puts the address in To as a recipient, not in the focused Subject", async () => {
+  harness.api.sent = false;
+  harness.api.runId = "run-gmail";
+  harness.api.runStatus = "rendering";
+  const gmail = await harness.context.newPage();
+  await gmail.goto("https://mail.google.com/mail/u/0/#inbox?compose=new");
+  await gmail.focus('input[name="subjectbox"]');
+
+  const popup = await harness.openPopup("https://mail.google.com/*");
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await popup.click("#insert");
+  await popup.locator("#insert-status").getByText('Added your preview address to "To recipients".').waitFor();
+  assert.deepEqual(await gmail.evaluate(() => window.__recipients()), [ADDRESS]);
+  assert.equal(await gmail.inputValue('input[aria-label="To recipients"]'), "");
+  assert.equal(await gmail.inputValue('input[name="subjectbox"]'), "December update");
+  assert.equal((await gmail.textContent('[aria-label="Message Body"]')).includes(ADDRESS), false);
+  assert.equal(await gmail.evaluate(() => window.__sent), null, "the extension never sends");
+  await popup.locator("#watch-text").getByText("Waiting for your email to arrive").waitFor();
+  await snap(gmail, "gmail-inserted");
+  await snap(popup, "popup-inserted");
+
+  // The user sends the email; the service worker sees the run and opens the results.
+  const results = harness.context.waitForEvent("page");
+  harness.api.sent = true;
+  const resultsPage = await results;
+  await resultsPage.waitForURL(resultsTabFor("run-gmail"));
+  await harness.worker.evaluate(async () => {
+    for (let tries = 0; tries < 50; tries += 1) {
+      const { watch } = await chrome.storage.session.get("watch");
+      if (watch && watch.status === "run") return;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw new Error("the background watch did not record the run");
+  });
+  await resultsPage.close();
+  await popup.close();
+  await gmail.close();
+});
+
+test("Outlook.com compose: Insert resolves the address in the To well and leaves Cc alone", async () => {
+  harness.api.sent = false;
+  const outlook = await harness.context.newPage();
+  await outlook.goto("https://outlook.live.com/mail/0/deeplink/compose");
+  const popup = await harness.openPopup("https://outlook.live.com/*");
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await popup.click("#insert");
+  await popup.locator("#insert-status").getByText('Added your preview address to "To".').waitFor();
+  assert.deepEqual(await outlook.evaluate(() => window.__recipients("to")), [ADDRESS]);
+  assert.deepEqual(await outlook.evaluate(() => window.__recipients("cc")), []);
+  assert.equal(await outlook.inputValue('input[aria-label="Add a subject"]'), "");
+  await snap(outlook, "outlook-inserted");
+  await stopBackgroundWatch();
+  await popup.close();
+  await outlook.close();
+});
+
+test("Any email platform: Insert replaces the remembered test recipients and never clicks Send test", async () => {
+  harness.api.sent = false;
+  const esp = await harness.context.newPage();
+  await esp.goto("https://app.example-esp.test/campaigns/42/edit");
+  const popup = await harness.openPopup("https://app.example-esp.test/*");
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await popup.click("#insert");
+  await popup.locator("#insert-status").getByText('Added your preview address to "Send test to".').waitFor();
+  assert.equal(await esp.inputValue("#test-recipients"), ADDRESS);
+  assert.equal(await esp.inputValue("#test-subject"), "[Test] December update");
+  assert.equal(await esp.evaluate(() => window.__sent), null);
+  // The platform's own Send test button sends to exactly the preview address.
+  await esp.click(".send");
+  assert.deepEqual(await esp.evaluate(() => window.__sent), [ADDRESS]);
+  // Stop waiting from the popup.
+  await popup.locator("#watch-stop").click();
+  await popup.locator("#watch-section").waitFor({ state: "hidden" });
+  assert.equal(await harness.worker.evaluate(async () => (await chrome.storage.session.get("watch")).watch), undefined);
+  await popup.close();
+  await esp.close();
+});
+
+test("A page without a recipient field gets the address on the clipboard instead", async () => {
+  const page = await harness.context.newPage();
+  await page.goto("https://app.example-esp.test/reports/");
+  const popup = await harness.openPopup("https://app.example-esp.test/*");
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await popup.click("#insert");
+  await popup.locator("#insert-status").getByText(/No recipient field found/).waitFor();
+  assert.equal(await page.inputValue('input[type="search"]'), "");
+  await stopBackgroundWatch();
+  await popup.close();
+  await page.close();
+});
+
 test("Mailchimp: the button opens the native dialog, fills the address and follows the run", async () => {
-  api.sent = false;
-  api.runStatus = "CAPTURING";
-  const page = await context.newPage();
+  harness.api.sent = false;
+  harness.api.runId = "run-mailchimp";
+  harness.api.runStatus = "rendering";
+  const page = await harness.context.newPage();
   await page.goto("https://us12.admin.mailchimp.com/email/editor?id=1");
   const control = page.locator('[data-msdp-own="header"] button');
   await control.waitFor();
@@ -137,35 +204,32 @@ test("Mailchimp: the button opens the native dialog, fills the address and follo
     "header",
   );
   await control.click();
-  const input = page.locator('input[name="sendToEmails"]');
   await page.waitForFunction((address) => document.querySelector('input[name="sendToEmails"]')?.value === address, ADDRESS);
-  assert.equal(await input.inputValue(), ADDRESS);
   await page.getByText("Check the recipients, then click Send test").waitFor();
+  await page.getByText("1 free device preview left.").waitFor();
   await snap(page, "mailchimp-filled");
 
   // The user sends the test; the fixture records who it went to.
-  const results = context.waitForEvent("page");
+  const results = harness.context.waitForEvent("page");
   await page.locator('[role="dialog"] button[type="submit"]').click();
   assert.deepEqual(await page.evaluate(() => window.__sent), [ADDRESS]);
-  api.sent = true;
+  harness.api.sent = true;
 
-  // Tabs opened by the extension can start loading before Playwright's routes attach, so the real
-  // app may answer with its sign-in page; either way the tab is for this run's results.
   const resultsPage = await results;
-  await resultsPage.waitForURL(
-    /^https:\/\/app\.mailslurp\.com\/(device-previews\/run-e2e-1|login\?returnTo=%2Fdevice-previews%2Frun-e2e-1)/,
-  );
+  await resultsPage.waitForURL(resultsTabFor("run-mailchimp"));
   await page.getByText("Opened the results in a new tab").waitFor({ timeout: 20000 });
-  api.runStatus = "COMPLETE";
-  await page.getByText("Ready: 3 of 3 screenshots").waitFor({ timeout: 20000 });
+  harness.api.runStatus = "ready";
+  await page.getByText("Ready: 17 of 17 screenshots").waitFor({ timeout: 20000 });
+  await page.getByRole("button", { name: "Copy share link" }).waitFor();
   await snap(page, "mailchimp-ready");
   await resultsPage.close();
   await page.close();
 });
 
-test("Klaviyo fixture: the address becomes a recipient chip in the previewer", async () => {
-  api.sent = false;
-  const page = await context.newPage();
+test("Klaviyo fixture: the address becomes a recipient chip; an exhausted plan shows the upgrade note", async () => {
+  harness.api.sent = false;
+  harness.api.plan = PLANS.upgrade;
+  const page = await harness.context.newPage();
   await page.goto("https://www.klaviyo.com/email-template-editor/abc/edit");
   await page.locator('[data-msdp-own="header"] button').click();
   await page.waitForFunction(
@@ -174,36 +238,75 @@ test("Klaviyo fixture: the address becomes a recipient chip in the previewer", a
   );
   // The saved default recipient chip stays: the panel tells the user to check the recipients.
   await page.getByText("Check the recipients").waitFor();
+  await page.waitForTimeout(800);
+  assert.equal(await page.locator('[data-msdp-own="inline"]').count(), 1, "one inline control per recipient field");
+  await page.getByText("You have used your free device previews. Upgrade to keep previewing.").waitFor();
+  await page.getByRole("button", { name: "Upgrade" }).waitFor();
   await snap(page, "klaviyo-filled");
   await page.locator(".sidebar .send").click();
   assert.deepEqual(await page.evaluate(() => window.__sent), ["owner@example.com", ADDRESS]);
+  harness.api.plan = PLANS.free;
   await page.close();
 });
 
 test("an unrecognised editor gets no control and no errors", async () => {
-  await context.route("https://us12.admin.mailchimp.com/campaigns/**", (route) =>
+  await harness.context.route("https://us12.admin.mailchimp.com/campaigns/**", (route) =>
     route.fulfill({ contentType: "text/html", body: "<header><button>Send campaign</button></header>" }),
   );
-  const page = await context.newPage();
+  const page = await harness.context.newPage();
   await page.goto("https://us12.admin.mailchimp.com/campaigns/");
   await page.waitForTimeout(1500);
   assert.equal(await page.locator("[data-msdp-own]").count(), 0);
   await page.close();
 });
 
-test("the popup shows the preview address and the latest preview", async () => {
-  api.sent = true;
-  api.runStatus = "COMPLETE";
-  const popup = await context.newPage();
-  await popup.goto(`chrome-extension://${extensionId}/src/popup/popup.html`);
-  await popup.locator("#address").getByText(ADDRESS).waitFor();
+test("the popup shows the latest preview with open and share actions", async () => {
+  harness.api.sent = true;
+  harness.api.runStatus = "ready";
+  const popup = await harness.openPopup();
   await popup.getByText("[Test] Shipping dates").waitFor();
-  assert.match(await popup.textContent("#latest-status"), /Ready: 3 of 3 screenshots/);
-  await popup.setViewportSize({ width: 360, height: 420 });
-  await snap(popup, "popup");
+  assert.match(await popup.textContent("#latest-status"), /Ready: 17 of 17 screenshots/);
+  assert.equal(await popup.isVisible("#share-latest"), true);
+  await popup.close();
+});
+
+test("Sign out forgets the credential; the editor button then offers sign-in and a free account", async () => {
+  const popup = await harness.openPopup();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await popup.click("#sign-out");
+  await popup.locator("#sign-in").waitFor();
+  await popup.getByText(/Signed out of this browser/).waitFor();
+  assert.deepEqual(await storageKeys(), { installation: false, apiKey: false });
+  await snap(popup, "popup-signed-out");
+  await popup.close();
+
+  const page = await harness.context.newPage();
+  await page.goto("https://us12.admin.mailchimp.com/email/editor?id=2");
+  await page.locator('[data-msdp-own="header"] button').click();
+  await page.getByText("Sign in to MailSlurp to preview this email on real devices.").waitFor();
+  await page.getByRole("button", { name: "Sign in with MailSlurp" }).waitFor();
+  await page.getByRole("button", { name: "Create a free account" }).waitFor();
+  await page.close();
+});
+
+test("Use an API key instead: the options page saves and checks a key", async () => {
+  const options = await optionsPage(harness);
+  await options.click("#api-key-section summary");
+  await options.fill("#api-key", API_KEY);
+  await options.click("#save-key");
+  await options.waitForFunction(() => document.querySelector("#key-status").textContent.startsWith("Connected"));
+  assert.match(await options.textContent("#key-status"), new RegExp(ADDRESS));
+  assert.equal(await options.textContent("#saved-key"), "Saved key: ****-key.");
+  assert.equal(await options.inputValue("#api-key"), "");
+  await options.getByText(`Connected with an API key for ${ACCOUNT_EMAIL}.`).waitFor();
+  assert.deepEqual(await storageKeys(), { installation: false, apiKey: true });
+  await options.close();
+
+  const popup = await harness.openPopup();
+  await popup.locator("#account").getByText(`Connected with an API key for ${ACCOUNT_EMAIL}`).waitFor();
   await popup.close();
 });
 
 test("no page script errors", () => {
-  assert.deepEqual(errors, []);
+  assert.deepEqual(harness.errors, []);
 });

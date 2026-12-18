@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { createClient, MailSlurpApiError } = require("../src/shared/api.js");
+const { createClient, createPublicClient, MailSlurpApiError } = require("../src/shared/api.js");
 
 function fakeFetch(routes) {
   const calls = [];
@@ -21,69 +21,88 @@ function fakeFetch(routes) {
   return { impl, calls };
 }
 
-test("createClient requires an API key", () => {
+const BOOTSTRAP = {
+  account: { id: "u1", email: "qa@example.com" },
+  defaultAddress: "all@acme.emailondevice.com",
+  defaultProfileLocalPart: "all",
+  profiles: [
+    { id: "all", name: "All targets", localPart: "all", isDefault: true, targetCount: 17 },
+    { id: "p1", name: "Marketing", localPart: "marketing", isDefault: false, targetCount: 5 },
+  ],
+  targetCount: 17,
+  plan: { state: "FREE_CREDITS_AVAILABLE", freeCreditsIncluded: 1, freeCreditsUsed: 0, freeCreditsRemaining: 1 },
+  recentRuns: [{ id: "r0", status: "ready", subject: "Old", createdAt: "2026-12-17T01:00:00Z", targetCount: 3, screenshotCount: 3 }],
+  lastSyncedAt: "2026-12-18T01:10:00.123Z",
+};
+
+test("createClient requires a credential", () => {
   assert.throws(() => createClient({ apiKey: " " }), MailSlurpApiError);
 });
 
-test("getPreviewSettings reads the account domain and enabled profiles", async () => {
+test("getBootstrap reads the address, profiles, plan and server time from the extension API", async () => {
   const { impl, calls } = fakeFetch({
-    "PUT /emails/device-previews/email-domain": () => ({
-      body: {
-        domain: { fullDomain: "acme.emailondevice.com" },
-        profiles: [
-          { localPart: "marketing", displayName: "Marketing", enabled: true, targets: ["a", "b"] },
-          { localPart: "old", displayName: null, enabled: false, targets: [] },
-        ],
-      },
-    }),
+    "GET /extensions/v1/device-previews/bootstrap": () => ({ body: BOOTSTRAP }),
   });
-  const client = createClient({ apiKey: "test-key", fetchImpl: impl });
-  const settings = await client.getPreviewSettings();
-  assert.equal(settings.fullDomain, "acme.emailondevice.com");
-  assert.deepEqual(settings.profiles, [{ localPart: "marketing", displayName: "Marketing", targetCount: 2 }]);
-  assert.equal(settings.serverDate, "Fri, 18 Dec 2026 01:10:00 GMT");
-  assert.equal(calls[0].init.headers["x-api-key"], "test-key");
+  const client = createClient({ apiKey: "bex_abc_secret", authType: "installation", fetchImpl: impl });
+  const data = await client.getBootstrap();
+  assert.equal(data.fullDomain, "acme.emailondevice.com");
+  assert.equal(data.account.email, "qa@example.com");
+  assert.deepEqual(data.profiles[1], { localPart: "marketing", displayName: "Marketing", targetCount: 5, isDefault: false });
+  assert.equal(data.plan.state, "FREE_CREDITS_AVAILABLE");
+  assert.equal(data.serverTime, "2026-12-18T01:10:00.123Z");
+  assert.deepEqual(data.recentRuns[0].runId, "r0");
+  assert.equal(data.recentRuns[0].status, "COMPLETE");
+  assert.equal(calls[0].init.headers["x-api-key"], "bex_abc_secret");
   assert.equal(calls[0].init.credentials, "omit");
 });
 
-test("waitForEmailRuns passes the filter and caps the server wait", async () => {
+test("waitForRuns passes the filter, caps the server wait and normalizes runs", async () => {
   const { impl, calls } = fakeFetch({
-    "GET /emails/device-previews/email-runs/wait": () => ({
-      body: { timedOut: false, runs: [{ runId: "r1" }] },
+    "GET /extensions/v1/device-previews/wait": () => ({
+      body: { runs: [{ id: "r1", status: "rendering", subject: "Hi", targetCount: 17, screenshotCount: 4 }] },
     }),
   });
   const client = createClient({ apiKey: "k", fetchImpl: impl });
-  const runs = await client.waitForEmailRuns({
-    since: "2026-12-18T01:08:00.000Z",
-    localPart: "all",
-    timeoutMillis: 90000,
-  });
-  assert.deepEqual(runs, [{ runId: "r1" }]);
+  const runs = await client.waitForRuns({ since: "2026-12-18T01:08:00.000Z", localPart: "all", timeoutMillis: 90000 });
+  assert.deepEqual(runs, [
+    {
+      runId: "r1",
+      status: "CAPTURING",
+      sourceSubject: "Hi",
+      createdAt: null,
+      targetCount: 17,
+      screenshotCount: 4,
+      latestError: null,
+    },
+  ]);
   const params = calls[0].url.searchParams;
   assert.equal(params.get("since"), "2026-12-18T01:08:00.000Z");
   assert.equal(params.get("localPart"), "all");
   assert.equal(params.get("timeoutMillis"), "25000");
 });
 
-test("listEmailRuns and listEmailSubmissions use the account email endpoints", async () => {
+test("listRecentRuns and getRun use the extension endpoints; getRun uses the rendered-client counts", async () => {
   const { impl, calls } = fakeFetch({
-    "GET /emails/device-previews/email-runs": () => ({ body: [{ runId: "r1" }] }),
-    "GET /emails/device-previews/email-submissions": () => ({ body: [{ id: "s1" }] }),
+    "GET /extensions/v1/device-previews/recent": () => ({ body: { runs: [{ id: "r1", status: "waiting" }] } }),
+    "GET /extensions/v1/device-previews/runs/run%2F1": () => ({
+      body: { run: { id: "run/1", status: "ready", screenshotCount: 19, targetCount: 17 }, targetCount: 17, screenshotCount: 17 },
+    }),
   });
   const client = createClient({ apiKey: "k", fetchImpl: impl });
-  assert.deepEqual(await client.listEmailRuns({ since: "x", localPart: "qa" }), [{ runId: "r1" }]);
-  assert.deepEqual(await client.listEmailSubmissions({ since: "x", localPart: "qa", limit: 5 }), [{ id: "s1" }]);
-  assert.equal(calls[1].url.searchParams.get("limit"), "5");
+  assert.equal((await client.listRecentRuns({ since: "x", localPart: "qa", limit: 5 }))[0].status, "AWAITING_ARRIVAL");
+  assert.equal(calls[0].url.searchParams.get("limit"), "5");
+  const run = await client.getRun("run/1");
+  assert.deepEqual([run.runId, run.status, run.screenshotCount, run.targetCount], ["run/1", "COMPLETE", 17, 17]);
 });
 
 test("createShareLink posts a label and an expiry about 30 days out", async () => {
   const { impl, calls } = fakeFetch({
-    "POST /emails/device-previews/run%2F1/share-links": (url, init) => ({
-      body: { shareUrl: "https://api.mailslurp.com/emails/device-previews/share/t/preview", echo: init.body },
+    "POST /extensions/v1/device-previews/runs/r1/share-link": () => ({
+      body: { shareUrl: "https://api.mailslurp.com/emails/device-previews/share/t/preview" },
     }),
   });
   const client = createClient({ apiKey: "k", fetchImpl: impl });
-  const link = await client.createShareLink("run/1", {});
+  const link = await client.createShareLink("r1", {});
   assert.match(link.shareUrl, /share/);
   const body = JSON.parse(calls[0].init.body);
   assert.equal(body.label, "Chrome extension");
@@ -91,14 +110,54 @@ test("createShareLink posts a label and an expiry about 30 days out", async () =
   assert.ok(days > 29.9 && days < 30.1);
 });
 
-test("API errors become readable messages with the status", async () => {
-  const { impl } = fakeFetch({
-    "GET /emails/device-previews/abc": () => ({ status: 401, body: { message: "Unauthorized" } }),
+test("submissions are read only with an API key", async () => {
+  const { impl, calls } = fakeFetch({
+    "GET /emails/device-previews/email-submissions": () => ({ body: [{ id: "s1" }] }),
   });
-  const client = createClient({ apiKey: "bad", fetchImpl: impl });
-  await assert.rejects(client.getRun("abc"), (error) => {
+  const keyClient = createClient({ apiKey: "k", authType: "apiKey", fetchImpl: impl });
+  assert.deepEqual(await keyClient.listEmailSubmissions({ since: "x", localPart: "all" }), [{ id: "s1" }]);
+  const signedIn = createClient({ apiKey: "bex_x_y", authType: "installation", fetchImpl: impl });
+  assert.equal(await signedIn.listEmailSubmissions({ since: "x", localPart: "all" }), null);
+  assert.equal(calls.length, 1);
+});
+
+test("the pairing flow: start, status and a one-time exchange, with no credential", async () => {
+  const { impl, calls } = fakeFetch({
+    "POST /extensions/v1/pairings": (url, init) => ({
+      body: {
+        pairingId: "pair_1",
+        pairingUrl: "https://app.mailslurp.com/extensions/connect/?pairingId=pair_1&native=0",
+        verificationCode: "ABCD1234",
+        expiresAt: "2026-12-18T01:20:00Z",
+        echo: JSON.parse(init.body),
+      },
+    }),
+    "GET /extensions/v1/pairings/pair_1/status": () => ({ body: { status: "approved", exchangeCode: "bec_1" } }),
+    "POST /extensions/v1/pairings/exchange": (url, init) => ({
+      body: { extensionKey: "bex_id_secret", approvedAt: "2026-12-18T01:11:00Z", echo: JSON.parse(init.body) },
+    }),
+  });
+  const client = createPublicClient({ fetchImpl: impl });
+  const start = await client.startPairing({ installId: "i1", browser: "Chrome", platform: "macOS", extensionVersion: "0.2.0" });
+  assert.deepEqual(start.echo, { installId: "i1", browser: "Chrome", platform: "macOS", extensionVersion: "0.2.0" });
+  assert.equal((await client.getPairingStatus("pair_1")).exchangeCode, "bec_1");
+  const exchange = await client.exchangePairing("bec_1");
+  assert.equal(exchange.extensionKey, "bex_id_secret");
+  assert.deepEqual(exchange.echo, { exchangeCode: "bec_1" });
+  for (const call of calls) assert.equal(call.init.headers["x-api-key"], undefined);
+});
+
+test("401s explain what to do for each kind of credential", async () => {
+  const { impl } = fakeFetch({
+    "GET /extensions/v1/me": () => ({ status: 401, body: { message: "Unauthorized" } }),
+  });
+  await assert.rejects(createClient({ apiKey: "bad", fetchImpl: impl }).getMe(), (error) => {
     assert.equal(error.status, 401);
     assert.match(error.message, /API key/);
+    return true;
+  });
+  await assert.rejects(createClient({ apiKey: "bex_a_b", authType: "installation", fetchImpl: impl }).getMe(), (error) => {
+    assert.match(error.message, /Sign in again/);
     return true;
   });
 });

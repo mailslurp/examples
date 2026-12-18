@@ -13,7 +13,14 @@
   const DEFAULT_LOCAL_PART = "all";
   const LOCAL_PART_PATTERN = /^[a-z0-9](?:[a-z0-9._+-]{0,62}[a-z0-9])?$/;
 
+  const SIGNUP_URL = `${APP_BASE_URL}/sign-up/?onboardingRequest=devicePreview&source=chrome-extension`;
+  const BILLING_URL = `${APP_BASE_URL}/account/billing`;
+  const EXTENSIONS_SETTINGS_URL = `${APP_BASE_URL}/settings/extensions/`;
+
+  // installationKey comes from "Sign in with MailSlurp" (a dedicated, revocable extension
+  // credential). apiKey is the optional "Use an API key instead" path. Sign-in wins when both exist.
   const DEFAULT_SETTINGS = Object.freeze({
+    installationKey: "",
     apiKey: "",
     localPart: DEFAULT_LOCAL_PART,
     keepOtherRecipients: false,
@@ -187,7 +194,7 @@
     }
   }
 
-  function friendlyApiError(status, bodyText) {
+  function friendlyApiError(status, bodyText, authType) {
     let message = "";
     try {
       const body = JSON.parse(bodyText || "{}");
@@ -195,13 +202,153 @@
     } catch (_) {
       message = "";
     }
-    if (status === 401) return "MailSlurp rejected the API key. Check it in the extension options.";
+    if (status === 401) {
+      return authType === "installation"
+        ? "Your MailSlurp sign-in is no longer valid. Sign in again."
+        : "MailSlurp rejected the API key. Check it in the extension options.";
+    }
     if (status === 402 || status === 403) {
       return message || "Your MailSlurp plan does not include device previews yet.";
     }
     if (status === 429) return "MailSlurp is rate limiting requests. Wait a moment and try again.";
     if (status >= 500) return "MailSlurp is not responding right now. Try again in a minute.";
     return message || `MailSlurp returned HTTP ${status}.`;
+  }
+
+  // The credential the service worker should use, or null when the user has not connected yet.
+  function credentialFrom(settings) {
+    const installationKey = String((settings && settings.installationKey) || "").trim();
+    if (installationKey) return { type: "installation", key: installationKey };
+    const apiKey = String((settings && settings.apiKey) || "").trim();
+    if (apiKey) return { type: "apiKey", key: apiKey };
+    return null;
+  }
+
+  // The extension API reports run status in lower case (waiting, rendering, ready, failed); the
+  // device preview API uses the run's own upper-case status. Both become the upper-case form.
+  const EXTENSION_RUN_STATUS = Object.freeze({
+    waiting: "AWAITING_ARRIVAL",
+    received: "AWAITING_ARRIVAL",
+    rendering: "CAPTURING",
+    ready: "COMPLETE",
+    failed: "FAILED",
+    blocked: "FAILED",
+  });
+
+  function normalizeRun(run, counts) {
+    if (!run) return null;
+    const rawStatus = String(run.status || "");
+    const status = EXTENSION_RUN_STATUS[rawStatus] || rawStatus.toUpperCase();
+    return {
+      runId: String(run.runId || run.id || ""),
+      status,
+      sourceSubject: run.sourceSubject || run.subject || "",
+      createdAt: run.createdAt || null,
+      targetCount: Number((counts && counts.targetCount) ?? run.targetCount) || 0,
+      screenshotCount: Number((counts && counts.screenshotCount) ?? run.screenshotCount) || 0,
+      latestError: run.latestError || null,
+    };
+  }
+
+  function plural(count, one, many) {
+    return `${count} ${count === 1 ? one : many}`;
+  }
+
+  // One short line for the plan summary in /extensions/v1/device-previews/bootstrap.
+  // ACTIVE says nothing. The API does not say whether free previews renew, so neither do we.
+  function describePlan(plan) {
+    const state = plan && plan.state;
+    const upgradeUrl = isAppUrl(plan && plan.upgradeUrl) ? plan.upgradeUrl : BILLING_URL;
+    const remaining = Number(plan && plan.freeCreditsRemaining);
+    const included = Number(plan && plan.freeCreditsIncluded);
+    if (state === "FREE_CREDITS_AVAILABLE" && remaining > 0) {
+      const text =
+        included > remaining
+          ? `${remaining} of ${plural(included, "free device preview", "free device previews")} left.`
+          : `${plural(remaining, "free device preview", "free device previews")} left.`;
+      return { state: "free", text, upgradeUrl };
+    }
+    if (state === "UPGRADE_REQUIRED") {
+      const text =
+        included > 0
+          ? "You have used your free device previews. Upgrade to keep previewing."
+          : "Device previews are not included in your plan. Upgrade to use them.";
+      return { state: "upgrade", text, upgradeUrl };
+    }
+    if (state === "FEATURE_DISABLED") {
+      return { state: "disabled", text: "Device previews are unavailable right now. Try again later.", upgradeUrl: null };
+    }
+    return { state: "active", text: "", upgradeUrl: null };
+  }
+
+  function parseVersion(version) {
+    return String(version || "0")
+      .split(".")
+      .map((part) => Number.parseInt(part, 10) || 0);
+  }
+
+  // Negative when a is older than b, zero when equal, positive when newer.
+  function compareVersions(a, b) {
+    const left = parseVersion(a);
+    const right = parseVersion(b);
+    for (let index = 0; index < Math.max(left.length, right.length); index += 1) {
+      const difference = (left[index] || 0) - (right[index] || 0);
+      if (difference !== 0) return difference;
+    }
+    return 0;
+  }
+
+  function isAppUrl(value) {
+    try {
+      const url = new URL(String(value || ""));
+      return url.protocol === "https:" && url.hostname === new URL(APP_BASE_URL).hostname;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  // The approval page for a pairing. Uses the URL the API returned when it points at the MailSlurp
+  // app, otherwise builds it, so a bad response can never open another site.
+  function pairingPageUrl(start) {
+    if (start && isAppUrl(start.pairingUrl)) return start.pairingUrl;
+    const url = new URL("/extensions/connect/", APP_BASE_URL);
+    url.searchParams.set("pairingId", String((start && start.pairingId) || ""));
+    url.searchParams.set("native", "0");
+    return url.toString();
+  }
+
+  function domainFromAddress(address) {
+    const value = String(address || "").trim().toLowerCase();
+    const at = value.lastIndexOf("@");
+    return at > 0 ? value.slice(at + 1) : "";
+  }
+
+  function platformLabel(os) {
+    return (
+      { mac: "macOS", win: "Windows", linux: "Linux", cros: "ChromeOS", android: "Android", openbsd: "OpenBSD", fuchsia: "Fuchsia" }[
+        os
+      ] || "unknown"
+    );
+  }
+
+  // How likely a form field is to take email recipients, from its labels and attributes.
+  // `description` is the lower-cased text of its name, placeholder, aria-label, id and labels.
+  // Positive: a recipient field. Zero: unknown. Negative: a field that must not get the address.
+  function scoreRecipientField(description, info) {
+    const text = String(description || "").toLowerCase();
+    const details = info || {};
+    if (/\b(search|subject|preview text|message body|password|first name|last name|company|phone)\b/.test(text)) {
+      return -10;
+    }
+    if (/\b(cc|bcc)\b/.test(text) && !/\bto\b/.test(text)) return -2;
+    let score = 0;
+    if (details.type === "email") score += 3;
+    if (/recipient/.test(text)) score += 4;
+    if (/send (a )?(test|preview)( email| message)? to|test (email |send )?(address|recipient)|send test/.test(text)) score += 5;
+    if (/(^|\s)to(\s|$|:)|^to$/.test(text.trim()) || details.name === "to") score += 4;
+    if (/e-?mail|address/.test(text)) score += 2;
+    if (details.role === "combobox") score += 1;
+    return score;
   }
 
   function maskApiKey(apiKey) {
@@ -213,22 +360,34 @@
   return {
     API_BASE_URL,
     APP_BASE_URL,
+    BILLING_URL,
     DEFAULT_LOCAL_PART,
     DEFAULT_SETTINGS,
+    EXTENSIONS_SETTINGS_URL,
+    SIGNUP_URL,
     TEST_SEND_LABELS,
     buildPreviewAddress,
+    compareVersions,
+    credentialFrom,
+    describePlan,
     describeRun,
     describeSubmission,
     detectEsp,
+    domainFromAddress,
     espName,
     friendlyApiError,
+    isAppUrl,
     isLikelyEmail,
     isTestSendLabel,
     maskApiKey,
     mergeRecipients,
     normalizeLabel,
     normalizeLocalPart,
+    normalizeRun,
+    pairingPageUrl,
+    platformLabel,
     resultsUrl,
+    scoreRecipientField,
     selectNewRun,
     selectNewSubmission,
     splitRecipients,

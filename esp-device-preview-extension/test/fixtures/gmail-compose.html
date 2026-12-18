@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    A stand-in for Gmail's compose window (mail.google.com), modelled on its public markup: the
+    To field is an <input role="combobox" aria-label="To recipients" aria-autocomplete="list">
+    inside the recipient row; typed addresses become recipient chips (role="option" with
+    data-hovercard-id and a span[email]) on Enter, comma or blur, and the input clears. Subject is
+    input[name="subjectbox"] and the body is a contenteditable role="textbox" "Message Body".
+    No Google account or real Gmail page is used. Send records the recipients in window.__sent.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Inbox | Gmail fixture</title>
+    <style>
+      body { margin: 0; font: 14px/1.4 Arial, sans-serif; color: #1f1f1f; background: #f6f8fc; }
+      .top { display: flex; align-items: center; gap: 16px; padding: 10px 20px; }
+      .top input { width: 520px; padding: 10px 16px; border: 0; border-radius: 24px; background: #e9eef6; font: inherit; }
+      .list { margin: 8px 20px; background: #fff; border-radius: 16px; padding: 8px 0; }
+      .list div { padding: 10px 20px; border-bottom: 1px solid #f1f3f4; color: #5f6368; }
+      .compose { position: fixed; right: 24px; bottom: 0; width: 540px; background: #fff; border-radius: 8px 8px 0 0;
+        box-shadow: 0 8px 10px 1px rgba(0,0,0,.14), 0 3px 14px 2px rgba(0,0,0,.12); }
+      .compose h2 { margin: 0; padding: 10px 16px; font-size: 14px; background: #f2f6fc; border-radius: 8px 8px 0 0; }
+      .row { display: flex; align-items: center; gap: 8px; margin: 0 16px; padding: 6px 0; border-bottom: 1px solid #f1f3f4; flex-wrap: wrap; }
+      .row .label { color: #5f6368; }
+      .chips { display: contents; }
+      .chip { display: inline-flex; padding: 2px 8px; border: 1px solid #dadce0; border-radius: 12px; background: #fff; }
+      .row input { flex: 1; min-width: 160px; border: 0; outline: 0; font: inherit; padding: 4px 0; }
+      .body { min-height: 220px; margin: 8px 16px; outline: 0; }
+      .send { margin: 8px 16px 16px; padding: 8px 22px; border: 0; border-radius: 18px; background: #0b57d0; color: #fff; font: 600 14px Arial, sans-serif; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <input type="text" aria-label="Search mail" placeholder="Search mail" />
+    </div>
+    <div class="list">
+      <div>Weekly team notes</div>
+      <div>Your order has shipped</div>
+      <div>Design review on Thursday</div>
+    </div>
+    <div class="compose" role="dialog" aria-label="New Message">
+      <h2>New Message</h2>
+      <form>
+        <div class="row" id="to-row">
+          <span class="label" id="to-label">To</span>
+          <div class="chips" id="chips"></div>
+          <input
+            class="agP aFw"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-label="To recipients"
+            autocomplete="off"
+          />
+        </div>
+        <div class="row">
+          <input name="subjectbox" type="text" aria-label="Subject" placeholder="Subject" value="December update" />
+        </div>
+        <div class="body" role="textbox" aria-label="Message Body" contenteditable="true" aria-multiline="true">Hi team,<br />Here is our December update.</div>
+        <div role="button" tabindex="0" class="send" aria-label="Send">Send</div>
+      </form>
+    </div>
+    <script>
+      window.__sent = null;
+      const input = document.querySelector('input[aria-label="To recipients"]');
+      const chips = document.getElementById("chips");
+      const valid = (value) => /^[^@\s,;]+@[^@\s,;]+\.[^@\s,;]+$/.test(value);
+      window.__recipients = () => Array.from(chips.querySelectorAll('[role="option"]')).map((chip) => chip.dataset.hovercardId);
+      function commit() {
+        const parts = input.value.split(/[,;]/).map((part) => part.trim()).filter(Boolean);
+        if (parts.length === 0 || !parts.every(valid)) return;
+        for (const address of parts) {
+          const chip = document.createElement("div");
+          chip.className = "chip";
+          chip.setAttribute("role", "option");
+          chip.dataset.hovercardId = address;
+          chip.innerHTML = `<span email="${address}">${address}</span>`;
+          chips.appendChild(chip);
+        }
+        input.value = "";
+      }
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === "Tab") {
+          event.preventDefault();
+          commit();
+        }
+      });
+      input.addEventListener("input", () => {
+        if (/[,;]\s*$/.test(input.value)) commit();
+      });
+      input.addEventListener("blur", commit);
+      document.querySelector(".send").addEventListener("click", () => {
+        window.__sent = window.__recipients();
+      });
+      // Gmail keeps the compose form from submitting; so does this fixture.
+      document.querySelector("form").addEventListener("submit", (event) => event.preventDefault());
+    </script>
+  </body>
+</html>

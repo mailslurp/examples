@@ -75,6 +75,8 @@
     .close { border: 0; background: none; color: #64748b; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 2px; }
     .text { margin: 0; }
     .text.error { color: #b91c1c; }
+    .note { margin: 8px 0 0; color: #475569; font-size: 12px; }
+    .note.error { color: #b91c1c; }
     .address { display: flex; gap: 6px; align-items: center; margin-top: 8px; }
     .address code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 4px 6px; background: #f1f5f9;
       border-radius: 4px; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; user-select: all; }
@@ -96,7 +98,7 @@
       const shadow = host.attachShadow({ mode: "open" });
       shadow.innerHTML = `<style>${PANEL_STYLE}</style>
         <div class="panel" role="status" aria-live="polite">
-          <div class="head"><img alt="" src="${chrome.runtime.getURL("icons/icon-32.png")}"><span>MailSlurp device preview</span>
+          <div class="head"><img alt="" src="${chrome.runtime.getURL("icons/icon-32.png")}"><span>MailSlurp Email Preview</span>
             <button class="close" type="button" aria-label="Close">&times;</button></div>
           <div class="body"></div>
         </div>`;
@@ -109,13 +111,19 @@
       document.body.appendChild(host);
     }
 
-    function show({ text, error, address, actions }) {
+    function show({ text, error, address, actions, note }) {
       ensure();
       body.replaceChildren();
       const paragraph = document.createElement("p");
       paragraph.className = error ? "text error" : "text";
       paragraph.textContent = text;
       body.appendChild(paragraph);
+      if (note && note.text) {
+        const line = document.createElement("p");
+        line.className = note.error ? "note error" : "note";
+        line.textContent = note.text;
+        body.appendChild(line);
+      }
       if (address) {
         const row = document.createElement("div");
         row.className = "address";
@@ -148,17 +156,38 @@
     return { show };
   })();
 
-  function openOptionsAction() {
-    return { label: "Open options", primary: true, onClick: () => send("openOptions").catch(() => {}) };
+  function signInAction(label) {
+    return {
+      label: label || "Sign in with MailSlurp",
+      primary: true,
+      onClick: () => {
+        panel.show({ text: "Approve the connection in the MailSlurp tab, then click Preview on devices again." });
+        send("startSignIn").catch((error) => showError(error));
+      },
+    };
+  }
+
+  function appLinkAction(label, url) {
+    return { label, onClick: () => send("openAppUrl", { url }).catch(() => {}) };
+  }
+
+  // A one-line note about free previews or an upgrade, from the plan in the bootstrap.
+  function planNote(plan) {
+    if (!plan || !plan.text) return null;
+    return { text: plan.text, error: plan.state === "upgrade" || plan.state === "disabled" };
+  }
+
+  function planActions(plan) {
+    return plan && plan.state === "upgrade" && plan.upgradeUrl ? [appLinkAction("Upgrade", plan.upgradeUrl)] : [];
   }
 
   function showError(error, address) {
-    const needsKey = error && (error.status === 401 || /API key/.test(error.message || ""));
+    const needsSignIn = error && error.status === 401;
     panel.show({
       text: (error && error.message) || "Something went wrong.",
       error: true,
       address,
-      actions: needsKey ? [openOptionsAction()] : [],
+      actions: needsSignIn ? [signInAction("Sign in again")] : [],
     });
   }
 
@@ -179,8 +208,8 @@
     }
     if (!watch.configured) {
       panel.show({
-        text: "Add your MailSlurp API key to preview this email on devices.",
-        actions: [openOptionsAction()],
+        text: "Sign in to MailSlurp to preview this email on real devices.",
+        actions: [signInAction(), appLinkAction("Create a free account", logic.SIGNUP_URL)],
       });
       return;
     }
@@ -213,12 +242,16 @@
       panel.show({
         text: `Your preview address is in the ${logic.espName(esp)} test recipients. Check the recipients, then click Send test.`,
         address: watch.address,
+        note: planNote(watch.plan),
+        actions: planActions(watch.plan),
       });
     } else {
       const copied = await copyText(watch.address);
       panel.show({
         text: `${copied ? "Copied your preview address. Paste it" : "Copy your preview address and paste it"} into the ${logic.espName(esp)} test recipient field, then send the test.`,
         address: watch.address,
+        note: planNote(watch.plan),
+        actions: planActions(watch.plan),
       });
     }
 
@@ -359,9 +392,14 @@
     }
   }
 
+  // One inline control per recipient field, kept inside the dialog or panel it belongs to.
+  const inlineControls = new WeakMap();
+
   function placeInlineControl() {
     const input = adapters.findRecipientInput(esp, document);
     if (!input) return;
+    const existing = inlineControls.get(input);
+    if (existing && existing.isConnected) return;
     const container = adapters.containerOf(input);
     if (!container || container.querySelector(`[${OWN}="inline"]`)) return;
     const control = makeControl(
@@ -370,8 +408,10 @@
       () => startPreview({ input }),
       true,
     );
-    const anchor = input.closest("label") || input.parentElement;
+    const label = input.closest("label");
+    const anchor = label && container.contains(label) && label !== container ? label : input;
     anchor.insertAdjacentElement("afterend", control);
+    inlineControls.set(input, control);
   }
 
   function scan() {

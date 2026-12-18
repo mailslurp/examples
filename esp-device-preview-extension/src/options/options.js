@@ -4,9 +4,20 @@ const $ = (id) => document.getElementById(id);
 let savedKey = "";
 let fullDomain = "";
 
-function setStatus(text, isError) {
-  $("status").textContent = text;
-  $("status").className = isError ? "hint error" : "hint";
+function send(type, payload) {
+  return chrome.runtime.sendMessage({ type, ...(payload || {}) }).then((response) => {
+    if (!response || !response.ok) {
+      const error = new Error((response && response.error) || "Something went wrong.");
+      error.status = response && response.status;
+      throw error;
+    }
+    return response.result;
+  });
+}
+
+function setText(id, text, isError) {
+  $(id).textContent = text || "";
+  $(id).className = isError ? "hint error" : "hint";
 }
 
 function updateAddressPreview() {
@@ -16,22 +27,19 @@ function updateAddressPreview() {
   }
   try {
     const address = logic.buildPreviewAddress($("local-part").value, fullDomain);
-    $("address-preview").textContent = `Your preview address: ${address}`;
-    $("address-preview").className = "hint";
+    setText("address-preview", `Your preview address: ${address}`);
   } catch (error) {
-    $("address-preview").textContent = error.message;
-    $("address-preview").className = "hint error";
+    setText("address-preview", error.message, true);
   }
 }
 
 function showProfiles(profiles) {
   const list = $("profiles");
   list.replaceChildren();
-  const all = document.createElement("option");
-  all.value = logic.DEFAULT_LOCAL_PART;
-  all.label = "Default clients";
-  list.appendChild(all);
-  for (const profile of profiles || []) {
+  const seen = new Set();
+  for (const profile of [{ localPart: logic.DEFAULT_LOCAL_PART, displayName: "Default clients" }, ...(profiles || [])]) {
+    if (!profile.localPart || seen.has(profile.localPart)) continue;
+    seen.add(profile.localPart);
     const option = document.createElement("option");
     option.value = profile.localPart;
     option.label = profile.targetCount
@@ -41,70 +49,147 @@ function showProfiles(profiles) {
   }
 }
 
-function send(type, payload) {
-  return chrome.runtime.sendMessage({ type, ...(payload || {}) }).then((response) => {
-    if (!response || !response.ok) {
-      throw new Error((response && response.error) || "Something went wrong.");
+function showAccount(section) {
+  for (const id of ["account-signed-out", "account-pending", "account-signed-in"]) {
+    $(id).hidden = id !== section;
+  }
+}
+
+function showPlan(plan) {
+  const hasText = Boolean(plan && plan.text);
+  $("plan").hidden = !hasText;
+  if (!hasText) return;
+  $("plan").className = plan.state === "upgrade" || plan.state === "disabled" ? "hint error" : "hint";
+  $("plan-text").textContent = plan.text;
+  $("plan-upgrade").hidden = !plan.upgradeUrl;
+  if (plan.upgradeUrl) $("plan-upgrade").href = plan.upgradeUrl;
+}
+
+async function loadAccount() {
+  let state;
+  try {
+    state = await send("getState", { fresh: true });
+  } catch (error) {
+    showAccount("account-signed-out");
+    setText("account-status", error.message, true);
+    return;
+  }
+  setText("account-status", "");
+  if (!state.supported) {
+    setText(
+      "account-status",
+      state.configMessage || "This version of the extension is no longer supported. Update it from the Chrome Web Store.",
+      true,
+    );
+  }
+  if (!state.configured) {
+    fullDomain = "";
+    updateAddressPreview();
+    const pending = state.pendingSignIn;
+    if (pending && !pending.status) {
+      showAccount("account-pending");
+      $("pending-code").textContent = pending.verificationCode || "";
+      return;
     }
-    return response.result;
-  });
+    showAccount("account-signed-out");
+    if (pending && pending.status) {
+      const reason = {
+        rejected: "The sign-in was rejected in MailSlurp.",
+        expired: "The sign-in request expired. Try again.",
+        failed: pending.error || "Signing in did not finish. Try again.",
+      }[pending.status];
+      setText("account-status", reason, true);
+      send("cancelSignIn").catch(() => {});
+    }
+    return;
+  }
+  showAccount("account-signed-in");
+  $("account-text").textContent =
+    state.authType === "installation"
+      ? `Signed in as ${state.accountEmail || "your MailSlurp account"}.`
+      : `Connected with an API key${state.accountEmail ? ` for ${state.accountEmail}` : ""}.`;
+  $("sign-out").textContent = state.authType === "installation" ? "Sign out" : "Disconnect";
+  showPlan(state.plan);
+  fullDomain = logic.domainFromAddress(state.address);
+  showProfiles(state.profiles);
+  updateAddressPreview();
+}
+
+async function signIn() {
+  setText("account-status", "Opening MailSlurp...");
+  try {
+    const current = await chrome.tabs.getCurrent();
+    await send("startSignIn", { returnTabId: current && current.id });
+  } catch (error) {
+    setText("account-status", error.message, true);
+  }
+}
+
+async function signOut() {
+  await send("signOut");
+  savedKey = "";
+  $("saved-key").textContent = "";
+  await loadAccount();
+  setText("account-status", "Signed out of this browser.");
 }
 
 async function testConnection() {
   const apiKey = $("api-key").value.trim() || savedKey;
   if (!apiKey) {
-    setStatus("Paste your MailSlurp API key first.", true);
+    setText("key-status", "Paste your MailSlurp API key first.", true);
     return false;
   }
-  setStatus("Checking your MailSlurp account...");
+  setText("key-status", "Checking your MailSlurp account...");
   try {
     const result = await send("testConnection", { apiKey, localPart: $("local-part").value });
-    fullDomain = result.fullDomain;
-    showProfiles(result.profiles);
-    updateAddressPreview();
-    setStatus(`Connected. Send test emails to ${result.address} to preview them on devices.`);
+    setText("key-status", `Connected. Send emails to ${result.address} to preview them on devices.`);
     return true;
   } catch (error) {
-    setStatus(error.message, true);
+    setText("key-status", error.message, true);
     return false;
   }
 }
 
-async function save(event) {
+async function saveKey(event) {
   event.preventDefault();
-  let localPart;
-  try {
-    localPart = logic.normalizeLocalPart($("local-part").value);
-  } catch (error) {
-    setStatus(error.message, true);
+  const typedKey = $("api-key").value.trim();
+  if (!typedKey) {
+    setText("key-status", "Paste your MailSlurp API key first.", true);
     return;
   }
-  const typedKey = $("api-key").value.trim();
-  const settings = {
-    localPart,
-    openResults: $("open-results").checked,
-    keepOtherRecipients: $("keep-others").checked,
-  };
-  if (typedKey) settings.apiKey = typedKey;
-  await chrome.storage.local.set(settings);
-  if (typedKey) {
-    savedKey = typedKey;
-    $("api-key").value = "";
-    $("saved-key").textContent = `Saved key: ${logic.maskApiKey(savedKey)}.`;
-  }
-  $("local-part").value = localPart;
-  setStatus("Saved.");
-  if (savedKey) await testConnection();
+  await chrome.storage.local.set({ apiKey: typedKey });
+  savedKey = typedKey;
+  $("api-key").value = "";
+  $("saved-key").textContent = `Saved key: ${logic.maskApiKey(savedKey)}.`;
+  if (await testConnection()) await loadAccount();
 }
 
 async function clearKey() {
   await chrome.storage.local.remove("apiKey");
   savedKey = "";
-  fullDomain = "";
   $("api-key").value = "";
   $("saved-key").textContent = "";
+  setText("key-status", "Removed the API key from this browser.");
+  await loadAccount();
+}
+
+async function saveSettings(event) {
+  event.preventDefault();
+  let localPart;
+  try {
+    localPart = logic.normalizeLocalPart($("local-part").value);
+  } catch (error) {
+    setText("status", error.message, true);
+    return;
+  }
+  await chrome.storage.local.set({
+    localPart,
+    openResults: $("open-results").checked,
+    keepOtherRecipients: $("keep-others").checked,
+  });
+  $("local-part").value = localPart;
   updateAddressPreview();
-  setStatus("Removed the API key from this browser.");
+  setText("status", "Saved.");
 }
 
 async function init() {
@@ -117,12 +202,28 @@ async function init() {
   if (savedKey) {
     $("saved-key").textContent = `Saved key: ${logic.maskApiKey(savedKey)}.`;
     $("api-key").placeholder = "Paste a new key to replace the saved one";
-    testConnection();
+    $("api-key-section").open = true;
   }
-  $("form").addEventListener("submit", save);
+  if (location.hash === "#api-key") {
+    $("api-key-section").open = true;
+    $("api-key").focus();
+  }
+
+  $("sign-in").addEventListener("click", signIn);
+  $("pending-open").addEventListener("click", () => send("openSignInPage"));
+  $("pending-cancel").addEventListener("click", () => send("cancelSignIn").then(loadAccount));
+  $("sign-out").addEventListener("click", signOut);
+  $("key-form").addEventListener("submit", saveKey);
   $("test").addEventListener("click", testConnection);
   $("clear").addEventListener("click", clearKey);
+  $("settings-form").addEventListener("submit", saveSettings);
   $("local-part").addEventListener("input", updateAddressPreview);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    // A removed request needs no reload: cancelling clears it after its reason is shown.
+    if (area === "session" && changes.pendingSignIn && changes.pendingSignIn.newValue) loadAccount();
+    if (area === "local" && changes.installationKey && changes.installationKey.newValue) loadAccount();
+  });
+  await loadAccount();
 }
 
 init();

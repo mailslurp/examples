@@ -50,6 +50,24 @@ for (const file of filesUnder(join(root, "src"))) {
     const target = join(file, "..", ref);
     if (!existsSync(target)) fail(`${relative(root, file)} loads a missing file: ${ref}`);
   }
+  // chrome.scripting.executeScript({ files: [...] }) paths are relative to the extension root.
+  const injected = [...text.matchAll(/files:\s*\[([^\]]*)\]/g)].flatMap((match) =>
+    match[1].split(",").map((part) => part.trim().replace(/^["']|["']$/g, "")),
+  );
+  for (const ref of injected) {
+    if (ref && !existsSync(join(root, ref))) fail(`${relative(root, file)} injects a missing file: ${ref}`);
+  }
+}
+
+// Every permission must be one the README and store listing explain.
+const expectedPermissions = ["activeTab", "scripting", "storage"];
+const permissions = [...(manifest.permissions || [])].sort();
+if (JSON.stringify(permissions) !== JSON.stringify(expectedPermissions)) {
+  fail(`unexpected permissions ${permissions.join(", ")}; update the README and store listing first`);
+}
+const hosts = manifest.host_permissions || [];
+if (hosts.length !== 1 || hosts[0] !== "https://api.mailslurp.com/*") {
+  fail(`unexpected host permissions ${hosts.join(", ")}`);
 }
 
 const dist = join(root, "dist");
