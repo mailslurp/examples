@@ -26,8 +26,25 @@ export interface AuditSummary {
   brokenLinks: string[];
   brokenImages: string[];
   // Broken links that are only connection hints, such as <link rel="preconnect">, so not counted.
+  // The API stopped reporting these in December 2026; this covers results from earlier releases.
   ignoredLinks: string[];
+  // Links and images the audit didn't request, or whose site refused or didn't answer the check,
+  // with the reason. The audit doesn't count them as broken.
+  uncheckedLinks: string[];
+  uncheckedImages: string[];
   insights: string[];
+}
+
+// Fields the API added in December 2026, before mailslurp-client 17.6.0 has them.
+interface UrlIssue {
+  url: string;
+  statusCode?: number | null;
+  message?: string | null;
+  kind?: string | null;
+}
+interface UncheckedUrls {
+  uncheckedLinks?: UrlIssue[];
+  uncheckedImages?: UrlIssue[];
 }
 
 export interface GateOptions {
@@ -107,7 +124,9 @@ export function readable(value: string): string {
 // Pass the email's HTML so that broken links which are only connection hints aren't counted.
 export function summarizeAudit(analysis: EmailAuditAnalysisResult, html: string | null = null): AuditSummary {
   const hints = html ? resourceHintUrls(html) : new Set<string>();
-  const describe = (issue: { url: string; statusCode?: number | null; message?: string | null }) => `${issue.url} (${issue.statusCode ?? issue.message})`;
+  // Findings with a kind carry a full explanation, such as "Page not found (404)."
+  const describe = (issue: UrlIssue) => issue.kind && issue.message ? `${issue.url}: ${issue.message}` : `${issue.url} (${issue.statusCode ?? issue.message})`;
+  const unchecked = analysis as EmailAuditAnalysisResult & UncheckedUrls;
   const isHint = (issue: { url: string }) => hints.has(normalizeUrl(issue.url));
   return {
     status: analysis.status,
@@ -115,6 +134,8 @@ export function summarizeAudit(analysis: EmailAuditAnalysisResult, html: string 
     brokenLinks: analysis.brokenLinks.filter(issue => !isHint(issue)).map(describe),
     brokenImages: analysis.brokenImages.map(describe),
     ignoredLinks: analysis.brokenLinks.filter(isHint).map(describe),
+    uncheckedLinks: (unchecked.uncheckedLinks ?? []).map(describe),
+    uncheckedImages: (unchecked.uncheckedImages ?? []).map(describe),
     insights: analysis.insights ?? [],
   };
 }
@@ -207,6 +228,7 @@ export function formatAudit(audit: AuditSummary | null): string {
   for (const link of audit.brokenLinks) lines.push(`  broken link: ${link}`);
   for (const image of audit.brokenImages) lines.push(`  broken image: ${image}`);
   for (const link of audit.ignoredLinks) lines.push(`  not counted: ${link} is a preconnect or dns-prefetch hint, not a link`);
+  for (const url of [...audit.uncheckedLinks, ...audit.uncheckedImages]) lines.push(`  not checked: ${url}`);
   // The audit's own notes explain its status, such as client support for the CSS and HTML used.
   for (const insight of audit.insights) lines.push(`  ${insight}`);
   return lines.join('\n');

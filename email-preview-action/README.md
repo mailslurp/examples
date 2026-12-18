@@ -102,7 +102,9 @@ The job fails when any email fails: a broken link or image (unless `fail-on-audi
 
 Email Audit's own status also counts client support for the HTML and CSS the email uses and HTML validation rules. Email frameworks add markup on purpose that those rules flag, such as an XHTML doctype and `mso-` CSS properties for Outlook, so the action gates only on broken links and images and leaves the rest as notes.
 
-A broken link that is only a `<link rel="preconnect">` or `<link rel="dns-prefetch">` hint isn't counted. Those name a server to connect to early, often a bare origin like `https://fonts.googleapis.com` that returns 404 on its own; nothing loads from them and nobody can click them. Maizzle's default layout adds two for Google Fonts. The report lists them as "not counted" so you can see the decision. The same address used in an `<a>` link, an image or a stylesheet still counts.
+A placeholder link such as `href="#"` counts as broken, because it doesn't go anywhere. Some links can't be checked automatically: sites like LinkedIn and Instagram refuse automated requests, pages behind a sign-in return 401, and a merge tag such as `{{unsubscribe_url}}` only becomes an address when your email platform sends the email. Email Audit lists those as not checked, with the reason, and they don't fail the job. Open them yourself to confirm they load.
+
+`<link rel="preconnect">` and `<link rel="dns-prefetch">` hints aren't links. They name a server to connect to early, often a bare origin like `https://fonts.googleapis.com` that returns 404 on its own, and Maizzle's default layout adds two for Google Fonts. Email Audit skips them; the same address used in an `<a>` link, an image or a stylesheet is still checked.
 
 ## The pull request comment
 

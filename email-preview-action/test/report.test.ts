@@ -123,3 +123,26 @@ test('does not count a 404 on a preconnect hint as a broken link', () => {
   assert.equal(linked.brokenLinks.length, 1);
   assert.equal(summarizeAudit(analysis({ brokenLinks: [{ url: 'https://fonts.googleapis.com', statusCode: 404, message: 'Not found' }] })).brokenLinks.length, 1);
 });
+
+test('lists links the audit did not check, with its reason, without counting them as broken', () => {
+  const audit = summarizeAudit(analysis({
+    brokenLinks: [{ url: '#', statusCode: null, message: "Placeholder link (#). It doesn't go anywhere until you add the real address.", kind: 'PLACEHOLDER' }],
+    uncheckedLinks: [
+      { url: 'https://www.instagram.com/shop', statusCode: 429, message: "The site limited automated requests (429), so it couldn't be checked.", kind: 'NOT_VERIFIED' },
+      { url: '{{unsubscribe_url}}', statusCode: null, message: 'Contains a personalization tag that your email platform fills in when it sends.', kind: 'NOT_CHECKED' },
+    ],
+  } as never));
+  assert.deepEqual(audit.brokenLinks, ["#: Placeholder link (#). It doesn't go anywhere until you add the real address."]);
+  assert.deepEqual(audit.uncheckedLinks, [
+    "https://www.instagram.com/shop: The site limited automated requests (429), so it couldn't be checked.",
+    '{{unsubscribe_url}}: Contains a personalization tag that your email platform fills in when it sends.',
+  ]);
+  assert.deepEqual(audit.uncheckedImages, []);
+  assert.match(formatAudit(audit), /not checked: https:\/\/www\.instagram\.com\/shop: The site limited/);
+});
+
+test('an audit from an API without unchecked lists reports none', () => {
+  assert.deepEqual(healthy.uncheckedLinks, []);
+  assert.deepEqual(healthy.uncheckedImages, []);
+});
+

@@ -213,3 +213,15 @@ test('reports GitHub API errors with the status', async () => {
     await github.close();
   }
 });
+
+test('links the audit could not check are listed apart from broken links', () => {
+  const refused = summarizeAudit(analysis({
+    uncheckedLinks: [{ url: 'https://www.linkedin.com/company/shop', statusCode: 999, message: "The site refused an automated check (999), so it couldn't be checked.", kind: 'NOT_VERIFIED' }],
+  } as never));
+  const previews = [preview({ audit: refused, decision: decide(rows, refused, gate) })];
+  const markdown = formatMarkdown(previews, { decision: overall(previews) });
+  assert.match(markdown, /\*\*Passed:\*\*/);
+  assert.match(markdown, /Broken links: 0\./);
+  assert.match(markdown, /Not checked, so not counted as broken\. Open it yourself to confirm it loads:\n- `https:\/\/www\.linkedin\.com\/company\/shop: The site refused an automated check \(999\), so it couldn't be checked\.`/);
+});
+

@@ -68,6 +68,11 @@ function formatFileSection(preview: FilePreview, options: { open: boolean; thumb
     if (preview.audit.ignoredLinks.length > 0) {
       lines.push('', `Not counted as broken: ${preview.audit.ignoredLinks.map(link => `\`${escapeCell(link)}\``).join(', ')}. ${preview.audit.ignoredLinks.length === 1 ? 'It is a' : 'They are'} \`<link rel="preconnect">\` or \`dns-prefetch\` hint${preview.audit.ignoredLinks.length === 1 ? '' : 's'}, not a link anyone can open.`);
     }
+    const unchecked = [...preview.audit.uncheckedLinks, ...preview.audit.uncheckedImages];
+    if (unchecked.length > 0) {
+      lines.push('', `Not checked, so not counted as broken. Open ${unchecked.length === 1 ? 'it' : 'them'} yourself to confirm ${unchecked.length === 1 ? 'it loads' : 'they load'}:`);
+      for (const url of unchecked) lines.push(`- \`${escapeCell(url)}\``);
+    }
     lines.push('');
   }
   lines.push('</details>', '');
