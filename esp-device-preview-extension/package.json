@@ -1,0 +1,19 @@
+{
+  "name": "esp-device-preview-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that previews Mailchimp and Klaviyo campaigns on real devices with MailSlurp",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:e2e": "node --test test/e2e/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "live-check": "node scripts/live-check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

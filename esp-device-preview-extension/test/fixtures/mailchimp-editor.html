@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    A stand-in for Mailchimp's email builder (us*.admin.mailchimp.com/email/editor), modelled on
+    the markup seen on 2026-12-18: the header "Send test" button has data-id="ipd-nuni-send-test",
+    and the "Send a Test Email" dialog has role="dialog" and an email input named sendToEmails.
+    Like a React controlled input, the dialog only learns the recipients from input events, and
+    "Send test" records them in window.__sent instead of sending anything.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Campaign Builder | Mailchimp fixture</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; }
+      header { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-bottom: 1px solid #ddd; }
+      .actions { display: flex; align-items: center; gap: 12px; }
+      [role="dialog"] { position: fixed; top: 120px; left: 50%; transform: translateX(-50%); width: 520px; background: #fff; border: 1px solid #999; padding: 20px; }
+      input[name="sendToEmails"] { width: 100%; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Shipping dates fixture</h1>
+      <div class="actions">
+        <p>Changes saved</p>
+        <button data-id="ipd-nuni-send-test" type="button" class="root-19gvN secondary-1zoJ9">Send test</button>
+        <button type="button">Save and exit</button>
+      </div>
+    </header>
+    <main><p>Email canvas</p></main>
+    <div id="dialog-root"></div>
+    <script>
+      window.__sent = null;
+      let recipients = "teammate@example.com,previous@example.com";
+      document.querySelector('[data-id="ipd-nuni-send-test"]').addEventListener("click", () => {
+        if (document.querySelector('[role="dialog"]')) return;
+        const dialog = document.createElement("div");
+        dialog.setAttribute("role", "dialog");
+        dialog.setAttribute("aria-labelledby", "mc:16");
+        dialog.innerHTML = `
+          <form>
+            <h1 id="mc:16">Send a Test Email</h1>
+            <label for="mc:49">Send a test to</label>
+            <input id="mc:49" type="email" name="sendToEmails" placeholder="Ex: freddie@mailchimp.com, mannie@mandrill.com...">
+            <p>Use commas to separate multiple emails.</p>
+            <button type="button" class="cancel">Cancel</button>
+            <button type="submit">Send test</button>
+          </form>`;
+        const input = dialog.querySelector("input");
+        input.value = recipients;
+        input.addEventListener("input", () => { recipients = input.value; });
+        dialog.querySelector(".cancel").addEventListener("click", () => dialog.remove());
+        dialog.querySelector("form").addEventListener("submit", (event) => {
+          event.preventDefault();
+          window.__sent = recipients.split(",").map((value) => value.trim()).filter(Boolean);
+          dialog.remove();
+        });
+        document.getElementById("dialog-root").appendChild(dialog);
+      });
+    </script>
+  </body>
+</html>

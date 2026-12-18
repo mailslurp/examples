@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MailSlurp device preview</title>
+    <link rel="stylesheet" href="../ui.css" />
+  </head>
+  <body class="popup" data-component="Popup">
+    <header class="title">
+      <img src="../../icons/icon-32.png" alt="" width="20" height="20" />
+      <h1>MailSlurp device preview</h1>
+    </header>
+
+    <p id="message" class="muted" role="status">Loading...</p>
+
+    <section id="setup" hidden>
+      <p>Add your MailSlurp API key to preview Mailchimp and Klaviyo emails on real devices.</p>
+      <button id="open-options-setup" type="button" class="primary">Open options</button>
+    </section>
+
+    <section id="address-section" hidden>
+      <h2>Your preview address</h2>
+      <div class="address">
+        <code id="address"></code>
+        <button id="copy-address" type="button">Copy</button>
+      </div>
+      <p class="muted small">
+        Send a test email to this address from Mailchimp, Klaviyo or any other email platform. MailSlurp
+        captures it on real email clients and devices.
+      </p>
+    </section>
+
+    <section id="latest-section" hidden>
+      <h2>Latest preview</h2>
+      <p id="latest-subject"></p>
+      <p id="latest-status" class="muted small"></p>
+      <div class="actions">
+        <button id="open-latest" type="button" class="primary">Open latest preview</button>
+        <button id="share-latest" type="button">Copy share link</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a id="open-options" href="#">Options</a>
+      <a href="https://www.mailslurp.com/docs/device-renders/" target="_blank" rel="noopener">How device previews work</a>
+    </footer>
+
+    <script src="../shared/logic.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

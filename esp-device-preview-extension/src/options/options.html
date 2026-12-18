@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MailSlurp device preview options</title>
+    <link rel="stylesheet" href="../ui.css" />
+  </head>
+  <body class="options" data-component="Options">
+    <header class="title">
+      <img src="../../icons/icon-48.png" alt="" width="28" height="28" />
+      <h1>MailSlurp device preview</h1>
+    </header>
+    <p class="muted">
+      Preview Mailchimp and Klaviyo campaigns on real email clients and devices. The extension sends nothing
+      itself: it puts your MailSlurp preview address in the test-send dialog and opens the screenshots
+      when MailSlurp receives your test email.
+    </p>
+
+    <form id="form">
+      <h2>Connect MailSlurp</h2>
+      <label for="api-key">API key</label>
+      <input id="api-key" type="password" autocomplete="off" spellcheck="false" />
+      <p class="hint">
+        Copy a key from <a href="https://app.mailslurp.com/developers/api-keys/" target="_blank" rel="noopener">API keys</a>
+        in the MailSlurp dashboard. It is stored only in this browser profile and sent only to api.mailslurp.com.
+        <span id="saved-key"></span>
+      </p>
+
+      <h2>Preview address</h2>
+      <label for="local-part">Address name</label>
+      <input id="local-part" type="text" list="profiles" autocomplete="off" spellcheck="false" placeholder="all" />
+      <datalist id="profiles"></datalist>
+      <p class="hint">
+        <code>all</code> renders on your default clients. Use a
+        <a href="https://app.mailslurp.com/device-previews/profiles/" target="_blank" rel="noopener">device preview profile</a>
+        name to render on that profile's clients instead.
+      </p>
+      <p id="address-preview" class="hint"></p>
+
+      <h2>Settings</h2>
+      <label class="check">
+        <input id="open-results" type="checkbox" />
+        <span>Open the results in a new tab when MailSlurp receives the test email</span>
+      </label>
+      <label class="check">
+        <input id="keep-others" type="checkbox" />
+        <span>Keep other addresses already in the test recipient field and add the preview address to them</span>
+      </label>
+
+      <div class="actions">
+        <button id="save" type="submit" class="primary">Save</button>
+        <button id="test" type="button">Test connection</button>
+        <button id="clear" type="button">Remove key</button>
+      </div>
+      <p id="status" role="status" class="hint"></p>
+    </form>
+
+    <script src="../shared/logic.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

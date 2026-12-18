@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <!--
+    A stand-in for Klaviyo's template editor (www.klaviyo.com). It follows Klaviyo's help article
+    "How to preview and send test emails": "Preview & test" opens a previewer where you type a
+    recipient address, press Enter, and click "Send test". The real markup was NOT available to
+    build this (no signed-in Klaviyo account), so the previewer is not a role="dialog" here, to
+    exercise the extension's generic lookup. "Send test" records the recipients in window.__sent.
+  -->
+  <head>
+    <meta charset="utf-8" />
+    <title>Template editor | Klaviyo fixture</title>
+    <style>
+      body { font-family: sans-serif; margin: 0; }
+      .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; border-bottom: 1px solid #ddd; }
+      .previewer { position: fixed; inset: 0; background: #fff; display: grid; grid-template-columns: 1fr 360px; }
+      .sidebar { border-left: 1px solid #ddd; padding: 20px; }
+      .chip { display: inline-block; padding: 2px 8px; margin: 2px; border: 1px solid #aaa; border-radius: 10px; }
+    </style>
+  </head>
+  <body>
+    <div class="topbar">
+      <span>Holiday template</span>
+      <div><button type="button" id="preview">Preview &amp; test</button> <button type="button">Save</button></div>
+    </div>
+    <main><p>Template canvas</p></main>
+    <script>
+      window.__sent = null;
+      document.getElementById("preview").addEventListener("click", () => {
+        if (document.querySelector(".previewer")) return;
+        const previewer = document.createElement("div");
+        previewer.className = "previewer";
+        previewer.innerHTML = `
+          <section><p>Rendered preview of the template</p></section>
+          <aside class="sidebar">
+            <h2>Send a preview using a profile</h2>
+            <div class="recipients"><span class="chip">owner@example.com</span></div>
+            <input type="text" placeholder="Enter email addresses" aria-label="Recipients">
+            <label><input type="checkbox"> Save email addresses as default test recipients</label>
+            <div><button type="button" class="close">Close</button> <button type="button" class="send">Send test</button></div>
+          </aside>`;
+        const input = previewer.querySelector('input[type="text"]');
+        const list = previewer.querySelector(".recipients");
+        input.addEventListener("keydown", (event) => {
+          if (event.key !== "Enter") return;
+          event.preventDefault();
+          const value = input.value.trim();
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) return;
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          chip.textContent = value;
+          list.appendChild(chip);
+          input.value = "";
+        });
+        previewer.querySelector(".close").addEventListener("click", () => previewer.remove());
+        previewer.querySelector(".send").addEventListener("click", () => {
+          window.__sent = Array.from(list.querySelectorAll(".chip")).map((chip) => chip.textContent);
+          previewer.remove();
+        });
+        document.body.appendChild(previewer);
+      });
+    </script>
+  </body>
+</html>
