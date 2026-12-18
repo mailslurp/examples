@@ -122,7 +122,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - uses: mailslurp/examples/email-preview-action@master
+      - uses: mailslurp/email-preview-action@v1
         with:
           api-key: ${{ secrets.MAILSLURP_API_KEY }}
           files: dist/*.html

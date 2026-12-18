@@ -42,7 +42,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build:emails
-      - uses: mailslurp/examples/email-preview-action@master
+      - uses: mailslurp/email-preview-action@v1
         with:
           api-key: ${{ secrets.MAILSLURP_API_KEY }}
           files: emails/out/*.html
@@ -63,7 +63,7 @@ Recipes with two transactional templates, a build step and the workflow for each
 | MJML | [mjml-device-previews](../mjml-device-previews) | `out/*.html` |
 | Maizzle | [maizzle-device-previews](../maizzle-device-previews) | `dist/*.html` |
 
-`@master` follows this repository's default branch. To pin a version, use a commit SHA instead: `mailslurp/examples/email-preview-action@<sha>`.
+The action is published from its own repository, [mailslurp/email-preview-action](https://github.com/mailslurp/email-preview-action). `@v1` follows the latest 1.x release; to pin an exact version, use `@v1.0.0` or a commit SHA. This folder is the development copy the recipes build against.
 
 ## Inputs
 

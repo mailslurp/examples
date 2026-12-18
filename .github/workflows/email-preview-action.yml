@@ -95,7 +95,7 @@ jobs:
         run: npm ci && npm run build
       - name: Render the emails on real clients
         id: preview
-        # Other repositories use: mailslurp/examples/email-preview-action@master
+        # Other repositories use: mailslurp/email-preview-action@v1
         uses: ./email-preview-action
         with:
           api-key: ${{ secrets.MAILSLURP_API_KEY }}
