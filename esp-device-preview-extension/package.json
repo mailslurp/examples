@@ -1,6 +1,6 @@
 {
   "name": "esp-device-preview-extension",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "private": true,
   "description": "Chrome extension that previews emails from Gmail, Outlook.com, Mailchimp, Klaviyo and any email platform on real devices with MailSlurp",
   "engines": {

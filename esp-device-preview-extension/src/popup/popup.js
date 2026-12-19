@@ -157,7 +157,7 @@ function screensLabel(run) {
 const thumbnails = new Map();
 function attachThumbnail(row, run, subject) {
   const link = row.querySelector(".thumb");
-  link.href = chrome.runtime.getURL("src/viewer/viewer.html") + "#" + encodeURIComponent(run.runId);
+  link.href = chrome.runtime.getURL(logic.privateViewerPath(run.runId));
   link.title = "View privately in the extension";
   link.setAttribute("aria-label", "View privately: " + subject);
   const image = link.querySelector("img");

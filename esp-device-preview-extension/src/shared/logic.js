@@ -111,6 +111,10 @@
     return [...others, address].join(", ");
   }
 
+  function privateViewerPath(runId) {
+    return "src/viewer/viewer.html#" + encodeURIComponent(runId);
+  }
+
   function resultsUrl(runId, appBaseUrl) {
     return `${(appBaseUrl || APP_BASE_URL).replace(/\/+$/, "")}/device-previews/${encodeURIComponent(runId)}`;
   }
@@ -410,6 +414,7 @@
     pairingPageUrl,
     platformLabel,
     profileOptions,
+    privateViewerPath,
     resultsUrl,
     selectNewRun,
     selectNewSubmission,

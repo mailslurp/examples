@@ -18,7 +18,7 @@ so you always see who the email goes to.
    asked, check that the code matches the one the extension shows, and click **Connect extension**. The tab
    closes and the extension shows your preview address, such as `all@abc123.emailondevice.com`.
 
-New to MailSlurp? **Create a free account** opens the sign-up page. When an account is using free
+New to MailSlurp? Choose **Create a free account** and finish signup, then return to the extension and click **Sign in with MailSlurp**. Compare the two codes visually. There is nothing to type or paste. When an account is using free
 device previews, the popup shows how many are left.
 
 ### Connect your browser
@@ -52,8 +52,9 @@ Click the MailSlurp icon in the toolbar.
    in a new tab when the preview starts. The info button explains this in the popup.
 3. **View the screenshots.** A table lists the previews sent to this address in the last 7 days,
    newest first, with thumbnail previews and counts. Click the thumbnail for a private view
-   using the extension sign-in. The arrow opens the full MailSlurp run in the web app, as does
-   automatic opening. These may require web sign-in. Only the chain icon creates a share link.
+   using the extension sign-in. Automatic opening uses the same private gallery and updates as
+   screenshots arrive. The arrow opens the full MailSlurp dashboard and may require web sign-in.
+   Only the chain icon creates a share link.
    Anyone with the link can open it for 30 days.
 
 ![Recent previews with thumbnails](store/screenshot-4-recent-previews.png)
@@ -145,8 +146,9 @@ MailSlurp request and checks that messages come from this extension.
 - The Klaviyo flow is built from Klaviyo's documented previewer and tested against a local
   fixture, not a signed-in Klaviyo account. Klaviyo counts each test recipient towards its monthly
   preview email limit. Mailchimp's own limits on test emails apply.
-- Results open in the MailSlurp app. If the browser is not signed in to MailSlurp, the tab asks you
-  to sign in and then shows the run. **Copy share link** gives a link that opens without signing in.
+- The gallery uses the extension sign-in independently of your dashboard session. The arrow,
+  **Open in MailSlurp** and the editor’s **Open results** open the dashboard. If prompted,
+  sign in to the account that owns the preview. **Copy share link** allows anonymous viewing.
 - The extension waits for 15 minutes after you copy the address, then follows rendering for up to
   10 minutes. Longer runs are still listed in the popup and in MailSlurp.
 - On APIs older than December 2026, a signed-in browser (rather than an API key) cannot tell you
@@ -187,7 +189,9 @@ MAILSLURP_API_KEY=your-api-key
 
 The key stands in for the signed-in user: it approves the extension's pairing as the dashboard
 does, sends one test email to the account's preview address after the popup copies it, waits for
-the screenshots tab and every screenshot, copies and opens the share link, then signs out, which
+the private gallery and all capture entries without a dashboard cookie, verifies the arrow’s
+login return path, checks the signed-in production dashboard in an isolated QA session and
+opens the share link in an anonymous browser. It then signs out, which
 revokes the installation. Mailchimp and Klaviyo are the same local stand-in pages as the mocked
 tests. Without a key the live tests skip. A full run uses one device preview, or a free preview
 credit, and takes a few minutes.

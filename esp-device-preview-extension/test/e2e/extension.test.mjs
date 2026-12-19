@@ -34,6 +34,10 @@ async function waitForWatchStatus(status) {
   }, status);
 }
 
+function privateTabFor(runId) {
+  return `chrome-extension://${harness.extensionId}/src/viewer/viewer.html#${runId}`;
+}
+
 function resultsTabFor(runId) {
   return new RegExp(
     `^https://app\\.mailslurp\\.com/(device-previews/${runId}|login\\?returnTo=%2Fdevice-previews%2F${runId})`,
@@ -75,7 +79,7 @@ test("first install opens settings; Sign in with MailSlurp pairs the browser", a
   // The pairing request describes this browser, without personal data.
   const request = harness.api.lastPairingRequest;
   assert.equal(request.browser, "Chrome");
-  assert.equal(request.extensionVersion, "0.3.1");
+  assert.equal(request.extensionVersion, "0.3.2");
   assert.match(request.installId, /^[0-9a-f-]{36}$/);
   assert.ok(request.platform);
   // The approval tab closed and the credential is stored for the service worker.
@@ -164,14 +168,20 @@ test("copying the address waits for the email, opens the screenshots and lists t
   const results = harness.context.waitForEvent("page");
   harness.api.sent = true;
   const resultsPage = await results;
-  await resultsPage.waitForURL(resultsTabFor("run-copy"));
+  await resultsPage.waitForURL(privateTabFor("run-copy"));
   await waitForWatchStatus("run");
   await rowFor(popup, "run-copy").locator(".subject").getByText("[Test] Shipping dates").waitFor();
   assert.equal(await popup.isHidden("#watch"), true);
   assert.equal(await rowFor(popup, "run-copy").locator(".screens").textContent(), "5/17");
-  // The table keeps counting while the preview renders.
+  await resultsPage.locator("#status").getByText("Rendering: 5 of 17 screenshots").waitFor();
+  assert.equal(harness.api.calls.some(call => call.endsWith("/share-link")), false);
+  // The table and the automatically opened gallery both update without a reload.
   harness.api.runStatus = "ready";
   await rowFor(popup, "run-copy").locator(".screens.ready").getByText("17/17").waitFor({ timeout: 15000 });
+  await resultsPage.locator("#status").getByText("Ready: 17 of 17 screenshots").waitFor({ timeout: 16000 });
+  assert.equal(await resultsPage.locator("figure img").count(), 2);
+  assert.equal(harness.api.calls.some(call => call.endsWith("/share-link")), false);
+  assert.equal(harness.context.pages().filter(p => p.url() === privateTabFor("run-copy")).length, 1);
   await snap(popup, "popup-ready");
   await resultsPage.close();
   await popup.close();
@@ -203,6 +213,12 @@ test("the table lists recent previews newest first, with open and share", async 
     [...document.querySelectorAll("figure img")].every(image => image.naturalWidth > 0), null, {timeout:6000});
   assert.equal(harness.api.calls.filter(call => call.endsWith("/share-link")).length, before);
   assert.match(await viewer.locator("#dashboard").getAttribute("href"), /device-previews\/run-copy$/);
+  const dashboardTab = harness.context.waitForEvent("page");
+  await viewer.click("#dashboard");
+  const dashboard = await dashboardTab;
+  await dashboard.waitForURL("https://app.mailslurp.com/device-previews/run-copy");
+  await dashboard.getByText("MailSlurp results stub").waitFor();
+  await dashboard.close();
   await snap(viewer, "private-viewer");
   await viewer.close();
   await harness.captureClipboard(popup);
@@ -245,7 +261,7 @@ test("the screenshots still open when a tab cannot be created, in a new window",
     const results = harness.context.waitForEvent("page");
     harness.api.sent = true;
     const resultsPage = await results;
-    await resultsPage.waitForURL(resultsTabFor("run-window"));
+    await resultsPage.waitForURL(privateTabFor("run-window"));
     await waitForWatchStatus("run");
     const marked = await harness.worker.evaluate(async () => (await chrome.storage.session.get("opened:run-window"))["opened:run-window"]);
     assert.ok(marked, "the run is marked opened once its window opened");
@@ -306,6 +322,40 @@ test("settings switches save as soon as they change", async () => {
   await options.close();
 });
 
+test("turning off auto-open keeps the private gallery available by thumbnail only", async () => {
+  await stopBackgroundWatch();
+  harness.api.sent = false;
+  harness.api.runId = "run-manual";
+  harness.api.runStatus = "ready";
+  const options = await optionsPage(harness);
+  await options.locator("#account-text").getByText(ACCOUNT_EMAIL).waitFor();
+  await options.uncheck("#open-results");
+  await options.locator("#status").getByText("Saved").waitFor();
+  const popup = await harness.openPopup();
+  await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await harness.captureClipboard(popup);
+  const pages = harness.context.pages().length;
+  const shares = harness.api.calls.filter(c => c.endsWith("/share-link")).length;
+  await popup.click("#copy-address");
+  await popup.locator("#watch-text").getByText("Waiting for your email").waitFor();
+  harness.api.sent = true;
+  await waitForWatchStatus("run");
+  const thumb = rowFor(popup, "run-manual").locator(".thumb");
+  await thumb.waitFor();
+  assert.equal(harness.context.pages().length, pages);
+  const opened = harness.context.waitForEvent("page");
+  await thumb.click();
+  const viewer = await opened;
+  await viewer.waitForURL(privateTabFor("run-manual"));
+  await viewer.locator("figure").first().waitFor();
+  assert.equal(harness.api.calls.filter(c => c.endsWith("/share-link")).length, shares);
+  await viewer.close();
+  await popup.close();
+  await options.check("#open-results");
+  await options.locator("#status").getByText("Saved").waitFor();
+  await options.close();
+});
+
 test("Mailchimp: the button opens the native dialog, fills the address and follows the run", async () => {
   await stopBackgroundWatch();
   harness.api.sent = false;
@@ -333,12 +383,17 @@ test("Mailchimp: the button opens the native dialog, fills the address and follo
   harness.api.sent = true;
 
   const resultsPage = await results;
-  await resultsPage.waitForURL(resultsTabFor("run-mailchimp"));
+  await resultsPage.waitForURL(privateTabFor("run-mailchimp"));
   await page.getByText("Opened the results in a new tab").waitFor({ timeout: 20000 });
   harness.api.runStatus = "ready";
   await page.getByText("Ready: 17 of 17 screenshots").waitFor({ timeout: 20000 });
   await page.getByRole("button", { name: "Copy share link" }).waitFor();
   await snap(page, "mailchimp-ready");
+  const manual = harness.context.waitForEvent("page");
+  await page.getByRole("button", { name: "Open results" }).click();
+  const dashboard = await manual;
+  await dashboard.waitForURL(resultsTabFor("run-mailchimp"));
+  await dashboard.close();
   await resultsPage.close();
   await page.close();
 });
@@ -414,11 +469,31 @@ test("Connect with an API key: settings saves and checks a key; disconnecting ne
   await options.locator("#account-text").getByText(`API key for ${ACCOUNT_EMAIL}`).waitFor();
   assert.deepEqual(await storageKeys(), { installation: false, apiKey: true });
 
+  harness.api.sent = false;
+  harness.api.runId = "run-key";
+  harness.api.runStatus = "ready";
   const popup = await harness.openPopup();
   await popup.locator("#address").getByText(ADDRESS).waitFor();
+  await harness.captureClipboard(popup);
+  const shares = harness.api.calls.filter(c => c.endsWith("/share-link")).length;
+  await popup.click("#copy-address");
+  await popup.locator("#watch-text").getByText("Waiting for your email").waitFor();
   await popup.close();
-
+  const opened = harness.context.waitForEvent("page");
+  harness.api.sent = true;
+  const viewer = await opened;
+  await viewer.waitForURL(privateTabFor("run-key"));
+  await viewer.locator("figure").first().waitFor();
+  await viewer.reload();
+  await viewer.locator("figure").first().waitFor();
   await options.click("#sign-out");
+  await viewer.locator("#status").getByText(/Sign-in changed/).waitFor();
+  assert.equal(await viewer.locator("figure").count(), 0);
+  await viewer.click("#refresh");
+  await viewer.locator("#status").getByText(/Could not open/).waitFor();
+  assert.equal(await viewer.locator("figure").count(), 0);
+  assert.equal(harness.api.calls.filter(c => c.endsWith("/share-link")).length, shares);
+  await viewer.close();
   await options.locator("#sign-in").waitFor();
   assert.deepEqual(harness.api.signOuts, ["bex_e2einstall_secretpart"], "an API key is only forgotten");
   assert.deepEqual(await storageKeys(), { installation: false, apiKey: false });

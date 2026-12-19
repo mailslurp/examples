@@ -39,7 +39,7 @@ The extension sends account requests only to the MailSlurp API at `https://api.m
 To display recent thumbnails and private previews, Chrome loads the images directly from
 MailSlurp or its Amazon S3 storage using temporary signed image URLs provided by MailSlurp.
 These image requests have no MailSlurp account credential or referring page. The extension
-does not persist the screenshots or create a public link when you open a thumbnail.
+does not persist the screenshots or create a public link when the gallery opens automatically or you click a thumbnail.
 Only the share action creates a link that anyone with the link can open for 30 days.
 
 The extension has no analytics,

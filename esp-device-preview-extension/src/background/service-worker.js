@@ -283,8 +283,7 @@ async function startWatch() {
 
 // chrome.tabs.create fails when no browser window is open (all windows closed while Chrome keeps
 // running), so fall back to a new window.
-async function openResultsTab(runId) {
-  const url = logic.resultsUrl(runId);
+async function openResultsTab(url) {
   try {
     await chrome.tabs.create({ url, active: true });
   } catch (_) {
@@ -297,7 +296,8 @@ async function openResultsOnce(runId) {
   const key = `opened:${runId}`;
   const seen = await chrome.storage.session.get(key);
   if (seen[key]) return false;
-  await openResultsTab(runId);
+  // Automatic previews use only the extension credential, even when the web app is signed out.
+  await openResultsTab(chrome.runtime.getURL(logic.privateViewerPath(runId)));
   await chrome.storage.session.set({ [key]: Date.now() });
   return true;
 }
@@ -470,7 +470,7 @@ const handlers = {
     const detail = await (await clientFor()).getImages(runId);
     return thumbnailOnly ? { thumbnail: detail.thumbnail } : detail;
   },
-  openResults: (message) => openResultsTab(message.runId).then(() => ({ opened: true })),
+  openResults: (message) => openResultsTab(logic.resultsUrl(message.runId)).then(() => ({ opened: true })),
   createShareLink: (message) => createShareLink(message.runId),
   testConnection: (message) => testConnection(message),
   openOptions: () => chrome.runtime.openOptionsPage().then(() => ({ opened: true })),

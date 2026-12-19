@@ -99,6 +99,10 @@ test("friendlyApiError explains common API failures", () => {
   assert.equal(logic.friendlyApiError(400, "{}"), "MailSlurp returned HTTP 400.");
 });
 
+test("the private viewer keeps the run ID in an encoded fragment", () => {
+  assert.equal(logic.privateViewerPath("a/b?c#d"), "src/viewer/viewer.html#a%2Fb%3Fc%23d");
+});
+
 test("resultsUrl and maskApiKey", () => {
   assert.equal(logic.resultsUrl("abc-123"), "https://app.mailslurp.com/device-previews/abc-123");
   assert.equal(logic.maskApiKey("1234567890abcdef"), "****cdef");

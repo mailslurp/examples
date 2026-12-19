@@ -16,6 +16,7 @@
 //
 // Mailchimp and Klaviyo are the same local stand-in pages as the mocked tests, served at their
 // real hostnames, so no third-party account is needed.
+import { chromium } from "playwright";
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
@@ -98,14 +99,11 @@ async function stored() {
   });
 }
 
-// Waits for a tab the extension opens on the MailSlurp app (the page itself may send a
-// signed-out browser to the login page with a return path).
-async function waitForAppTab(pathPattern, timeout) {
+async function waitForAutoGallery(timeout) {
   const deadline = Date.now() + timeout;
-  const matches = (url) =>
-    url.startsWith(APP) && (pathPattern.test(url) || pathPattern.test(decodeURIComponent(url)));
+  const prefix = `chrome-extension://${harness.extensionId}/src/viewer/viewer.html#`;
   while (Date.now() < deadline) {
-    const found = harness.context.pages().find((page) => matches(page.url()));
+    const found = harness.context.pages().find((page) => page.url().startsWith(prefix));
     if (found) return found;
     await sleep(500);
   }
@@ -114,7 +112,7 @@ async function waitForAppTab(pathPattern, timeout) {
     .evaluate(async () => (await chrome.storage.session.get("watch")).watch)
     .catch((error) => `unreadable: ${error.message}`);
   const summary = watch && typeof watch === "object" ? { status: watch.status, text: watch.text, since: watch.since } : watch;
-  throw new Error(`No ${APP} tab matching ${pathPattern} within ${timeout} ms; watch: ${JSON.stringify(summary)}`);
+  throw new Error(`No automatic private gallery within ${timeout} ms; watch: ${JSON.stringify(summary)}`);
 }
 
 before(async () => {
@@ -248,10 +246,15 @@ test("copying the address and sending a real email opens the screenshots and fil
   });
 
   // The wait started by copying opens the screenshots as soon as the preview starts.
-  const results = await waitForAppTab(/\/device-previews\/[0-9a-f-]{36}/, 4 * 60 * 1000);
-  state.runId = decodeURIComponent(results.url()).match(/\/device-previews\/([0-9a-f-]{36})/)[1];
+  const results = await waitForAutoGallery(4 * 60 * 1000);
+  state.runId = new URL(results.url()).hash.slice(1);
+  assert.match(state.runId, /^[0-9a-f-]{36}$/);
+  assert.equal((await harness.context.cookies(APP)).some(c => c.name === "ms2_accessKey"), false);
+  assert.equal(harness.context.pages().some(p => p.url().startsWith(APP)), false);
+  await results.locator("h1").getByText(state.subject).waitFor({ timeout: 30000 });
+  await results.waitForFunction(() => document.querySelector("figure img")?.naturalWidth > 0,
+    null, { timeout: READY_TIMEOUT });
   await snap(results, "results-tab");
-  await results.close();
 
   // The open popup lists the preview and keeps counting until every screenshot is in.
   const row = popup.locator(`#runs-body tr[data-run-id="${state.runId}"]`);
@@ -263,6 +266,10 @@ test("copying the address and sending a real email opens the screenshots and fil
     assert.notEqual(screens, "Failed", "the preview failed");
     const ready = screens.match(/^(\d+)\/(\d+)$/);
     if (ready && ready[1] === ready[2] && (await row.locator(".screens.ready").count()) === 1) {
+      await results.waitForFunction(n => document.querySelectorAll("figure img").length >= n,
+        Number(ready[1]), {timeout: 45000});
+      assert.equal(await results.locator("#dashboard").getAttribute("href"), logic.resultsUrl(state.runId, APP));
+      await results.close();
       await row.locator(".thumb img").waitFor({ state: "visible", timeout: 20000 });
       const opened = harness.context.waitForEvent("page", {timeout: 15000});
       await row.locator(".thumb").click();
@@ -281,6 +288,43 @@ test("copying the address and sending a real email opens the screenshots and fil
   assert.fail(`the preview was not ready within ${READY_TIMEOUT} ms (last count: ${screens})`);
 });
 
+test("the arrow opens the web dashboard with a login return path in the signed-out browser", { skip: skip || (!SEND && "LIVE_SEND=0") }, async () => {
+  const popup = await harness.openPopup();
+  const opened = harness.context.waitForEvent("page", { timeout: 30000 });
+  await popup.locator(`#runs-body tr[data-run-id="${state.runId}"] .open`).click();
+  const dashboard = await opened;
+  try {
+    await dashboard.waitForURL(url => url.origin === APP && url.pathname.startsWith("/login"),
+      { timeout: 30000 });
+    assert.equal(new URL(dashboard.url()).searchParams.get("returnTo")?.replace(/\/$/, ""),
+      "/device-previews/" + state.runId);
+  } finally {
+    await dashboard.close();
+  }
+});
+
+// The webapp integration suite uses the same QA account cookie shape. Keep it in a separate
+// nonpersistent context and never send a production key to an override host.
+test("a signed-in dashboard opens the same run independently", {
+  skip: skip || (!SEND && "LIVE_SEND=0") || ((APP !== PRODUCTION_APP || API !== PRODUCTION_API) && "production QA only"),
+}, async () => {
+  const browser = await chromium.launch();
+  try {
+    const ctx = await browser.newContext();
+    await ctx.addCookies([{
+      name: "ms2_accessKey", url: PRODUCTION_APP + "/", secure: true, sameSite: "Lax",
+      value: encodeURIComponent(JSON.stringify({ apiAccessToken: { key: KEY } })),
+    }]);
+    const page = await ctx.newPage();
+    await page.goto(logic.resultsUrl(state.runId), { waitUntil: "domcontentloaded" });
+    await page.locator('[data-id="device-preview-results-workspace"]').waitFor({ timeout: 45000 });
+    assert.equal(new URL(page.url()).pathname.replace(/\/$/, ""), "/device-previews/" + state.runId);
+    assert.ok((await page.locator("body").innerText()).includes(state.subject));
+  } finally {
+    await browser.close();
+  }
+});
+
 test("a preview's share link is copied from the table and opens", { skip: skip || (!SEND && "LIVE_SEND=0") }, async () => {
   const popup = await harness.openPopup();
   const row = popup.locator(`#runs-body tr[data-run-id="${state.runId}"]`);
@@ -292,7 +336,25 @@ test("a preview's share link is copied from the table and opens", { skip: skip |
   assert.match(shareUrl, /^https:\/\//);
   const shared = await fetch(shareUrl, { redirect: "follow" });
   assert.equal(shared.status, 200, "the share link opens without signing in");
-  await popup.close();
+  const browser = await chromium.launch();
+  let phase = "loading the shared page";
+  try {
+    const anonymous = await browser.newPage();
+    await anonymous.goto(shareUrl, { waitUntil: "domcontentloaded" });
+    await anonymous.locator('[data-id="device-preview-shared-result-page"]').waitFor({timeout: 45000});
+    // The page mounts with "Shared device preview" while it fetches the run.
+    phase = "waiting for the test email subject";
+    await anonymous.locator('[data-id="device-preview-shared-title"]').filter({hasText: state.subject})
+      .waitFor({timeout: 45000});
+    phase = "waiting for the public screenshot";
+    await anonymous.waitForFunction(() => [...document.querySelectorAll('[data-id="device-preview-shared-screenshots"] img')]
+      .some(img => img.naturalWidth > 0 && img.offsetWidth > 0), null, {timeout: 45000});
+  } catch {
+    throw new Error("Anonymous preview failed while " + phase);
+  } finally {
+    await browser.close();
+    await popup.close();
+  }
 });
 
 test("Mailchimp and Klaviyo editors fill the real address and show the account's plan", { skip }, async () => {
