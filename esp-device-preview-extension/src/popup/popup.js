@@ -152,6 +152,38 @@ function screensLabel(run) {
   return total ? `${done}/${total}` : String(done);
 }
 
+// Older API versions omit thumbnails on the list. Fetch details only for visible rows
+// with a capture, once per popup. Never persist a signed URL or put it in the tab address.
+const thumbnails = new Map();
+function attachThumbnail(row, run, subject) {
+  const link = row.querySelector(".thumb");
+  link.href = chrome.runtime.getURL("src/viewer/viewer.html") + "#" + encodeURIComponent(run.runId);
+  link.title = "View privately in the extension";
+  link.setAttribute("aria-label", "View privately: " + subject);
+  const image = link.querySelector("img");
+  function showImage(url) {
+    if (!url) return;
+    image.onload = () => { image.hidden = false; };
+    image.onerror = () => {
+      image.hidden = true;
+      if (url === run.thumbnailUrl) loadDetail();
+    };
+    image.src = url;
+  }
+  function loadDetail() {
+    if (!thumbnails.has(run.runId)) {
+      thumbnails.set(run.runId, send("previewImages", { runId: run.runId, thumbnailOnly: true })
+        .then(result => result.thumbnail).catch(() => null));
+    }
+    thumbnails.get(run.runId).then(url => {
+      if (!url) thumbnails.delete(run.runId);
+      if (row.isConnected && url !== run.thumbnailUrl) showImage(url);
+    });
+  }
+  if (run.thumbnailUrl) showImage(run.thumbnailUrl);
+  else if (run.screenshotCount > 0) loadDetail();
+}
+
 function renderRuns(runs) {
   const body = $("runs-body");
   body.replaceChildren();
@@ -162,6 +194,7 @@ function renderRuns(runs) {
     const row = $("run-row").content.firstElementChild.cloneNode(true);
     row.dataset.runId = run.runId;
     const subject = run.subject || "No subject";
+    attachThumbnail(row, run, subject);
     row.querySelector(".subject").textContent = subject;
     row.querySelector(".subject").title = subject;
     row.querySelector(".time").textContent = shortTime(run.createdAt);

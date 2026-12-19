@@ -98,6 +98,8 @@ function historyRun(entry) {
   const ready = entry.status === "ready";
   return {
     id: entry.id,
+    thumbnail: entry.thumbnail,
+    thumbnailUrl: entry.thumbnailUrl,
     status: entry.status,
     subject: entry.subject,
     from: "Shipping team <news@example.com>",
@@ -136,6 +138,9 @@ export function mockApi(api) {
     const request = route.request();
     const url = new URL(request.url());
     const path = url.pathname;
+    if (["/fixture/gmail_chromium_web.png", "/fixture/outlook_classic_windows.png"].includes(path)) {
+      return route.fulfill({ path: join(root, "store/source", path.split("/").pop()), contentType: "image/png" });
+    }
     api.calls.push(`${request.method()} ${path}`);
     // Calls that need no credential.
     if (path === "/extensions/v1/config") {
@@ -191,7 +196,12 @@ export function mockApi(api) {
     }
     if (path === `/extensions/v1/device-previews/runs/${api.runId}`) {
       const run = extensionRun(api);
-      return json(route, { run, targetCount: 17, screenshotCount: run.screenshotCount, primaryScreenshotUrl: null, results: {} });
+      return json(route, { run, targetCount: 17, screenshotCount: run.screenshotCount, primaryScreenshotUrl: null, results: {
+        screenshots: [
+          { title: "Classic Outlook", accessUrl: "https://api.mailslurp.com/fixture/outlook_classic_windows.png" },
+          { title: "Gmail web", isPrimary: true, accessUrl: "https://api.mailslurp.com/fixture/gmail_chromium_web.png" },
+        ],
+      } });
     }
     if (path === `/extensions/v1/device-previews/runs/${api.runId}/share-link`) {
       return json(route, { shareUrl: `https://api.mailslurp.com/emails/device-previews/share/token/${api.runId}` });
@@ -265,7 +275,7 @@ export async function launch({ viewport, live = false, apiBase, appBase } = {}) 
   // a tab, and window.close() closes the tab as it would close the popup.
   async function openPopup() {
     const popup = await context.newPage();
-    await popup.setViewportSize({ width: 360, height: 600 });
+    await popup.setViewportSize({ width: 400, height: 600 });
     await popup.goto(`chrome-extension://${extensionId}/src/popup/popup.html`);
     return popup;
   }

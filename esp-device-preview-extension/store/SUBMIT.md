@@ -1,16 +1,17 @@
 # Submitting to the Chrome Web Store
 
 What to do in the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole)
-to publish version 0.3.0. Copy the text from [STORE_LISTING.md](STORE_LISTING.md).
+to publish version 0.3.1. Copy the text from [STORE_LISTING.md](STORE_LISTING.md).
 
 ## Before you start
 
-1. Sign in to the dashboard with the Google account that should own the listing (ideally a
+1. Check whether the existing MailSlurp publisher already lists the extension. Use its current item for updates. If an invitation is unavailable, check membership before requesting another. Avoid creating a second publisher or paying twice.
+2. For a first registration only, sign in to the dashboard with the Google account that should own the listing (ideally a
    MailSlurp team account, not a personal one) and register as a developer. Google charges a
    one-time registration fee.
-2. In **Account**, set the publisher name to `MailSlurp`, add a contact email and verify it. Chrome
+3. In **Account**, set the publisher name to `MailSlurp`, add a contact email and verify it. Chrome
    will not publish an item until the contact email is verified.
-3. Optional: in **Account**, verify `mailslurp.com` through Google Search Console so the listing can
+4. Optional: in **Account**, verify `mailslurp.com` through Google Search Console so the listing can
    show it as the official site.
 
 ## Build the package
@@ -18,28 +19,29 @@ to publish version 0.3.0. Copy the text from [STORE_LISTING.md](STORE_LISTING.md
 From `esp-device-preview-extension/`:
 
 ```bash
-npm install
+npm ci
 npm test
 npm run test:e2e
 npm run build
+npm run test:package
 ```
 
-Upload `dist/esp-device-preview-extension-0.3.0.zip`.
+Upload `dist/esp-device-preview-extension-0.3.1.zip`.
 
 ## Create the item
 
-1. Click **New item** and upload the zip.
+1. Only if the publisher has no existing item, click **New item** and upload the zip.
 2. **Package** tab: check the name `MailSlurp Email Preview: real device screenshots`, version
-   `0.3.0` and the summary. They come from `manifest.json`.
+   `0.3.1` and the summary. They come from `manifest.json`.
 3. **Store listing** tab:
    - **Description**: paste the description block.
    - **Category**: Developer Tools.
    - **Language**: English.
    - **Store icon**: `icons/icon-128.png`.
    - **Screenshots**: upload `store/screenshot-1-editor-button.png`,
-     `store/screenshot-2-popup-steps.png`, `store/screenshot-3-results-ready.png` and
-     `store/screenshot-4-recent-previews.png`, in that order.
-   - **Small promo tile**: `store/promo-small-440x280.png`. Leave the marquee tile empty.
+     `store/screenshot-2-popup-steps.png`, `store/screenshot-3-results-ready.png`
+     `store/screenshot-4-recent-previews.png` and `store/screenshot-5-client-results.png`.
+   - **Small promo tile**: `store/promo-small-440x280.png`. Use `store/promo-marquee-1400x560.png` for the marquee.
    - **Homepage URL**: `https://www.mailslurp.com/docs/device-renders/`.
    - **Support URL**: `https://www.mailslurp.com/support/`.
    - **Mature content**: No.
@@ -61,7 +63,7 @@ Review usually takes a few days. Google emails the contact address if a reviewer
 
 ## Before or soon after launch
 
-- Raise `recommendedVersion` in the API's `/extensions/v1/config` to `0.3.0` once the store version
+- Raise `recommendedVersion` in the API's `/extensions/v1/config` to `0.3.1` once the store version
   is live; `minimumSupportedVersion` can stay at `0.1.0`.
 - Once the store listing has a URL, link it from the device preview pages and docs.
 - Try the **Preview on devices** button in a signed-in Mailchimp and Klaviyo account. So far it

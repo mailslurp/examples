@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private email preview · MailSlurp</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <main>
+    <header><img src="../../icons/icon-32.png" width="30" height="30" alt=""> MailSlurp
+      <a id="dashboard" target="_blank" rel="noopener noreferrer">Open in MailSlurp</a>
+    </header>
+    <h1>Private email preview</h1>
+    <p id="status" role="status">Loading screenshots…</p>
+    <button id="refresh">Refresh</button>
+    <p>These screenshots use your extension sign-in. Opening this view creates no share link.</p>
+    <div id="images"></div>
+  </main>
+  <script src="../shared/logic.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

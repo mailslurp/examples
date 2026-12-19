@@ -149,6 +149,7 @@ test("normalizeRun accepts extension API runs and device preview runs", () => {
     runId: "r1",
     status: "COMPLETE",
     sourceSubject: "Hi",
+    thumbnailUrl: null,
     createdAt: null,
     targetCount: 3,
     screenshotCount: 3,
@@ -208,4 +209,14 @@ test("domainFromAddress and platformLabel", () => {
   assert.equal(logic.domainFromAddress(""), "");
   assert.equal(logic.platformLabel("mac"), "macOS");
   assert.equal(logic.platformLabel("other"), "unknown");
+});
+
+test("preview images use only HTTPS service or signed storage URLs", () => {
+  for (const url of ["javascript:void(0)", "data:text/html,no", "https://mailslurp.com.invalid/", "http://api.mailslurp.com/test", "https://user@api.mailslurp.com/", "https://badexample.com/"]) {
+    assert.equal(logic.captureUrl(url), null);
+  }
+  const first = "https://api.mailslurp.com/preview";
+  const second = "https://example.s3.us-west-2.amazonaws.com/example.png";
+  assert.equal(logic.normalizeRun({ thumbnail: { accessUrl: first }, thumbnailUrl: second }).thumbnailUrl, first);
+  assert.equal(logic.normalizeRun({ thumbnailUrl: second }).thumbnailUrl, second);
 });

@@ -1,11 +1,11 @@
 # Chrome Web Store listing
 
-Text and answers to paste into the Chrome Web Store developer dashboard for version 0.3.0. The
+Text and answers to paste into the Chrome Web Store developer dashboard for version 0.3.1. The
 order follows the dashboard's tabs. [SUBMIT.md](SUBMIT.md) has the step-by-step checklist.
 
 ## Package
 
-Upload `dist/esp-device-preview-extension-0.3.0.zip` (built by `npm run build`).
+Upload `dist/esp-device-preview-extension-0.3.1.zip` (built by `npm run build`).
 
 The name and summary come from `manifest.json`:
 
@@ -30,7 +30,7 @@ A button in Mailchimp and Klaviyo
 In the Mailchimp email builder and in Klaviyo, a Preview on devices button sits beside Send test. It opens the test dialog, fills in your preview address and shows the progress of the preview in a small panel.
 
 Share with your team
-Copy a share link for any recent preview. It opens without a MailSlurp login for 30 days.
+Click a thumbnail to view screenshots privately with your extension sign-in. The arrow opens the full MailSlurp dashboard, which may ask you to sign in. Choose Copy share link to give anyone with the link access for 30 days.
 
 Sign in with MailSlurp
 Click Sign in with MailSlurp and approve the browser in your MailSlurp account, or create a free account from the extension. If your account includes free device previews, the popup shows how many are left. You can also connect with an API key.
@@ -56,6 +56,8 @@ Gmail, Outlook.com, Mailchimp, Klaviyo, HubSpot, Brevo and Campaign Monitor are 
 | Screenshot 2, 1280 x 800 | `store/screenshot-2-popup-steps.png` (the popup's three steps, waiting for the email) |
 | Screenshot 3, 1280 x 800 | `store/screenshot-3-results-ready.png` (the ready panel with Open results) |
 | Screenshot 4, 1280 x 800 | `store/screenshot-4-recent-previews.png` (recent previews with open and share) |
+| Screenshot 5, 1280 x 800 | `store/screenshot-5-client-results.png` |
+| Marquee, 1400 x 560 | `store/promo-marquee-1400x560.png` |
 | Small promo tile, 440 x 280 | `store/promo-small-440x280.png` |
 | Marquee promo tile, 1400 x 560 | Leave empty (optional). |
 

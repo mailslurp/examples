@@ -235,6 +235,19 @@
     blocked: "FAILED",
   });
 
+  // Only images from the service and its signed object storage belong in extension pages.
+  function captureUrl(value) {
+    if (!value) return null;
+    try {
+      const url = new URL(value);
+      if (url.protocol !== "https:" || url.username || url.password || url.port) return null;
+      if (!url.hostname.endsWith(".mailslurp.com") && !url.hostname.endsWith(".amazonaws.com")) return null;
+      return url.href;
+    } catch {
+      return null;
+    }
+  }
+
   function normalizeRun(run, counts) {
     if (!run) return null;
     const rawStatus = String(run.status || "");
@@ -243,6 +256,7 @@
       runId: String(run.runId || run.id || ""),
       status,
       sourceSubject: run.sourceSubject || run.subject || "",
+      thumbnailUrl: captureUrl(run.thumbnail?.accessUrl) || captureUrl(run.thumbnailUrl),
       createdAt: run.createdAt || null,
       targetCount: Number((counts && counts.targetCount) ?? run.targetCount) || 0,
       screenshotCount: Number((counts && counts.screenshotCount) ?? run.screenshotCount) || 0,
@@ -391,6 +405,7 @@
     mergeRecipients,
     normalizeLabel,
     normalizeLocalPart,
+    captureUrl,
     normalizeRun,
     pairingPageUrl,
     platformLabel,

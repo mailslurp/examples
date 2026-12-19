@@ -172,7 +172,22 @@
         });
       },
 
-      // A public link to the screenshots that works without a MailSlurp login, until it expires.
+      // Use the extension credential only on the API request. The image URLs are short-lived.
+      async getImages(runId) {
+        const { data } = await request("GET",
+          `/extensions/v1/device-previews/runs/${encodeURIComponent(runId)}`);
+        const run = logic.normalizeRun(data.run);
+        if (run?.runId !== runId) throw new Error("The preview is no longer available.");
+        const images = (data.results?.screenshots || []).map((shot, index) => ({
+          url: logic.captureUrl(shot.accessUrl),
+          title: shot.title || shot.description || "Screenshot " + (index + 1),
+          primary: shot.isPrimary === true,
+        })).filter(shot => shot.url);
+        const thumbnail = run.thumbnailUrl || logic.captureUrl(data.primaryScreenshotUrl)
+          || images.find(shot => shot.primary)?.url || images[0]?.url || null;
+        return { subject: run.sourceSubject, images, thumbnail, status: logic.describeRun(run) };
+      },
+
       // Revokes this browser's sign-in (an extension installation credential) on the server.
       // Answers 400 for an ordinary API key, which is never revoked this way.
       async signOut() {

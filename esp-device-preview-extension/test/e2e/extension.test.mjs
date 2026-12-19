@@ -75,7 +75,7 @@ test("first install opens settings; Sign in with MailSlurp pairs the browser", a
   // The pairing request describes this browser, without personal data.
   const request = harness.api.lastPairingRequest;
   assert.equal(request.browser, "Chrome");
-  assert.equal(request.extensionVersion, "0.3.0");
+  assert.equal(request.extensionVersion, "0.3.1");
   assert.match(request.installId, /^[0-9a-f-]{36}$/);
   assert.ok(request.platform);
   // The approval tab closed and the credential is stored for the service worker.
@@ -179,7 +179,7 @@ test("copying the address waits for the email, opens the screenshots and lists t
 
 test("the table lists recent previews newest first, with open and share", async () => {
   harness.api.history = [
-    { id: "run-older", subject: "[Test] November newsletter", minutesAgo: 90, status: "ready" },
+    { id: "run-older", subject: "[Test] November newsletter", minutesAgo: 90, status: "ready", thumbnail: { accessUrl: "https://api.mailslurp.com/fixture/outlook_classic_windows.png" } },
     { id: "run-failed", subject: "[Test] Broken template", minutesAgo: 300, status: "failed" },
   ];
   const popup = await harness.openPopup();
@@ -189,6 +189,22 @@ test("the table lists recent previews newest first, with open and share", async 
   assert.equal(await rowFor(popup, "run-older").locator(".time").textContent(), "2h ago");
   assert.equal(await rowFor(popup, "run-failed").locator(".screens").textContent(), "Failed");
 
+  const before = harness.api.calls.filter(call => call.endsWith("/share-link")).length;
+  const thumb = rowFor(popup, "run-copy").locator(".thumb");
+  await thumb.locator("img").waitFor({ state: "visible", timeout: 6000 });
+  await rowFor(popup, "run-older").locator(".thumb img").waitFor({ state: "visible", timeout: 6000 });
+  assert.equal(await rowFor(popup, "run-failed").locator(".thumb img").isHidden(), true);
+  assert.equal(await popup.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  const opened = harness.context.waitForEvent("page");
+  await thumb.click();
+  const viewer = await opened;
+  await viewer.waitForURL("chrome-extension://*/src/viewer/viewer.html#run-copy");
+  await viewer.waitForFunction(() => document.querySelectorAll("figure img").length === 2 &&
+    [...document.querySelectorAll("figure img")].every(image => image.naturalWidth > 0), null, {timeout:6000});
+  assert.equal(harness.api.calls.filter(call => call.endsWith("/share-link")).length, before);
+  assert.match(await viewer.locator("#dashboard").getAttribute("href"), /device-previews\/run-copy$/);
+  await snap(viewer, "private-viewer");
+  await viewer.close();
   await harness.captureClipboard(popup);
   await rowFor(popup, "run-copy").locator(".share").click();
   await rowFor(popup, "run-copy").locator(".share.done").waitFor();

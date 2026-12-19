@@ -140,3 +140,7 @@ The action comments on the pull request with each client's screenshot and update
 - Maizzle's `Layout` adds Google Fonts for Inter, with two `<link rel="preconnect">` tags for `https://fonts.googleapis.com` and `https://fonts.gstatic.com`. Email Audit checks those addresses like links and gets a 404 from each, because they are bare origins. The action doesn't count preconnect hints as broken links and lists them as "not counted" instead.
 - Clients that don't load web fonts, such as classic Outlook, use the next font in the stack that they have; for classic Outlook on Windows that's Segoe UI. Check the screenshots rather than the browser preview for the font your readers see.
 - Tailwind's `dark:` classes become a `prefers-color-scheme: dark` block. Clients that ignore it, such as Gmail on the web, show the light design whatever their own theme.
+
+## Review a pull request
+
+Use the [framework checks and coding assistant prompts](../email-preview-recipes/) to verify the sample data, compare screenshots and adapt a GitHub Actions workflow.

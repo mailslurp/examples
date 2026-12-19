@@ -424,7 +424,9 @@ async function recentRuns() {
   const sorted = (runs || [])
     .filter((run) => run && run.runId)
     .sort((a, b) => (Date.parse(b.createdAt) || 0) - (Date.parse(a.createdAt) || 0));
-  return { configured: true, runs: sorted.map(runSummary) };
+  return { configured: true, runs: sorted.map(run => ({
+    ...runSummary(run), thumbnailUrl: run.thumbnailUrl,
+  })) };
 }
 
 async function createShareLink(runId) {
@@ -464,6 +466,10 @@ const handlers = {
   stopWatch: () => stopWatch(),
   getRun: (message) => getRun(message.runId),
   recentRuns: () => recentRuns(),
+  previewImages: async ({ runId, thumbnailOnly }) => {
+    const detail = await (await clientFor()).getImages(runId);
+    return thumbnailOnly ? { thumbnail: detail.thumbnail } : detail;
+  },
   openResults: (message) => openResultsTab(message.runId).then(() => ({ opened: true })),
   createShareLink: (message) => createShareLink(message.runId),
   testConnection: (message) => testConnection(message),
@@ -476,6 +482,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (sender.id !== chrome.runtime.id || !message || !handlers[message.type]) {
     return false;
   }
+  // Signed image URLs must never be returned to an editor content script.
+  if (["recentRuns", "previewImages"].includes(message.type) &&
+      !sender.url?.startsWith(chrome.runtime.getURL("src/"))) return false;
   handlers[message.type](message, sender)
     .then((result) => sendResponse({ ok: true, result }))
     .catch((error) =>

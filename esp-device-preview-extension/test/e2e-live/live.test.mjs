@@ -263,6 +263,15 @@ test("copying the address and sending a real email opens the screenshots and fil
     assert.notEqual(screens, "Failed", "the preview failed");
     const ready = screens.match(/^(\d+)\/(\d+)$/);
     if (ready && ready[1] === ready[2] && (await row.locator(".screens.ready").count()) === 1) {
+      await row.locator(".thumb img").waitFor({ state: "visible", timeout: 20000 });
+      const opened = harness.context.waitForEvent("page", {timeout: 15000});
+      await row.locator(".thumb").click();
+      const privateView = await opened;
+      await privateView.waitForURL("chrome-extension://*/src/viewer/viewer.html#*", {timeout: 20000});
+      await privateView.waitForFunction(() => document.querySelector("figure img")?.naturalWidth > 0,
+        null, {timeout: 30000});
+      assert.ok(await privateView.locator("figure").count() >= Number(ready[1]));
+      await privateView.close();
       await snap(popup, "popup-ready");
       await popup.close();
       return;

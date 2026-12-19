@@ -138,3 +138,7 @@ The action comments on the pull request with each client's screenshot and update
 - MJML 5 ignores `mj-include` unless you compile with `ignoreIncludes: false`. A partial included in `mj-head` has to be a complete `<mjml><mj-head>...</mj-head></mjml>` document; otherwise its contents are dropped without an error.
 - `validationLevel: 'strict'` rejects components in the wrong place, such as `mj-spacer` directly inside `mj-body`, instead of leaving them out of the HTML.
 - `keepComments: false` keeps template comments out of the email that people receive.
+
+## Review a pull request
+
+Use the [framework checks and coding assistant prompts](../email-preview-recipes/) to verify the sample data, compare screenshots and adapt a GitHub Actions workflow.

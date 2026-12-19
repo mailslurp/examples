@@ -26,7 +26,7 @@ stored.
 
 ## What it sends, and where
 
-The extension talks only to the MailSlurp API at `https://api.mailslurp.com`:
+The extension sends account requests only to the MailSlurp API at `https://api.mailslurp.com`:
 
 - To sign in, it sends the install ID, the browser name (such as Chrome), the operating system
   name (such as macOS) and the extension version. You approve the sign-in on
@@ -36,7 +36,13 @@ The extension talks only to the MailSlurp API at `https://api.mailslurp.com`:
   email's subject so the popup can list them; waits for new runs; reads the status of a run; and
   creates a share link when you click **Copy share link**.
 
-It sends nothing to Google, Microsoft, Mailchimp, Klaviyo or anyone else. It has no analytics,
+To display recent thumbnails and private previews, Chrome loads the images directly from
+MailSlurp or its Amazon S3 storage using temporary signed image URLs provided by MailSlurp.
+These image requests have no MailSlurp account credential or referring page. The extension
+does not persist the screenshots or create a public link when you open a thumbnail.
+Only the share action creates a link that anyone with the link can open for 30 days.
+
+The extension has no analytics,
 tracking or advertising code and loads no code from the internet.
 
 ## What it does on web pages

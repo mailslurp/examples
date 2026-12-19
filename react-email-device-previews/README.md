@@ -143,3 +143,7 @@ The action comments on the pull request with each client's screenshot and update
 - `Body` copies its background colour inline onto an inner table cell, where a dark-mode class on `Body` can't override it. The layout puts the page background on a `Section` with the class instead.
 - Classic Outlook ignores margins on tables, and React Email's `Section` renders as a table. Put vertical space on a `Text` (a paragraph) or use padding instead; the templates wrap the button in a `Text` for this reason.
 - Dark-mode rules need `!important` to beat React Email's inline styles.
+
+## Review a pull request
+
+Use the [framework checks and coding assistant prompts](../email-preview-recipes/) to verify the sample data, compare screenshots and adapt a GitHub Actions workflow.

@@ -15,7 +15,7 @@ so you always see who the email goes to.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
 3. Click **Load unpacked** and choose this folder (the one that contains `manifest.json`).
 4. The settings page opens. Click **Sign in with MailSlurp**. A MailSlurp tab opens; sign in if
-   asked, check that the code matches the one the extension shows, and click **Approve**. The tab
+   asked, check that the code matches the one the extension shows, and click **Connect extension**. The tab
    closes and the extension shows your preview address, such as `all@abc123.emailondevice.com`.
 
 New to MailSlurp? **Create a free account** opens the sign-up page. When an account is using free
@@ -42,8 +42,24 @@ Click the MailSlurp icon in the toolbar.
    extension waits up to 15 minutes for MailSlurp to receive the email and opens the screenshots
    in a new tab when the preview starts. The info button explains this in the popup.
 3. **View the screenshots.** A table lists the previews sent to this address in the last 7 days,
-   newest first, with how many screenshots are ready. Each row opens the screenshots or copies a
-   share link (a link that opens without a MailSlurp login for 30 days).
+   newest first, with thumbnail previews and counts. Click the thumbnail for a private view
+   using the extension sign-in. The arrow opens the full MailSlurp run in the web app, as does
+   automatic opening. These may require web sign-in. Only the chain icon creates a share link.
+   Anyone with the link can open it for 30 days.
+
+![Recent previews with thumbnails](store/screenshot-4-recent-previews.png)
+
+## Connect your browser
+
+These screenshots use a demonstration account. Compare the code in your own extension with the
+one shown on the MailSlurp page before approving a connection.
+
+| Start in extension settings | Check the code |
+| --- | --- |
+| ![Sign in with MailSlurp](store/connection/01-start.png) | ![The extension shows a sample pairing code](store/connection/02-code.png) |
+| ![Verify browser, platform and code before connecting](store/connection/03-approve.png) | ![The demo browser is approved](store/connection/04-connected.png) |
+
+![Connected account and settings](store/connection/05-settings.png)
 
 If your account is using free previews, one line at the bottom shows how many are left, for
 example "1 free device preview left." When they are used up it says so and links to **Upgrade**.
@@ -149,6 +165,7 @@ npm test                # unit tests for the address, recipient, plan, run and e
 npm run test:e2e        # loads the extension in Playwright Chromium against local fixtures and a mocked API
 npm run test:e2e:live   # the same browser, against the real MailSlurp API (see below)
 npm run build           # checks the manifest and writes dist/esp-device-preview-extension-<version>.zip
+npm run test:package    # verifies the exact archive, host scope and popup in headless Chromium
 npm run store-assets    # re-captures the Chrome Web Store screenshots and promo tile in store/
 npm run icons           # re-renders icons/*.png from icons/mailslurp-icon-source.svg
 ```
