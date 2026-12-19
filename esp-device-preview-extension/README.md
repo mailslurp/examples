@@ -21,6 +21,15 @@ so you always see who the email goes to.
 New to MailSlurp? **Create a free account** opens the sign-up page. When an account is using free
 device previews, the popup shows how many are left.
 
+### Connect your browser
+
+Check that the codes match and that MailSlurp shows the expected browser and platform before approving. If you did
+not start this connection, select **Reject**. These examples use a demo account.
+
+![Pairing the Chrome extension with a MailSlurp account](store/connection/overview.png)
+
+Open the complete screens · [Sign in](store/connection/01-start.png) · [Pairing code](store/connection/02-code.png) · [Approve or reject](store/connection/03-approve.png) · [Confirmation](store/connection/04-connected.png) · [Connected settings](store/connection/05-settings.png)
+
 ### Use an API key instead
 
 If you prefer, open **Connect with an API key instead** in the extension's settings and paste a key
@@ -48,18 +57,6 @@ Click the MailSlurp icon in the toolbar.
    Anyone with the link can open it for 30 days.
 
 ![Recent previews with thumbnails](store/screenshot-4-recent-previews.png)
-
-## Connect your browser
-
-These screenshots use a demonstration account. Compare the code in your own extension with the
-one shown on the MailSlurp page before approving a connection.
-
-| Start in extension settings | Check the code |
-| --- | --- |
-| ![Sign in with MailSlurp](store/connection/01-start.png) | ![The extension shows a sample pairing code](store/connection/02-code.png) |
-| ![Verify browser, platform and code before connecting](store/connection/03-approve.png) | ![The demo browser is approved](store/connection/04-connected.png) |
-
-![Connected account and settings](store/connection/05-settings.png)
 
 If your account is using free previews, one line at the bottom shows how many are left, for
 example "1 free device preview left." When they are used up it says so and links to **Upgrade**.

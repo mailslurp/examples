@@ -37,7 +37,7 @@ Click Sign in with MailSlurp and approve the browser in your MailSlurp account, 
 
 What the extension does not do
 - It never sends email itself. You always click your platform's own Send button.
-- It only changes a page when you click the Preview on devices button in Mailchimp or Klaviyo.
+- It adds a preview button in Mailchimp and Klaviyo and only fills the test address when you click.
 - It does not read your messages, contacts, lists or audiences, and it has no analytics or advertising.
 
 Gmail, Outlook.com, Mailchimp, Klaviyo, HubSpot, Brevo and Campaign Monitor are trademarks of their owners. This extension is made by MailSlurp and is not affiliated with or endorsed by them.
@@ -59,10 +59,9 @@ Gmail, Outlook.com, Mailchimp, Klaviyo, HubSpot, Brevo and Campaign Monitor are 
 | Screenshot 5, 1280 x 800 | `store/screenshot-5-client-results.png` |
 | Marquee, 1400 x 560 | `store/promo-marquee-1400x560.png` |
 | Small promo tile, 440 x 280 | `store/promo-small-440x280.png` |
-| Marquee promo tile, 1400 x 560 | Leave empty (optional). |
 
-The screenshots show the real extension running on neutral stand-in pages with an example
-account (`qa@example.com`). They contain no Google, Microsoft, Mailchimp or Klaviyo logos.
+The popup and editor examples use the real extension with demonstration data. The product
+art and wordmark are in `source/` alongside the Gmail and classic Outlook captures.
 Regenerate them with `npm run store-assets`.
 
 **Additional fields:**
@@ -145,7 +144,7 @@ privacy policy at `https://legal.mailslurp.com/`. If MailSlurp publishes the not
 ```text
 The extension needs a MailSlurp account. Click "Sign in with MailSlurp" on the settings page that opens after install and approve the browser at app.mailslurp.com, or click "Create a free account" to make one. Alternatively, open "Connect with an API key instead" in the settings and paste an API key from app.mailslurp.com/developers/api-keys/.
 
-To try it: click the MailSlurp toolbar button and copy the preview address in step 2. Send any email to that address, for example from Gmail. MailSlurp captures it on real devices, the extension opens the screenshots in a new tab, and the popup lists the preview in step 3.
+To try it: click the MailSlurp toolbar button and copy the preview address in step 2. Send a sample email with no personal information to that address, for example from Gmail. MailSlurp captures it on real devices, the extension opens the screenshots in a new tab, and the popup lists the preview in step 3. Click its thumbnail to view the screenshots privately. The arrow opens the full dashboard, which may require web sign-in. Use the chain icon only if you intend to create a share link.
 ```
 
 If you give reviewers an account, use a dedicated reviewer MailSlurp account, not a personal or

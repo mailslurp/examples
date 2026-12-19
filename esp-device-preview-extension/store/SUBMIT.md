@@ -5,6 +5,8 @@ to publish version 0.3.1. Copy the text from [STORE_LISTING.md](STORE_LISTING.md
 
 ## Before you start
 
+The publishing account needs [Google 2-Step Verification](https://www.google.com/landing/2step/) enabled before Google will accept the ZIP.
+
 1. Check whether the existing MailSlurp publisher already lists the extension. Use its current item for updates. If an invitation is unavailable, check membership before requesting another. Avoid creating a second publisher or paying twice.
 2. For a first registration only, sign in to the dashboard with the Google account that should own the listing (ideally a
    MailSlurp team account, not a personal one) and register as a developer. Google charges a
