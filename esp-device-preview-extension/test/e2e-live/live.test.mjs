@@ -268,6 +268,9 @@ test("copying the address and sending a real email opens the screenshots and fil
     if (ready && ready[1] === ready[2] && (await row.locator(".screens.ready").count()) === 1) {
       await results.waitForFunction(n => document.querySelectorAll("figure img").length >= n,
         Number(ready[1]), {timeout: 45000});
+      const captions = await results.locator("figcaption").allTextContents();
+      assert.ok(captions.every(label => label && !/^opened email$/i.test(label)));
+      if (Number(ready[1]) > 1) assert.ok(new Set(captions).size > 1);
       assert.equal(await results.locator("#dashboard").getAttribute("href"), logic.resultsUrl(state.runId, APP));
       await results.close();
       await row.locator(".thumb img").waitFor({ state: "visible", timeout: 20000 });

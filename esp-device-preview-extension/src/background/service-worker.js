@@ -138,8 +138,11 @@ async function startSignIn(message, sender) {
     extensionVersion: chrome.runtime.getManifest().version,
   });
   const returnTabId = (message && message.returnTabId) || (sender && sender.tab && sender.tab.id) || null;
-  const tab = await chrome.tabs.create({ url: logic.pairingPageUrl(start), active: true });
+  const signup = message.signup === true;
+  const url = signup ? logic.signupPageUrl(start.pairingId) : logic.pairingPageUrl(start);
+  const tab = await chrome.tabs.create({ url, active: true });
   const pendingSignIn = {
+    signup,
     pairingId: start.pairingId,
     verificationCode: start.verificationCode,
     expiresAt: start.expiresAt,
@@ -155,6 +158,8 @@ async function startSignIn(message, sender) {
 async function finishSignIn(pending, exchangeCode) {
   const { extensionKey } = await publicClient.exchangePairing(exchangeCode);
   if (!extensionKey) throw new Error("MailSlurp did not return a sign-in credential.");
+  const current = (await chrome.storage.session.get("pendingSignIn")).pendingSignIn;
+  if (current?.pairingId !== pending.pairingId) return;
   await chrome.storage.local.set({ installationKey: extensionKey });
   await chrome.storage.session.remove(["pendingSignIn", "configCheck"]);
   bootstrapCache = null;
@@ -190,9 +195,12 @@ function pollSignIn() {
             return;
           }
         }
+        // A cancellation or a new signup can overtake a slow status request.
+        const current = (await chrome.storage.session.get("pendingSignIn")).pendingSignIn;
+        if (current?.pairingId !== pending.pairingId) continue;
         if (status && status.status === "approved" && status.exchangeCode) {
           try {
-            await finishSignIn(pending, status.exchangeCode);
+            await finishSignIn(current, status.exchangeCode);
           } catch (error) {
             await chrome.storage.session.set({
               pendingSignIn: { ...pending, status: "failed", error: error.message },
@@ -224,13 +232,17 @@ async function cancelSignIn() {
 
 async function openSignInPage() {
   const { pendingSignIn } = await chrome.storage.session.get("pendingSignIn");
-  if (!pendingSignIn) return { opened: false };
-  try {
-    await chrome.tabs.update(pendingSignIn.tabId, { active: true });
-  } catch (_) {
-    const url = logic.pairingPageUrl({ pairingId: pendingSignIn.pairingId });
-    const tab = await chrome.tabs.create({ url, active: true });
-    await chrome.storage.session.set({ pendingSignIn: { ...pendingSignIn, tabId: tab.id } });
+  if (!pendingSignIn || pendingSignIn.status) return { opened: false };
+  // Signup may have finished in another tab. Leave any incomplete form alone.
+  if (!pendingSignIn.signup) {
+    const tab = await chrome.tabs.update(pendingSignIn.tabId, { active: true }).catch(() => null);
+    if (tab) return { opened: true };
+  }
+  const url = logic.pairingPageUrl({ pairingId: pendingSignIn.pairingId });
+  const tab = await chrome.tabs.create({ url, active: true });
+  const current = (await chrome.storage.session.get("pendingSignIn")).pendingSignIn;
+  if (current?.pairingId === pendingSignIn.pairingId && !current.status) {
+    await chrome.storage.session.set({ pendingSignIn: { ...current, signup: false, tabId: tab.id } });
   }
   return { opened: true };
 }

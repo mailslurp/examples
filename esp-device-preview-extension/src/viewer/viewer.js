@@ -25,6 +25,7 @@ async function load() {
     const result = response.result;
     title.textContent = result.subject || "Private email preview";
     statusText.textContent = result.status.text;
+    const expanded = new Set(Array.from(images.querySelectorAll("img.large"), img => img.dataset.id).filter(Boolean));
     images.replaceChildren();
     for (const shot of result.images) {
       const card = document.createElement("figure");
@@ -32,11 +33,14 @@ async function load() {
       label.textContent = shot.title;
       const img = document.createElement("img");
       img.alt = shot.title;
+      if (shot.id) img.dataset.id = shot.id;
+      img.classList.toggle("large", expanded.has(shot.id));
+      img.setAttribute("aria-pressed", String(expanded.has(shot.id)));
       img.loading = "lazy";
       img.tabIndex = 0;
       img.setAttribute("role", "button");
       img.setAttribute("aria-label", "Toggle full width for " + shot.title);
-      img.onclick = () => img.classList.toggle("large");
+      img.onclick = () => img.setAttribute("aria-pressed", String(img.classList.toggle("large")));
       img.onkeydown = e => {
         if (e.key === "Enter" || e.key === " ") { e.preventDefault(); img.click(); }
       };

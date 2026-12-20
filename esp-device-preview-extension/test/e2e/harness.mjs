@@ -197,9 +197,13 @@ export function mockApi(api) {
     if (path === `/extensions/v1/device-previews/runs/${api.runId}`) {
       const run = extensionRun(api);
       return json(route, { run, targetCount: 17, screenshotCount: run.screenshotCount, primaryScreenshotUrl: null, results: {
+        targets: [
+          { id: "g", clientProfile: "gmail_chromium_web_dark", colorScheme: "dark" },
+          { id: "o", clientProfile: "outlook_classic_windows", colorScheme: "light" },
+        ],
         screenshots: [
-          { title: "Classic Outlook", accessUrl: "https://api.mailslurp.com/fixture/outlook_classic_windows.png" },
-          { title: "Gmail web", isPrimary: true, accessUrl: "https://api.mailslurp.com/fixture/gmail_chromium_web.png" },
+          { screenshotId: "1", targetId: "o", title: "Opened Email", accessUrl: "https://api.mailslurp.com/fixture/outlook_classic_windows.png" },
+          { screenshotId: "2", targetId: "g", title: "Opened Email", isPrimary: true, accessUrl: "https://api.mailslurp.com/fixture/gmail_chromium_web.png" },
         ],
       } });
     }
@@ -256,6 +260,10 @@ export async function launch({ viewport, live = false, apiBase, appBase } = {}) 
   await context.route("https://us12.admin.mailchimp.com/**", page(fixture("mailchimp-editor.html")));
   await context.route("https://www.klaviyo.com/**", page(fixture("klaviyo-editor.html")));
   if (!live) {
+    await context.route(
+      "https://app.mailslurp.com/sign-up/**",
+      page("<title>Sign up</title>"),
+    );
     await context.route(
       "https://app.mailslurp.com/extensions/connect/**",
       page("<title>Connect MailSlurp extension</title><p>Connect MailSlurp extension stub</p>"),

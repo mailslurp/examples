@@ -157,13 +157,15 @@
     return { show };
   })();
 
-  function signInAction(label) {
+  function signInAction(label, signup = false) {
     return {
       label: label || "Sign in with MailSlurp",
-      primary: true,
+      primary: !signup,
       onClick: () => {
-        panel.show({ text: "Approve in the MailSlurp tab, then click Preview on devices again." });
-        send("startSignIn").catch((error) => showError(error));
+        panel.show({ text: signup
+          ? "Finish signup, then open the extension to approve the connection."
+          : "Approve in the MailSlurp tab, then click Preview on devices again." });
+        send("startSignIn", { signup }).catch((error) => showError(error));
       },
     };
   }
@@ -210,7 +212,7 @@
     if (!watch.configured) {
       panel.show({
         text: "Sign in to MailSlurp to preview this email on real devices.",
-        actions: [signInAction(), appLinkAction("Create a free account", logic.SIGNUP_URL)],
+        actions: [signInAction(), signInAction("Create a free account", true)],
       });
       return;
     }

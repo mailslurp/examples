@@ -178,9 +178,11 @@
           `/extensions/v1/device-previews/runs/${encodeURIComponent(runId)}`);
         const run = logic.normalizeRun(data.run);
         if (run?.runId !== runId) throw new Error("The preview is no longer available.");
+        const targets = new Map((data.results?.targets || []).map(target => [target.id, target]));
         const images = (data.results?.screenshots || []).map((shot, index) => ({
           url: logic.captureUrl(shot.accessUrl),
-          title: shot.title || shot.description || "Screenshot " + (index + 1),
+          id: shot.screenshotId,
+          title: logic.screenshotLabel(shot, targets.get(shot.targetId), index),
           primary: shot.isPrimary === true,
         })).filter(shot => shot.url);
         const thumbnail = run.thumbnailUrl || logic.captureUrl(data.primaryScreenshotUrl)

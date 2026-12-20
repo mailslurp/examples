@@ -9,17 +9,25 @@ away.
 The extension never sends anything itself. You click your own **Send** or **Send test** button,
 so you always see who the email goes to.
 
-## Install it unpacked
+## Install and connect
 
-1. Download or clone this folder.
-2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
-3. Click **Load unpacked** and choose this folder (the one that contains `manifest.json`).
-4. The settings page opens. Click **Sign in with MailSlurp**. A MailSlurp tab opens; sign in if
-   asked, check that the code matches the one the extension shows, and click **Connect extension**. The tab
-   closes and the extension shows your preview address, such as `all@abc123.emailondevice.com`.
+[Add MailSlurp Email Preview to Chrome](https://chromewebstore.google.com/detail/mailslurp-email-preview-r/fpjhmlidjadcaliagfcchpdecnhngkpk) and pin it from the Extensions menu.
 
-New to MailSlurp? Choose **Create a free account** and finish signup, then return to the extension and click **Sign in with MailSlurp**. Compare the two codes visually. There is nothing to type or paste. When an account is using free
-device previews, the popup shows how many are left.
+- **Already have an account?** Choose **Sign in with MailSlurp** in Settings.
+- **New to MailSlurp?** Choose **Create a free account** and finish signup in this Chrome profile.
+  If the dashboard opens, return to the extension and choose **Open approval page**.
+  On older versions or if the 10-minute request expires, choose **Sign in with MailSlurp** to start again.
+
+Compare the codes, then choose **Connect extension**. There is nothing to type or paste.
+Chrome shows your preview address and any remaining free previews.
+
+<details>
+<summary>Load a development build locally</summary>
+
+Clone this folder. In `chrome://extensions`, enable **Developer mode**, choose **Load unpacked**
+and select the folder containing `manifest.json`. Follow the connection steps above.
+
+</details>
 
 ### Connect your browser
 
@@ -29,6 +37,8 @@ not start this connection, select **Reject**. These examples use a demo account.
 ![Pairing the Chrome extension with a MailSlurp account](store/connection/overview.png)
 
 Open the complete screens · [Sign in](store/connection/01-start.png) · [Pairing code](store/connection/02-code.png) · [Approve or reject](store/connection/03-approve.png) · [Confirmation](store/connection/04-connected.png) · [Connected settings](store/connection/05-settings.png)
+
+[Resume approval after signup](store/connection/06-resume-signup.png)
 
 ### Use an API key instead
 
@@ -89,7 +99,8 @@ Sign-in uses MailSlurp's browser extension pairing:
 
 1. The extension asks the API to start a pairing (`POST /extensions/v1/pairings`) with a random
    install ID, the browser name, the operating system and the extension version.
-2. It opens `https://app.mailslurp.com/extensions/connect/?pairingId=...`, where you approve the
+2. It opens `https://app.mailslurp.com/extensions/connect/?pairingId=...` directly or passes that path
+   as the signup return destination. You approve the
    connection while signed in to MailSlurp. Both pages show the same 8-character code.
 3. The service worker checks the pairing status every 2 seconds
    (`GET /extensions/v1/pairings/{id}/status`). Once approved it exchanges the one-time code for an

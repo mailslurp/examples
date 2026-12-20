@@ -65,21 +65,70 @@ test("the manifest asks only for storage and the MailSlurp API", async () => {
   assert.deepEqual(manifest.host_permissions, ["https://api.mailslurp.com/*"]);
 });
 
+test("new users keep their pairing through signup and can manually return to approval", async () => {
+  const fresh = await launch();
+  try {
+    const options = await optionsPage(fresh, { waitForInstallPage: true });
+    const opened = fresh.context.waitForEvent("page");
+    await options.click("#sign-up");
+    const signup = await opened;
+    await signup.waitForURL("https://app.mailslurp.com/sign-up/**");
+    const url = new URL(signup.url());
+    const path = "/extensions/connect/?pairingId=pair_e2e&native=0";
+    assert.equal(url.searchParams.get("returnTo"), path);
+    assert.equal(url.searchParams.get("onboardingRequest"), "devicePreview");
+    assert.ok(!url.href.includes("E2ECODE1"));
+    await options.getByText(/Finish signup/).waitFor();
+    await signup.goto("https://app.mailslurp.com/device-previews/");
+    const approval = fresh.context.waitForEvent("page");
+    await options.click("#pending-open");
+    await (await approval).waitForURL("https://app.mailslurp.com" + path);
+    assert.equal(fresh.api.exchanges, 0);
+    fresh.api.pairingApproved = true;
+    await options.locator("#sign-out").waitFor();
+    assert.equal(fresh.api.exchanges, 1);
+    assert.equal(signup.isClosed(), false);
+  } finally {
+    await fresh.close();
+  }
+});
+
+test("popup and editor signup keep the approval path and allow cancellation without signing in", async () => {
+  const fresh = await launch();
+  try {
+    const options = await optionsPage(fresh, { waitForInstallPage: true });
+    const popup = await fresh.openPopup();
+    const editor = await fresh.context.newPage();
+    await editor.goto("https://us12.admin.mailchimp.com/email/editor?id=2");
+    await editor.locator('[data-msdp-own="header"] button').click();
+    for (const control of [popup.locator("#sign-up"), editor.getByRole("button", { name: "Create a free account" })]) {
+      const opened = fresh.context.waitForEvent("page");
+      await control.click();
+      const page = await opened;
+      await page.waitForURL(/^https:\/\/app\.mailslurp\.com\/sign-up\/?\?/);
+      assert.equal(new URL(page.url()).searchParams.get("returnTo"), "/extensions/connect/?pairingId=pair_e2e&native=0");
+      await options.locator("#pending-code").waitFor();
+      await options.click("#pending-cancel");
+      await options.locator("#sign-in").waitFor();
+      assert.equal(fresh.api.exchanges, 0);
+    }
+  } finally {
+    await fresh.close();
+  }
+});
+
 test("first install opens settings; Sign in with MailSlurp pairs the browser", async () => {
   const options = await optionsPage(harness, { waitForInstallPage: true });
   assert.ok(options, "the settings page opens on install when the extension is not connected");
   await options.locator("#sign-in").waitFor();
-  assert.equal(
-    await options.getAttribute("#sign-up", "href"),
-    "https://app.mailslurp.com/sign-up/?onboardingRequest=devicePreview&source=chrome-extension",
-  );
+  assert.ok(await options.locator("#sign-up").isVisible());
   await snap(options, "options-signed-out");
 
   await signIn(harness, options);
   // The pairing request describes this browser, without personal data.
   const request = harness.api.lastPairingRequest;
   assert.equal(request.browser, "Chrome");
-  assert.equal(request.extensionVersion, "0.3.2");
+  assert.equal(request.extensionVersion, "0.3.3");
   assert.match(request.installId, /^[0-9a-f-]{36}$/);
   assert.ok(request.platform);
   // The approval tab closed and the credential is stored for the service worker.
@@ -175,11 +224,16 @@ test("copying the address waits for the email, opens the screenshots and lists t
   assert.equal(await rowFor(popup, "run-copy").locator(".screens").textContent(), "5/17");
   await resultsPage.locator("#status").getByText("Rendering: 5 of 17 screenshots").waitFor();
   assert.equal(harness.api.calls.some(call => call.endsWith("/share-link")), false);
+  assert.deepEqual(await resultsPage.locator("figcaption").allTextContents(), [
+    "Classic Outlook · Windows", "Gmail · Web · Dark mode",
+  ]);
+  await resultsPage.locator("figure img").first().press("Enter");
   // The table and the automatically opened gallery both update without a reload.
   harness.api.runStatus = "ready";
   await rowFor(popup, "run-copy").locator(".screens.ready").getByText("17/17").waitFor({ timeout: 15000 });
   await resultsPage.locator("#status").getByText("Ready: 17 of 17 screenshots").waitFor({ timeout: 16000 });
   assert.equal(await resultsPage.locator("figure img").count(), 2);
+  assert.equal(await resultsPage.locator("figure img").first().getAttribute("aria-pressed"), "true");
   assert.equal(harness.api.calls.some(call => call.endsWith("/share-link")), false);
   assert.equal(harness.context.pages().filter(p => p.url() === privateTabFor("run-copy")).length, 1);
   await snap(popup, "popup-ready");

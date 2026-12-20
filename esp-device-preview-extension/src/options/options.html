@@ -20,14 +20,14 @@
         <div id="account-signed-out" class="setting" hidden>
           <span>
             <span class="label">Not signed in</span>
-            <span class="sub">New to MailSlurp? <a id="sign-up" href="https://app.mailslurp.com/sign-up/?onboardingRequest=devicePreview&amp;source=chrome-extension" target="_blank" rel="noopener">Create a free account</a></span>
+            <span class="sub">New to MailSlurp? <a id="sign-up" href="#">Create a free account</a></span>
           </span>
           <button id="sign-in" type="button" class="primary">Sign in with MailSlurp</button>
         </div>
         <div id="account-pending" class="setting" hidden>
           <span>
             <span class="label">Approve in the MailSlurp tab</span>
-            <span class="sub">Check that it shows <strong id="pending-code"></strong></span>
+            <span class="sub"><span id="pending-help"></span> <strong id="pending-code"></strong></span>
           </span>
           <span>
             <button id="pending-cancel" type="button" class="ghost">Cancel</button>

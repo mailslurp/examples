@@ -58,6 +58,9 @@ async function loadAccount() {
     const pending = state.pendingSignIn;
     if (pending && !pending.status) {
       showAccount("account-pending");
+      $("pending-help").textContent = pending.signup
+        ? "Finish signup in this Chrome profile. If you reach the dashboard, open approval below."
+        : "Compare the code in MailSlurp. No typing needed.";
       $("pending-code").textContent = pending.verificationCode || "";
       return;
     }
@@ -82,11 +85,11 @@ async function loadAccount() {
   showPlan(state.plan);
 }
 
-async function signIn() {
+async function signIn(signup = false) {
   setText("account-status", "Opening MailSlurp...");
   try {
     const current = await chrome.tabs.getCurrent();
-    await send("startSignIn", { returnTabId: current && current.id });
+    await send("startSignIn", { signup, returnTabId: current && current.id });
   } catch (error) {
     setText("account-status", error.message, true);
   }
@@ -181,7 +184,11 @@ async function init() {
     $("api-key").focus();
   }
 
-  $("sign-in").addEventListener("click", signIn);
+  $("sign-in").addEventListener("click", () => signIn());
+  $("sign-up").addEventListener("click", event => {
+    event.preventDefault();
+    signIn(true);
+  });
   $("pending-open").addEventListener("click", () => send("openSignInPage"));
   $("pending-cancel").addEventListener("click", () => send("cancelSignIn").then(loadAccount));
   $("sign-out").addEventListener("click", signOut);

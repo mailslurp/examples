@@ -67,12 +67,12 @@ function shortTime(value) {
 
 // ---------- Signed out and signing in ----------
 
-async function signIn() {
+async function signIn(signup = false) {
   setMessage("");
   try {
     // Sign-in returns to this tab when it finishes. Reading the active tab's id needs no permission.
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-    await send("startSignIn", { returnTabId: tab ? tab.id : null });
+    await send("startSignIn", { signup, returnTabId: tab ? tab.id : null });
     window.close();
   } catch (error) {
     setMessage(error.message, true);
@@ -97,6 +97,9 @@ function renderPending(pending) {
   }
   show("pending");
   setMessage("");
+  $("pending-help").textContent = pending.signup
+    ? "Finish signup in this Chrome profile. If you reach the dashboard, open approval below."
+    : "Compare the code in MailSlurp. No typing needed.";
   $("pending-code").textContent = pending.verificationCode || "";
 }
 
@@ -324,10 +327,10 @@ function init() {
     chrome.runtime.openOptionsPage();
     window.close();
   });
-  $("sign-in").addEventListener("click", signIn);
+  $("sign-in").addEventListener("click", () => signIn());
   $("sign-up").addEventListener("click", (event) => {
     event.preventDefault();
-    openAppUrl(logic.SIGNUP_URL);
+    signIn(true);
   });
   $("pending-open").addEventListener("click", () => send("openSignInPage").then(() => window.close()));
   $("pending-cancel").addEventListener("click", () => send("cancelSignIn").then(load));

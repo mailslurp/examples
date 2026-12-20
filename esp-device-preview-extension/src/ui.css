@@ -541,6 +541,36 @@ body.options main {
   margin-top: 1px;
 }
 
+#account-pending {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-block: 16px;
+}
+
+#account-pending .sub {
+  margin-top: 5px;
+}
+
+#account-pending #pending-code {
+  display: block;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 20px/1.3 var(--mono);
+  letter-spacing: .09em;
+}
+
+#account-pending > span:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-self: flex-end;
+}
+
 label.setting {
   cursor: pointer;
 }

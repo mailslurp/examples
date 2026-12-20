@@ -224,3 +224,21 @@ test("preview images use only HTTPS service or signed storage URLs", () => {
   assert.equal(logic.normalizeRun({ thumbnail: { accessUrl: first }, thumbnailUrl: second }).thumbnailUrl, first);
   assert.equal(logic.normalizeRun({ thumbnailUrl: second }).thumbnailUrl, second);
 });
+
+test("signup only carries a local approval path and a safely encoded pairing ID", () => {
+  const url = new URL(logic.signupPageUrl("pair_a&returnTo=https://invalid.example/"));
+  assert.equal(url.origin + url.pathname, "https://app.mailslurp.com/sign-up/");
+  const approval = new URL(url.searchParams.get("returnTo"), url.origin);
+  assert.equal(approval.origin + approval.pathname, "https://app.mailslurp.com/extensions/connect/");
+  assert.deepEqual([...approval.searchParams.keys()], ["pairingId", "native"]);
+  assert.equal(approval.searchParams.get("native"), "0");
+});
+
+test("gallery captions use the actual target and distinguish variants, dark mode and fallback titles", () => {
+  const label = logic.screenshotLabel;
+  assert.equal(label({title: "Opened Email"}, { clientProfile: "ios_mail_physical_device_dark" }, 0), "Apple Mail · iPhone · Dark mode");
+  assert.equal(label({variant: "inbox_list"}, { clientProfile: "ipados_mail_physical_device" }, 0), "Apple Mail · iPad · Inbox list");
+  assert.equal(label({title: "Opened Email"}, {clientProfile: "future_client", colorScheme: "DARK"}, 1), "future client · Dark mode");
+  assert.equal(label({title: "Outlook"}, null, 1), "Outlook");
+  assert.equal(label({}, null, 2), "Screenshot 3");
+});

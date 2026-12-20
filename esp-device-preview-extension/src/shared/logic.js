@@ -362,6 +362,41 @@
     return url.toString();
   }
 
+  // Build the return path locally. Only the opaque pairing ID belongs in the email link.
+  function signupPageUrl(pairingId) {
+    const connect = new URL(pairingPageUrl({ pairingId }));
+    const signup = new URL(SIGNUP_URL);
+    signup.searchParams.set("returnTo", connect.pathname + connect.search);
+    return signup.href;
+  }
+
+  const clientLabels = new Map(Object.entries({
+    apple_mail_macos: "Apple Mail · macOS",
+    ios_mail_physical_device: "Apple Mail · iPhone",
+    ipados_mail_physical_device: "Apple Mail · iPad",
+    gmail_ios_physical_device: "Gmail · iPhone",
+    outlook_ios_physical_device: "Outlook · iPhone",
+    gmail_android_emulator: "Gmail · Android",
+    outlook_android_emulator: "Outlook · Android",
+    outlook_classic_windows: "Classic Outlook · Windows",
+    outlook_new_windows: "New Outlook · Windows",
+    gmail_chromium_web: "Gmail · Web",
+    outlook_chromium_web: "Outlook · Web",
+    yahoo_chromium_web: "Yahoo Mail · Web",
+  }));
+
+  function screenshotLabel(shot, target, index) {
+    const detail = shot.title || shot.description || "";
+    const profile = String(target?.clientProfile || "");
+    if (!profile) return detail || "Screenshot " + (index + 1);
+    const base = profile.replace(/_(light|dark)$/, "");
+    const client = clientLabels.get(base) || base.replace(/_/g, " ");
+    const dark = target.colorScheme?.toLowerCase() === "dark" || profile.endsWith("_dark");
+    const variant = shot.variant === "inbox_list" ? "Inbox list" :
+      /^(opened email|message open)$/i.test(detail) ? "" : detail;
+    return [client, dark ? "Dark mode" : "", variant].filter(Boolean).join(" · ");
+  }
+
   function domainFromAddress(address) {
     const value = String(address || "").trim().toLowerCase();
     const at = value.lastIndexOf("@");
@@ -412,6 +447,8 @@
     captureUrl,
     normalizeRun,
     pairingPageUrl,
+    screenshotLabel,
+    signupPageUrl,
     platformLabel,
     profileOptions,
     privateViewerPath,

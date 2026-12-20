@@ -1,11 +1,11 @@
 # Chrome Web Store listing
 
-Text and answers to paste into the Chrome Web Store developer dashboard for version 0.3.2. The
+Text and answers to paste into the Chrome Web Store developer dashboard for version 0.3.3. The
 order follows the dashboard's tabs. [SUBMIT.md](SUBMIT.md) has the step-by-step checklist.
 
 ## Package
 
-Upload `dist/esp-device-preview-extension-0.3.2.zip` (built by `npm run build`).
+Upload `dist/esp-device-preview-extension-0.3.3.zip` (built by `npm run build`).
 
 The name and summary come from `manifest.json`:
 
@@ -33,7 +33,7 @@ Share with your team
 Click a thumbnail to view screenshots privately with your extension sign-in. The arrow opens the full MailSlurp dashboard, which may ask you to sign in. Choose Copy share link to give anyone with the link access for 30 days.
 
 Sign in with MailSlurp
-Click Sign in with MailSlurp and approve the browser in your MailSlurp account, or create a free account and return to the extension to connect it. Check that both codes match before approving. You never have to type the code. If your account includes free device previews, the popup shows how many are left. You can also connect with an API key.
+Click Sign in with MailSlurp and approve the browser in your MailSlurp account, or choose Create a free account. If signup opens the dashboard, return to the extension and choose Open approval page. Check that both codes match before approving. You never have to type the code. If your account includes free device previews, the popup shows how many are left. You can also connect with an API key.
 
 What the extension does not do
 - It never sends email itself. You always click your platform's own Send button.
