@@ -557,3 +557,32 @@ test("Connect with an API key: settings saves and checks a key; disconnecting ne
 test("no page script errors", () => {
   assert.deepEqual(harness.errors, []);
 });
+
+test("the staged worker can start signup on the selected API without production access", async () => {
+  const apiBase = "https://api-staging.mailslurp.com";
+  const appBase = "https://app-staging.mailslurp.com";
+  const staged = await launch({ apiBase, appBase });
+  try {
+    const manifest = await staged.worker.evaluate(() => chrome.runtime.getManifest());
+    assert.deepEqual(manifest.host_permissions, [apiBase + "/*"]);
+    assert.ok(manifest.content_security_policy.extension_pages.includes("connect-src " + apiBase));
+    assert.ok(!manifest.content_security_policy.extension_pages.includes("https://api.mailslurp.com"));
+    // Exercise the worker fetch under Chrome's real CSP. Check the URL before opening
+    // a tab so that a staging login challenge cannot intercept the fixture navigation.
+    const destination = await staged.worker.evaluate(async () => {
+      const start = await self.MsdpApi.createPublicClient().startPairing({
+        installId: crypto.randomUUID(),
+        browser: "Chrome",
+        platform: "macOS",
+        extensionVersion: chrome.runtime.getManifest().version,
+      });
+      return self.MsdpLogic.signupPageUrl(start.pairingId);
+    });
+    const signup = new URL(destination);
+    assert.equal(signup.origin + signup.pathname, appBase + "/sign-up/");
+    assert.equal(signup.searchParams.get("returnTo"), "/extensions/connect/?pairingId=pair_e2e&native=0");
+    assert.ok(staged.api.calls.includes("POST /extensions/v1/pairings"));
+  } finally {
+    await staged.close();
+  }
+});

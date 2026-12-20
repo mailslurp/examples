@@ -228,7 +228,14 @@ export const PRODUCTION_APP = "https://app.mailslurp.com";
 function stageExtension({ apiBase = PRODUCTION_API, appBase = PRODUCTION_APP } = {}) {
   const dir = mkdtempSync(join(tmpdir(), "msdp-ext-"));
   const manifest = JSON.parse(readFileSync(join(root, "manifest.json"), "utf8"));
-  if (apiBase !== PRODUCTION_API) manifest.host_permissions.push(`${new URL(apiBase).origin}/*`);
+  if (apiBase !== PRODUCTION_API) {
+    // Chromium enforces both policies for worker fetches. Keep the staged copy scoped to
+    // the chosen API, with no extra access in the package submitted to the Store.
+    const origin = new URL(apiBase).origin;
+    manifest.host_permissions = [`${origin}/*`];
+    manifest.content_security_policy.extension_pages =
+      manifest.content_security_policy.extension_pages.replace(PRODUCTION_API, origin);
+  }
   writeFileSync(join(dir, "manifest.json"), JSON.stringify(manifest, null, 2));
   cpSync(join(root, "src"), join(dir, "src"), { recursive: true });
   cpSync(join(root, "icons"), join(dir, "icons"), { recursive: true });
@@ -255,7 +262,7 @@ export async function launch({ viewport, live = false, apiBase, appBase } = {}) 
     viewport: viewport || { width: 1280, height: 800 },
     args: [`--disable-extensions-except=${extensionDir}`, `--load-extension=${extensionDir}`],
   });
-  if (!live) await context.route("https://api.mailslurp.com/**", mockApi(api));
+  if (!live) await context.route(new URL(apiBase || PRODUCTION_API).origin + "/**", mockApi(api));
   const page = (body) => (route) => route.fulfill({ contentType: "text/html", body });
   await context.route("https://us12.admin.mailchimp.com/**", page(fixture("mailchimp-editor.html")));
   await context.route("https://www.klaviyo.com/**", page(fixture("klaviyo-editor.html")));
