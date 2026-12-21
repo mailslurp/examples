@@ -12,7 +12,8 @@ service worker):
 - the credential MailSlurp creates when you sign in, or the API key you enter instead;
 - a random install ID, created the first time you sign in, so your MailSlurp settings can
   tell your browsers apart;
-- your address name (such as `all`) and two on/off settings.
+- your address name (such as `all`), your Grid or Masonry preference and two on/off settings.
+  The gallery preference stays in this browser profile.
 
 While the browser is open (`chrome.storage.session`, cleared when the browser closes):
 
