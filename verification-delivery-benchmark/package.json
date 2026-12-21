@@ -1,0 +1,21 @@
+{
+  "name": "verification-delivery-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Measure how long verification emails and SMS codes from auth providers take to arrive, using MailSlurp inboxes and numbers as receivers.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "test": "node --test test/",
+    "bench": "node src/runner.js",
+    "summary": "node src/summarize.js",
+    "flows": "node src/runner.js --list"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.119.0",
+    "mailslurp-client": "17.6.0",
+    "playwright": "1.65.1"
+  }
+}

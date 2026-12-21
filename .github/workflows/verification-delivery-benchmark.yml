@@ -1,0 +1,82 @@
+# Measures how long verification emails and SMS codes from auth providers take to reach MailSlurp
+# inboxes and numbers. Manual only for now: a monthly schedule is described in
+# verification-delivery-benchmark/schedule/README.md and needs the operator's approval first.
+#
+# Secrets (flows without their secrets are skipped):
+#   MAILSLURP_API_KEY            every email flow
+#   MAILSLURP_SMS_API_KEY        SMS flows: account that owns an SMS-capable number
+#   MAILSLURP_PHONE_ID           optional: which number to use
+#   SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY
+#   CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY
+#   APPWRITE_ENDPOINT, APPWRITE_PROJECT_ID
+#   APPWRITE_PHONE_ENDPOINT, APPWRITE_PHONE_PROJECT_ID
+#   FIREBASE_API_KEY
+name: verification-delivery-benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      attempts:
+        description: Attempts per flow
+        default: "10"
+      gap:
+        description: Minimum seconds between attempts against one provider
+        default: "300"
+      flows:
+        description: Comma-separated flows (empty for every flow with secrets)
+        default: ""
+
+concurrency:
+  group: verification-delivery-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults:
+      run:
+        working-directory: verification-delivery-benchmark
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY }}
+      MAILSLURP_SMS_API_KEY: ${{ secrets.MAILSLURP_SMS_API_KEY }}
+      MAILSLURP_PHONE_ID: ${{ secrets.MAILSLURP_PHONE_ID }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_PUBLISHABLE_KEY: ${{ secrets.SUPABASE_PUBLISHABLE_KEY }}
+      CLERK_PUBLISHABLE_KEY: ${{ secrets.CLERK_PUBLISHABLE_KEY }}
+      CLERK_SECRET_KEY: ${{ secrets.CLERK_SECRET_KEY }}
+      APPWRITE_ENDPOINT: ${{ secrets.APPWRITE_ENDPOINT }}
+      APPWRITE_PROJECT_ID: ${{ secrets.APPWRITE_PROJECT_ID }}
+      APPWRITE_PHONE_ENDPOINT: ${{ secrets.APPWRITE_PHONE_ENDPOINT }}
+      APPWRITE_PHONE_PROJECT_ID: ${{ secrets.APPWRITE_PHONE_PROJECT_ID }}
+      FIREBASE_API_KEY: ${{ secrets.FIREBASE_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: verification-delivery-benchmark/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run flows
+      - name: Run the benchmark
+        run: |
+          node src/runner.js --out results/run \
+            --attempts "${{ inputs.attempts }}" --gap "${{ inputs.gap }}" \
+            ${{ inputs.flows != '' && format('--flows "{0}"', inputs.flows) || '' }}
+      - name: Summarise
+        if: always()
+        run: |
+          if [ -s results/run/attempts.jsonl ]; then
+            node src/summarize.js --out results/published results/run/attempts.jsonl | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+      # Only the published CSVs are uploaded: they omit inbox, message and recipient identifiers.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verification-delivery-benchmark-${{ github.run_id }}
+          path: verification-delivery-benchmark/results/published/
+          if-no-files-found: ignore
+          retention-days: 90

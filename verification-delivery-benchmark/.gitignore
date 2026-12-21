@@ -1,0 +1,8 @@
+node_modules
+results/
+.env
+.env.*
+!.env.example
+python/.venv
+__pycache__
+test-results
