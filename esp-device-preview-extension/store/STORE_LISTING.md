@@ -1,11 +1,11 @@
 # Chrome Web Store listing
 
-Text and answers to paste into the Chrome Web Store developer dashboard for version 0.3.3. The
+Text and answers to paste into the Chrome Web Store developer dashboard for version 0.3.4. The
 order follows the dashboard's tabs. [SUBMIT.md](SUBMIT.md) has the step-by-step checklist.
 
 ## Package
 
-Upload `dist/esp-device-preview-extension-0.3.3.zip` (built by `npm run build`).
+Upload `dist/esp-device-preview-extension-0.3.4.zip` (built by `npm run build`).
 
 The name and summary come from `manifest.json`:
 
@@ -24,7 +24,7 @@ MailSlurp captures screenshots of your email on real email clients and devices, 
 Three steps from the toolbar
 1. Choose devices: all your default clients, or one of your saved device profiles.
 2. Copy your preview address and send your email to it, from the test send of HubSpot, Brevo, Campaign Monitor or any other email platform, or from Gmail or Outlook.
-3. View the screenshots. The private gallery opens in a new tab when MailSlurp receives your email. Screenshots appear as they arrive, even when you are signed out of the web dashboard. Recent previews stay in the popup.
+3. View the screenshots. The private gallery opens in a new tab when MailSlurp receives your email. Screenshots appear as they arrive, even when you are signed out of the web dashboard. Switch between Masonry and Grid, then click a screenshot to expand it. Recent previews stay in the popup.
 
 A button in Mailchimp and Klaviyo
 In the Mailchimp email builder and in Klaviyo, a Preview on devices button sits beside Send test. It opens the test dialog, fills in your preview address and shows the progress of the preview in a small panel.
@@ -85,7 +85,7 @@ Preview emails on real email clients and devices with MailSlurp: the extension g
 `storage`:
 
 ```text
-Saves the user's MailSlurp sign-in credential (or API key), their chosen devices and two on/off settings in chrome.storage.local, and the progress of a pending sign-in or preview in chrome.storage.session.
+Saves the user's MailSlurp sign-in credential (or API key), their chosen devices, gallery layout and two on/off settings in chrome.storage.local, and the progress of a pending sign-in or preview in chrome.storage.session.
 ```
 
 Host permission justification (covers `https://api.mailslurp.com/*` and the content scripts on

@@ -235,13 +235,7 @@ test("copying the address and sending a real email opens the screenshots and fil
       to: [state.address],
       subject: state.subject,
       isHTML: true,
-      body:
-        '<!doctype html><html><body style="margin:0;background:#f4f4f5"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px">' +
-        '<table role="presentation" width="600" style="max-width:600px;background:#ffffff;font-family:Arial,sans-serif;color:#111827">' +
-        '<tr><td style="padding:32px"><h1 style="margin:0 0 12px;font-size:24px">Your December update</h1>' +
-        '<p style="margin:0 0 16px;font-size:16px;line-height:24px">A test email from the extension end-to-end tests.</p>' +
-        '<a href="https://www.mailslurp.com/" style="display:inline-block;padding:12px 20px;background:#4f46e5;color:#ffffff;text-decoration:none;border-radius:6px">Read more</a>' +
-        "</td></tr></table></td></tr></table></body></html>",
+      body: readFileSync(new URL("../fixtures/appearance.html", import.meta.url), "utf8"),
     },
   });
 

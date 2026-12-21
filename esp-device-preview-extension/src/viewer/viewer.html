@@ -13,10 +13,22 @@
       <a id="dashboard" target="_blank" rel="noopener noreferrer">Open in MailSlurp</a>
     </header>
     <h1>Private email preview</h1>
-    <p id="status" role="status">Loading screenshots…</p>
-    <button id="refresh">Refresh</button>
+    <div class="toolbar">
+      <p id="status" role="status">Loading screenshots…</p>
+      <button id="refresh">Refresh</button>
+      <div id="layout" role="radiogroup" aria-label="Screenshot layout" hidden>
+        <label title="Grid view">
+          <input type="radio" name="layout" value="grid" aria-label="Grid view">
+          <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h7v7H1zM10 1h7v7h-7zM1 10h7v7H1zM10 10h7v7h-7z"/></svg>Grid</span>
+        </label>
+        <label title="Masonry view">
+          <input type="radio" name="layout" value="masonry" aria-label="Masonry view" checked>
+          <span><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1h7v10H1zM10 1h7v5h-7zM1 13h7v4H1zM10 8h7v9h-7z"/></svg>Masonry</span>
+        </label>
+      </div>
+    </div>
     <p>These screenshots use your extension sign-in. Opening this view creates no share link.</p>
-    <div id="images"></div>
+    <div id="images" data-layout="masonry"></div>
   </main>
   <script src="../shared/logic.js"></script>
   <script src="viewer.js"></script>

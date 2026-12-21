@@ -159,13 +159,7 @@ if (args.has("--pair")) {
         to: [signedIn.address],
         subject,
         isHTML: true,
-        body:
-          '<!doctype html><html><body style="margin:0;background:#f4f4f5"><table role="presentation" width="100%"><tr><td align="center" style="padding:24px">' +
-          '<table role="presentation" width="600" style="max-width:600px;background:#ffffff;font-family:Arial,sans-serif;color:#111827">' +
-          '<tr><td style="padding:32px"><h1 style="margin:0 0 12px;font-size:24px">Your December update</h1>' +
-          '<p style="margin:0 0 16px;font-size:16px;line-height:24px">A short test email sent by the extension live check to confirm that previews arrive.</p>' +
-          '<a href="https://www.mailslurp.com/" style="display:inline-block;padding:12px 20px;background:#15803d;color:#ffffff;text-decoration:none;border-radius:6px">Read more</a>' +
-          "</td></tr></table></td></tr></table></body></html>",
+        body: readFileSync(new URL("../test/fixtures/appearance.html", import.meta.url), "utf8"),
       },
     });
     console.log(`[send] sent one email from one of the account's inboxes to ${signedIn.address}: HTTP ${sent.status}`);

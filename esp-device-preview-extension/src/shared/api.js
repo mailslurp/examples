@@ -184,6 +184,9 @@
           id: shot.screenshotId,
           title: logic.screenshotLabel(shot, targets.get(shot.targetId), index),
           primary: shot.isPrimary === true,
+          deviceType: targets.get(shot.targetId)?.deviceType,
+          width: shot.width,
+          height: shot.height,
         })).filter(shot => shot.url);
         const thumbnail = run.thumbnailUrl || logic.captureUrl(data.primaryScreenshotUrl)
           || images.find(shot => shot.primary)?.url || images[0]?.url || null;

@@ -1,7 +1,7 @@
 # Submitting to the Chrome Web Store
 
 What to do in the [Chrome Web Store developer dashboard](https://chrome.google.com/webstore/devconsole)
-to publish version 0.3.3. Copy the text from [STORE_LISTING.md](STORE_LISTING.md).
+to publish version 0.3.4. Copy the text from [STORE_LISTING.md](STORE_LISTING.md).
 
 ## Before you start
 
@@ -28,13 +28,13 @@ npm run build
 npm run test:package
 ```
 
-Upload `dist/esp-device-preview-extension-0.3.3.zip`.
+Upload `dist/esp-device-preview-extension-0.3.4.zip`.
 
 ## Create the item
 
 1. Only if the publisher has no existing item, click **New item** and upload the zip.
 2. **Package** tab: check the name `MailSlurp Email Preview: real device screenshots`, version
-   `0.3.3` and the summary. They come from `manifest.json`.
+   `0.3.4` and the summary. They come from `manifest.json`.
 3. **Store listing** tab:
    - **Description**: paste the description block.
    - **Category**: Developer Tools.
@@ -65,7 +65,7 @@ Review usually takes a few days. Google emails the contact address if a reviewer
 
 ## Before or soon after launch
 
-- Raise `recommendedVersion` in the API's `/extensions/v1/config` to `0.3.3` once the store version
+- Raise `recommendedVersion` in the API's `/extensions/v1/config` to `0.3.4` once the store version
   is live; `minimumSupportedVersion` can stay at `0.1.0`.
 - Once the store listing has a URL, link it from the device preview pages and docs.
 - Try the **Preview on devices** button in a signed-in Mailchimp and Klaviyo account. So far it

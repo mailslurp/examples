@@ -128,7 +128,7 @@ test("first install opens settings; Sign in with MailSlurp pairs the browser", a
   // The pairing request describes this browser, without personal data.
   const request = harness.api.lastPairingRequest;
   assert.equal(request.browser, "Chrome");
-  assert.equal(request.extensionVersion, "0.3.3");
+  assert.equal(request.extensionVersion, "0.3.4");
   assert.match(request.installId, /^[0-9a-f-]{36}$/);
   assert.ok(request.platform);
   // The approval tab closed and the credential is stored for the service worker.

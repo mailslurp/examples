@@ -18,7 +18,7 @@ so you always see who the email goes to.
   If the dashboard opens, return to the extension and choose **Open approval page**.
   On older versions or if the 10-minute request expires, choose **Sign in with MailSlurp** to start again.
 
-Compare the codes, then choose **Connect extension**. There is nothing to type or paste.
+Compare the codes. If prompted, review the MailSlurp terms and check the agreement box. Then choose **Connect extension**. There is nothing to type or paste.
 Chrome shows your preview address and any remaining free previews.
 
 <details>
@@ -64,6 +64,8 @@ Click the MailSlurp icon in the toolbar.
    newest first, with thumbnail previews and counts. Click the thumbnail for a private view
    using the extension sign-in. Automatic opening uses the same private gallery and updates as
    screenshots arrive. The arrow opens the full MailSlurp dashboard and may require web sign-in.
+   **Masonry** shows each full capture in columns. **Grid** fits the complete screenshot into a uniform frame.
+   Chrome remembers your choice. Click an image or press Enter or Space to expand or collapse it.
    Only the chain icon creates a share link.
    Anyone with the link can open it for 30 days.
 
@@ -121,7 +123,7 @@ revoked: it belongs to your account, not to the extension.
 
 | Permission | Why |
 | --- | --- |
-| `storage` | Saves the sign-in credential (or API key), the chosen devices and two on/off settings in this browser profile. Local storage is limited to the extension's own pages and service worker. |
+| `storage` | Saves the sign-in credential (or API key), the chosen devices, gallery layout and two on/off settings in this browser profile. Local storage is limited to the extension's own pages and service worker. |
 | `https://api.mailslurp.com/*` | Signs in, gets the preview address and follows preview runs. Only the extension's service worker calls it. |
 | Content script on `https://*.admin.mailchimp.com/*` and `https://www.klaviyo.com/*` | Adds the **Preview on devices** button and fills the test recipient field. It does not read your email content, lists or audiences. |
 
@@ -219,6 +221,24 @@ LOCAL_PART=marketing npm run live-check -- --watch
 ```
 
 The script never prints keys or credentials. `--send-test` uses one device preview.
+
+### Testing light and dark appearances
+
+Both live send commands use [the same HTML control](test/fixtures/appearance.html).
+Use that fixture when diagnosing color, and keep the exact same HTML across targets.
+A plain heading or a screenshot caption alone cannot establish whether a theme was applied.
+
+1. For a targeted check, import the HTML once with explicit targets
+   `gmail_chromium_web`, `gmail_chromium_web_dark`, `ios_mail_physical_device` and
+   `ios_mail_physical_device_dark`. Confirm availability first. Use an authorized test account.
+2. Match each screenshot by target ID to its returned client profile, color scheme and status.
+   Keep the original images. Confirm the requested targets actually ran before comparing.
+3. Use iPhone Mail as the positive control. Light shows green and “Default styles”.
+   Dark shows amber on navy and “Dark CSS applied”. A failed control makes the comparison inconclusive.
+4. [Gmail filters unsupported media features](https://developers.google.com/workspace/gmail/design/css),
+   including `prefers-color-scheme`. Its light and dark message bodies can match. Check the
+   provider theme evidence separately before diagnosing a renderer bug. The extension captures
+   the message body, which excludes Gmail's surrounding controls.
 
 ## Publishing
 
