@@ -1,0 +1,28 @@
+{
+  "name": "cypress-email-sms-cookbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress recipes for sign-up email codes, magic links, password resets, SMS codes, TOTP two-factor and receipt attachments, with a real MailSlurp inbox per test.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix ../auth-test-app",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "node --test --experimental-strip-types test/*.test.ts",
+    "test": "npm run typecheck && npm run test:unit && node scripts/with-app.mjs cypress run --browser chrome",
+    "test:sms": "node scripts/with-app.mjs cypress run --browser chrome --spec cypress/e2e/sms-real-number.cy.ts",
+    "open": "node scripts/with-app.mjs cypress open --e2e --browser chrome",
+    "app": "node scripts/with-app.mjs",
+    "capture": "node scripts/with-app.mjs cypress run --browser chrome --config-file cypress.capture.config.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "cypress": "16.6.0",
+    "cypress-mailslurp": "2.0.0",
+    "mailslurp-client": "17.6.0",
+    "pdf-lib": "1.17.1",
+    "typescript": "5.9.3"
+  }
+}

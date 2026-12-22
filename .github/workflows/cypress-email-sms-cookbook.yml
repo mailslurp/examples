@@ -1,0 +1,95 @@
+# Runs cypress-email-sms-cookbook nightly and on changes: sign-up email codes, magic links,
+# password resets, SMS codes, TOTP two-factor and receipt attachments against the
+# auth-test-app demo, plus a real Amazon Cognito sign-up email from MailSlurp's Playground.
+#
+# Secrets: MAILSLURP_API_KEY (or API_KEY). Optional MAILSLURP_SMS_API_KEY, for an account
+# with a US phone number, enables the real-SMS test on manual runs.
+name: cypress-email-sms-cookbook
+
+on:
+  schedule:
+    - cron: "47 14 * * *" # nightly
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "cypress-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/cypress-email-sms-cookbook.yml"
+  pull_request:
+    paths:
+      - "cypress-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/cypress-email-sms-cookbook.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cypress-email-sms-cookbook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      # Real texts only when someone starts the workflow by hand and the secret exists.
+      MAILSLURP_SMS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.MAILSLURP_SMS_API_KEY || '' }}
+      APP_URL: http://localhost:4320
+      PORT: "4320"
+      MAIL_TRANSPORT: mailslurp
+      SMS_TRANSPORT: memory
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      - name: Share a random outbox token between the app and Cypress
+        run: |
+          token=$(openssl rand -hex 16)
+          echo "::add-mask::$token"
+          echo "TEST_OUTBOX_TOKEN=$token" >> "$GITHUB_ENV"
+      - name: Install the cookbook and Cypress
+        uses: cypress-io/github-action@v7
+        with:
+          working-directory: cypress-email-sms-cookbook
+          runTests: false
+      - name: Type-check and unit-test the message helpers
+        run: npm run typecheck && npm run test:unit
+        working-directory: cypress-email-sms-cookbook
+      - name: Run the recipes
+        uses: cypress-io/github-action@v7
+        with:
+          working-directory: cypress-email-sms-cookbook
+          install: false
+          browser: chrome
+          start: node ../auth-test-app/server.js
+          wait-on: http://localhost:4320/healthz
+        env:
+          TIMINGS_FILE: ${{ github.workspace }}/cypress-email-sms-cookbook/timings/ci.csv
+          TIMINGS_RUN: ${{ github.run_id }}
+      - name: Summarise email and SMS wait times
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f timings/ci.csv ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            node scripts/summarise-timings.mjs timings/ci.csv >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+        working-directory: cypress-email-sms-cookbook
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: cypress-screenshots-videos
+          path: |
+            cypress-email-sms-cookbook/cypress/screenshots/
+            cypress-email-sms-cookbook/cypress/videos/
+            cypress-email-sms-cookbook/cypress/results/
+            cypress-email-sms-cookbook/timings/
+          retention-days: 14
+          if-no-files-found: ignore
