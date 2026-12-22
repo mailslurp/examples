@@ -1,0 +1,164 @@
+# Runs selenium-email-sms-cookbook nightly and on changes: email verification codes, magic links,
+# password resets, SMS codes, TOTP two-factor and receipt attachments against the auth-test-app demo,
+# plus a real Amazon Cognito sign-up email from MailSlurp's Playground, in Java, Python and C#.
+#
+# Secrets: MAILSLURP_API_KEY (or API_KEY). Optional MAILSLURP_SMS_API_KEY, for an account with a US
+# phone number, enables the Java real-SMS test on manual runs.
+name: selenium-email-sms-cookbook
+
+on:
+  schedule:
+    - cron: "41 14 * * *" # nightly
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "selenium-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/selenium-email-sms-cookbook.yml"
+  pull_request:
+    paths:
+      - "selenium-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/selenium-email-sms-cookbook.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: selenium-email-sms-cookbook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      # Real texts only when someone starts the workflow by hand and the secret exists.
+      MAILSLURP_SMS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.MAILSLURP_SMS_API_KEY || '' }}
+      TIMINGS_FILE: ${{ github.workspace }}/selenium-email-sms-cookbook/timings/ci-java.csv
+      TIMINGS_RUN: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: auth-test-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      # Chrome is preinstalled on ubuntu-latest; Selenium Manager fetches the matching chromedriver.
+      - name: Run the Java recipes
+        run: mvn -B test
+        working-directory: selenium-email-sms-cookbook/java
+      - name: Summarise wait times
+        if: ${{ !cancelled() && hashFiles('selenium-email-sms-cookbook/timings/ci-java.csv') != '' }}
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/summarise-timings.py timings/ci-java.csv >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+        working-directory: selenium-email-sms-cookbook
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: selenium-java
+          path: |
+            selenium-email-sms-cookbook/java/target/surefire-reports/
+            selenium-email-sms-cookbook/java/target/failures/
+            selenium-email-sms-cookbook/java/target/northwind-app.log
+            selenium-email-sms-cookbook/timings/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      TIMINGS_FILE: ${{ github.workspace }}/selenium-email-sms-cookbook/timings/ci-python.csv
+      TIMINGS_RUN: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: auth-test-app/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: selenium-email-sms-cookbook/python/requirements.txt
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      - name: Install the Python recipes
+        run: pip install -r requirements.txt
+        working-directory: selenium-email-sms-cookbook/python
+      - name: Run the Python recipes on four workers
+        run: pytest -n 4 --junitxml=output/junit.xml
+        working-directory: selenium-email-sms-cookbook/python
+      - name: Summarise wait times
+        if: ${{ !cancelled() && hashFiles('selenium-email-sms-cookbook/timings/ci-python.csv') != '' }}
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/summarise-timings.py timings/ci-python.csv >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+        working-directory: selenium-email-sms-cookbook
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: selenium-python
+          path: |
+            selenium-email-sms-cookbook/python/output/
+            selenium-email-sms-cookbook/timings/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  csharp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      TIMINGS_FILE: ${{ github.workspace }}/selenium-email-sms-cookbook/timings/ci-csharp.csv
+      TIMINGS_RUN: ${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: auth-test-app/package-lock.json
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      - name: Run the C# recipes
+        run: dotnet test --logger trx --results-directory TestResults
+        working-directory: selenium-email-sms-cookbook/csharp
+      - name: Summarise wait times
+        if: ${{ !cancelled() && hashFiles('selenium-email-sms-cookbook/timings/ci-csharp.csv') != '' }}
+        run: |
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          python3 scripts/summarise-timings.py timings/ci-csharp.csv >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+        working-directory: selenium-email-sms-cookbook
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: selenium-csharp
+          path: |
+            selenium-email-sms-cookbook/csharp/TestResults/
+            selenium-email-sms-cookbook/csharp/output/
+            selenium-email-sms-cookbook/timings/
+          retention-days: 14
+          if-no-files-found: ignore
