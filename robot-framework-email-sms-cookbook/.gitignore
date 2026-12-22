@@ -1,0 +1,12 @@
+.venv/
+output/
+results/
+timings/
+capture/screenshots/
+.env
+__pycache__/
+.pabotsuitenames
+capture/results/
+capture/output/
+playwright-log.txt
+capture/output-report/

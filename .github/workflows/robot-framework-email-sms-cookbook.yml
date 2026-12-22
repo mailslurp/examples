@@ -1,0 +1,103 @@
+# Runs robot-framework-email-sms-cookbook nightly and on changes: sign-up email codes, magic links,
+# password resets, SMS codes, TOTP two-factor and receipt attachments against the auth-test-app
+# demo, plus a real Amazon Cognito sign-up email from MailSlurp's Playground. Browser library
+# (Playwright) drives Chromium; one recipe repeats the sign-up with SeleniumLibrary and Chrome.
+#
+# Secrets: MAILSLURP_API_KEY (or API_KEY). Optional MAILSLURP_SMS_API_KEY, for an account
+# with a US phone number, enables the real-SMS test on manual runs.
+name: robot-framework-email-sms-cookbook
+
+on:
+  schedule:
+    - cron: "17 15 * * *" # nightly
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "robot-framework-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/robot-framework-email-sms-cookbook.yml"
+  pull_request:
+    paths:
+      - "robot-framework-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/robot-framework-email-sms-cookbook.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: robot-framework-email-sms-cookbook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: robot-framework-email-sms-cookbook
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      # Real texts only when someone starts the workflow by hand and the secret exists.
+      MAILSLURP_SMS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.MAILSLURP_SMS_API_KEY || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: auth-test-app/package-lock.json
+      - uses: actions/setup-python@v5
+        id: python
+        with:
+          python-version: "3.14"
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      # The virtualenv holds the Browser library's Node wrapper and its Chromium after
+      # `rfbrowser init`, so caching it skips the slowest step on later runs.
+      - uses: actions/cache@v4
+        id: venv
+        with:
+          path: robot-framework-email-sms-cookbook/.venv
+          key: rf-venv-${{ runner.os }}-${{ steps.python.outputs.python-version }}-${{ hashFiles('robot-framework-email-sms-cookbook/requirements.txt') }}
+      - name: Install Robot Framework, the libraries and Chromium
+        if: steps.venv.outputs.cache-hit != 'true'
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          .venv/bin/rfbrowser init --with-deps chromium
+      - name: Unit-test the message keywords
+        run: .venv/bin/robot --outputdir results/unit unit
+      # Parses every suite and resolves every keyword, including the gated real-SMS test,
+      # without running anything.
+      - name: Dry-run the recipes
+        run: .venv/bin/robot --dryrun --output NONE --log NONE --report NONE tests
+      # tests/__init__.robot starts the demo app once and stops it at the end, also under Pabot.
+      # Chrome is preinstalled on ubuntu-latest for the SeleniumLibrary recipe.
+      - name: Run the recipes in four processes
+        run: |
+          . .venv/bin/activate
+          pabot --processes 4 --outputdir results/recipes tests
+        env:
+          TIMINGS_FILE: ${{ github.workspace }}/robot-framework-email-sms-cookbook/timings/waits.csv
+          TIMINGS_RUN: ${{ github.run_id }}
+      - name: Summarise email and SMS wait times
+        if: ${{ !cancelled() && hashFiles('robot-framework-email-sms-cookbook/timings/waits.csv') != '' }}
+        run: .venv/bin/python scripts/summarise_timings.py timings >> "$GITHUB_STEP_SUMMARY"
+      # log.html and output.xml record keyword arguments and return values. Refuse to upload
+      # them if an API key made it in.
+      - name: Check the logs for API keys
+        id: secrets_check
+        if: ${{ !cancelled() }}
+        run: .venv/bin/python scripts/check_outputs_for_secrets.py results output --env MAILSLURP_API_KEY --env MAILSLURP_SMS_API_KEY
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() && steps.secrets_check.outcome == 'success' }}
+        with:
+          name: robot-framework-logs
+          path: |
+            robot-framework-email-sms-cookbook/results/
+            robot-framework-email-sms-cookbook/timings/
+          retention-days: 14
+          if-no-files-found: ignore
