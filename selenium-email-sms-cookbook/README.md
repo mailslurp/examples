@@ -29,7 +29,10 @@ no browser and no API key.
 - Java 17+ and Maven, Python 3.10+, or .NET 10+, for the suite you want to run.
 
 Each suite starts the demo app itself on port 4330 (`APP_PORT`), with email delivered through
-MailSlurp and texts kept in the app's test outbox.
+MailSlurp and texts kept in the app's test outbox. The suite also creates the inbox the app sends
+from (named "Northwind Tickets", passed in as `MAIL_SENDER_INBOX_ID`), stops the app with SIGTERM
+at the end of the run and then deletes that inbox, so a run leaves nothing behind in the account.
+The sender inbox also expires after an hour in case a run is killed before it can clean up.
 
 ## Run the suites
 

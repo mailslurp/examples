@@ -33,8 +33,16 @@ EMAIL_TIMEOUT_MS = int(os.environ.get("EMAIL_TIMEOUT_MS", "60000"))
 
 
 @pytest.fixture(scope="session")
-def northwind_url():
+def northwind_url(api_client):
     OUTPUT.mkdir(exist_ok=True)
+    # The run creates the inbox the app sends from and deletes it afterwards, so nothing is left
+    # behind even if the app is killed. Without MAIL_SENDER_INBOX_ID the app creates its own.
+    inboxes = mailslurp_client.InboxControllerApi(api_client)
+    sender = inboxes.create_inbox_with_options(mailslurp_client.CreateInboxDto(
+        name="Northwind Tickets",
+        description="Sender inbox for one Selenium cookbook run",
+        expires_in=60 * 60_000,  # a safety net if the run is killed
+    ))
     env = {
         **os.environ,
         "PORT": str(APP_PORT),
@@ -43,9 +51,14 @@ def northwind_url():
         "MAIL_TRANSPORT": "mailslurp",
         "SMS_TRANSPORT": "memory",
         "TEST_OUTBOX_TOKEN": secrets.token_hex(16),
+        "MAIL_SENDER_INBOX_ID": sender.id,
     }
     with open(OUTPUT / f"northwind-app-{WORKER}.log", "w") as log:
-        server = subprocess.Popen(["node", "server.js"], cwd=APP_DIR, env=env, stdout=log, stderr=subprocess.STDOUT)
+        try:
+            server = subprocess.Popen(["node", "server.js"], cwd=APP_DIR, env=env, stdout=log, stderr=subprocess.STDOUT)
+        except OSError:
+            inboxes.delete_inbox(sender.id)
+            raise
         try:
             for _ in range(150):
                 try:
@@ -57,8 +70,12 @@ def northwind_url():
                 raise RuntimeError("Northwind Tickets did not start; see output/northwind-app-*.log")
             yield APP_URL
         finally:
-            server.terminate()
-            server.wait(timeout=10)
+            server.terminate()  # SIGTERM, so the app shuts down cleanly
+            try:
+                server.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                server.kill()
+            inboxes.delete_inbox(sender.id)
 # </gen>
 
 

@@ -1,5 +1,7 @@
 package com.mailslurp.examples.selenium;
 
+import com.mailslurp.apis.InboxControllerApi;
+import com.mailslurp.models.CreateInboxDto;
 import java.io.File;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -8,6 +10,8 @@ import java.net.http.HttpResponse;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.util.HexFormat;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
@@ -38,18 +42,40 @@ public final class NorthwindApp implements BeforeAllCallback {
     }
     // </gen>
 
-    record Server(Process process) implements AutoCloseable {
+    /**
+     * The app and the inbox it sends from. The run creates that sender inbox and passes it in, so it
+     * is deleted here even if the app is killed; otherwise the app would create its own on startup.
+     */
+    record Server(Process process, UUID senderInboxId) implements AutoCloseable {
         @Override
-        public void close() {
-            process.destroy();
+        public void close() throws Exception {
+            try {
+                stop(process);
+            } finally {
+                new InboxControllerApi(MailSlurpClient.SHARED).deleteInbox(senderInboxId).execute();
+            }
         }
+    }
+
+    /** SIGTERM first so the app shuts down cleanly; force it only if it hasn't exited in 10 seconds. */
+    static void stop(Process process) throws InterruptedException {
+        process.destroy();
+        if (!process.waitFor(10, TimeUnit.SECONDS)) process.destroyForcibly();
     }
 
     static Server start() {
         if (System.getenv("MAILSLURP_API_KEY") == null) {
             throw new IllegalStateException("Set MAILSLURP_API_KEY (a repository secret in CI).");
         }
+        UUID senderInboxId = null;
         try {
+            senderInboxId = new InboxControllerApi(MailSlurpClient.SHARED)
+                    .createInboxWithOptions(new CreateInboxDto()
+                            .name("Northwind Tickets")
+                            .description("Sender inbox for one Selenium cookbook run")
+                            .expiresIn(60 * 60_000L)) // a safety net if the run is killed
+                    .execute()
+                    .getId();
             File appDir = new File(env("APP_DIR", "../../auth-test-app"));
             File log = new File("target/northwind-app.log");
             log.getParentFile().mkdirs();
@@ -63,10 +89,18 @@ public final class NorthwindApp implements BeforeAllCallback {
             builder.environment().put("MAIL_TRANSPORT", "mailslurp"); // MAILSLURP_API_KEY is inherited
             builder.environment().put("SMS_TRANSPORT", "memory");
             builder.environment().put("TEST_OUTBOX_TOKEN", OUTBOX_TOKEN);
+            builder.environment().put("MAIL_SENDER_INBOX_ID", senderInboxId.toString());
             Process process = builder.start();
             waitForHealth(process);
-            return new Server(process);
+            return new Server(process, senderInboxId);
         } catch (Exception e) {
+            if (senderInboxId != null) {
+                try {
+                    new InboxControllerApi(MailSlurpClient.SHARED).deleteInbox(senderInboxId).execute();
+                } catch (Exception cleanup) {
+                    e.addSuppressed(cleanup);
+                }
+            }
             throw new IllegalStateException("Northwind Tickets did not start; see target/northwind-app.log", e);
         }
     }
@@ -83,7 +117,7 @@ public final class NorthwindApp implements BeforeAllCallback {
             }
             Thread.sleep(200);
         }
-        process.destroy();
+        stop(process);
         throw new IllegalStateException("No answer from " + LOCAL_URL + "/healthz after 30 seconds");
     }
 
