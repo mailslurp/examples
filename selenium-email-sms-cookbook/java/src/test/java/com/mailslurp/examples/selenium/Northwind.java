@@ -82,7 +82,8 @@ final class Northwind {
         driver.findElement(By.id("name")).sendKeys(name);
         driver.findElement(By.id("email")).sendKeys(email);
         driver.findElement(By.id("password")).sendKeys(password);
-        // Only count emails sent after this click. UTC keeps every API call comparing the same clock.
+        // Only count emails sent after this click. Keep it in UTC: a "+13:00" offset in a query
+        // string can be read as a space, and then the inbox listing matches nothing.
         OffsetDateTime since = OffsetDateTime.now(ZoneOffset.UTC);
         submit("Create account");
         wait.until(textToBe(HEADING, "Check your email")); // a browser wait: the next page is showing
