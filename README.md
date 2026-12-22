@@ -17,6 +17,7 @@ Use MailSlurp when your tests need real, private inboxes and phone numbers: each
 | Test SMS two-factor login with a real phone number | [playwright-sms-2fa-real-number](./playwright-sms-2fa-real-number) | [SMS OTP testing](https://www.mailslurp.com/guides/sms-otp-testing/) |
 | Render email templates on real email clients in CI | [email-rendering-ci](./email-rendering-ci) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
 | Comment real-client screenshots on pull requests that change your emails | [email-preview-action](./email-preview-action) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
+| Check a receipt before sending | [Next.js](./nextjs-device-previews), [Laravel Blade](./laravel-device-previews), [Rails Action Mailer](./rails-device-previews) | [Cursor, Codex and Claude Code](./email-preview-recipes) |
 | Preview React Email, MJML or Maizzle templates on real clients | [react-email-device-previews](./react-email-device-previews), [mjml-device-previews](./mjml-device-previews), [maizzle-device-previews](./maizzle-device-previews) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
 | Preview Mailchimp and Klaviyo emails on devices from the editor | [esp-device-preview-extension](./esp-device-preview-extension) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
 | Fail a build when Gmail or Outlook put your email in spam | [inbox-placement-ci](./inbox-placement-ci) | [Inbox placement](https://www.mailslurp.com/docs/inbox-placement/) |

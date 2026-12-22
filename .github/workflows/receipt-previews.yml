@@ -1,0 +1,70 @@
+name: Receipt previews
+on:
+  pull_request:
+    paths:
+      - "nextjs-device-previews/**"
+      - "laravel-device-previews/**"
+      - "rails-device-previews/**"
+      - "email-preview-recipes/**"
+      - ".github/workflows/receipt-previews.yml"
+  push:
+    branches: [master]
+    paths:
+      - "nextjs-device-previews/**"
+      - "laravel-device-previews/**"
+      - "rails-device-previews/**"
+      - "email-preview-recipes/**"
+      - ".github/workflows/receipt-previews.yml"
+  workflow_dispatch:
+    inputs:
+      receipt:
+        description: Render one synthetic receipt using your MailSlurp allowance
+        type: choice
+        options: [skip, nextjs, laravel, rails]
+        default: skip
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test email-preview-recipes/install.test.mjs
+      - run: npm ci && npm run build
+        working-directory: nextjs-device-previews
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+      - run: composer install --no-interaction && composer build
+        working-directory: laravel-device-previews
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          working-directory: rails-device-previews
+          bundler-cache: true
+      - run: bundle exec ruby build.rb
+        working-directory: rails-device-previews
+      - run: node email-preview-recipes/check-receipt.mjs
+      - uses: ./email-preview-action
+        if: github.event_name == 'workflow_dispatch' && inputs.receipt != 'skip'
+        with:
+          api-key: ${{ secrets.MAILSLURP_API_KEY }}
+          files: ${{ inputs.receipt }}-device-previews/out/receipt.html
+          targets: gmail_chromium_web,outlook_classic_windows
+          fail-on-incomplete: true
+          share-link: false
+          comment: false
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.receipt != 'skip'
+        with:
+          name: receipt-screenshots
+          path: email-previews/**/*.png
+          retention-days: 7
+          if-no-files-found: error

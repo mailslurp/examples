@@ -1,0 +1,6 @@
+{
+  "name": "mailslurp/laravel-device-previews",
+  "description": "Render a synthetic Laravel Blade email without a mail transport",
+  "require": { "php": "^8.3", "illuminate/view": "^13.0", "illuminate/events": "^13.0" },
+  "scripts": { "build": "@php build.php" }
+}
