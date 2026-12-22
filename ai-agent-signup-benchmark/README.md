@@ -67,7 +67,15 @@ masked CSV files from `npm run summarise` are meant to be shared.
 
 ## Status
 
-- T1, T3, T4 and T5 have run with Codex.
+- T1, T3, T4 and T5 have run with Codex, 10 times each:
+
+  | Task | Runs completed | Median time | Median tool calls |
+  | --- | --- | --- | --- |
+  | T1 email sign-up | 10 of 10 | 41 s | 16 |
+  | T3 magic link | 9 of 10 (one run hit the time limit) | 40 s | 12 |
+  | T4 password reset | 10 of 10 | 43 s | 20 |
+  | T5 authenticator two-factor | 10 of 10 | 55 s | 28.5 |
+
 - T2 (SMS) is written but has not run. It needs `MAILSLURP_SMS_API_KEY` (or
   `MAILSLURP_KIPLING_API_KEY`) for an account that already has a phone number.
 - The Claude Code runner and the SDK starters have not run on this machine yet.
