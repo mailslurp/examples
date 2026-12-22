@@ -1,0 +1,84 @@
+X-Benchmark-ID: ord-10
+From: "Cedar & Pine Wholesale" <orders@cedarpine.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Sales order CPS-SO-8812 acknowledged
+Message-ID: <ord-10@corpus.northwind-supply.example>
+Date: Sun, 22 Mar 2026 09:49:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ord10-Part_1"
+
+----_NmP-ord10-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Cedar & Pine Stationery Wholesale - Sales order acknowledgement
+
+Sales order: CPS-SO-8812
+Order date: 2026-03-23
+Ordered by: Priya Raman (Northwind Supply)
+
+Product	Qty	Unit	Amount
+A5 dot-grid notebook	10	$4.20	$42.00
+Gel pen, black 0.5	24	$1.10	$26.40
+Bamboo desk organiser	5	$12.00	$60.00
+Merchandise subtotal			$128.40
+Freight			$15.00
+GST 10%			$14.34
+Total (AUD)			$157.74
+----_NmP-ord10-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:600px;margin:0 =
+auto;padding:28px;border-top:4px solid #14532d"><p style=3D"font-size:18px;=
+font-weight:bold">Cedar &amp; Pine Stationery Wholesale - Sales order =
+acknowledgement</p>
+<p>Sales order: CPS-SO-8812<br>Order date: =
+2026-03-23<br>Ordered by: Priya Raman (Northwind Supply)</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Product</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Qty</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">Unit</th><th style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Amount<=
+/th></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">A5 dot-grid notebook</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">10</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">$4.=
+20</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$42.00</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Gel pen, black 0.5</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">24</td=
+><td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">$=
+1.10</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$26.40</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Bamboo desk organiser</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">5</td>=
+<td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">$1=
+2.00</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$60.00</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Merchandise subtotal</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></td><=
+td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></t=
+d><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$128.40</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Freight</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></td><=
+td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></t=
+d><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$15.00</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">GST 10%</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></td><=
+td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></t=
+d><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$14.34</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left"><b>Total (AUD)</b></td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></td><=
+td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"></t=
+d><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"><b>$157.74</b></td></tr></table></div></body></html>
+----_NmP-ord10-Part_1--

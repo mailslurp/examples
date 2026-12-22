@@ -1,0 +1,11 @@
+{
+  "site_name": "Riverside DC",
+  "report_date": "2026-03-14",
+  "orders_shipped": 4812,
+  "orders_pending": 233,
+  "on_time_rate_percent": 96.4,
+  "incidents": 1,
+  "staff_on_shift": 42,
+  "downtime_minutes": 75,
+  "top_issue_category": "equipment"
+}

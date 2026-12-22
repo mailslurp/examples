@@ -1,0 +1,21 @@
+{
+  "workflowSeconds": 7.1,
+  "fileWritten": true,
+  "invoice_number_ok": true,
+  "total_ok": true,
+  "output": {
+    "emailId": "<emailId>",
+    "subject": "Harborline invoice HCR-3317",
+    "vendor_name": "Harborline Coffee Roasters",
+    "invoice_number": "HCR-3317",
+    "invoice_date": "2026-02-27",
+    "due_date": "2026-03-29",
+    "currency": "USD",
+    "subtotal": 1250,
+    "tax": 0,
+    "total": 1250,
+    "purchase_order": "22-0417"
+  },
+  "n8nVersion": "3.6.8",
+  "method": "Real NEW_EMAIL webhook delivery recorded on our own receiver, replayed with its original x-message-id and x-signature headers to the local n8n webhook URL (n8n was not exposed publicly)."
+}

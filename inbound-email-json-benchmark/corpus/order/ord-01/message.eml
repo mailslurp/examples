@@ -1,0 +1,76 @@
+X-Benchmark-ID: ord-01
+From: Fernwood Outdoor <orders@fernwoodoutdoor.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Order confirmation #FW-20931
+Message-ID: <ord-01@corpus.northwind-supply.example>
+Date: Fri, 13 Mar 2026 09:40:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ord01-Part_1"
+
+----_NmP-ord01-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Thanks for your order, Alex Rivera!
+
+Order #FW-20931 =C2=B7 Placed March 8,=
+ 2026
+
+Item	Qty	Price	Total
+Trail Pack 28L, Moss	1	$129.00	$129.00
+Merino hiking socks	3	$16.00	$48.00
+Rechargeable headlamp	1	$34.99	$34.99
+
+Subtotal	$211.99
+
+Shipping	$8.95
+
+Tax	$17.49
+
+Total	$238.43
+----_NmP-ord01-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:600px;margin:0 =
+auto;padding:28px;border-top:4px solid #2d5a27"><p style=3D"font-size:20px;=
+font-weight:bold">Thanks for your order, Alex Rivera!</p>
+<p>Order #FW-20931 &middot; Placed March 8, 2026</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Item</th><th style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Qty</th=
+><th style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;ba=
+ckground:#f6f8fa">Price</th><th style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Total</th></t=
+r><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Trail Pack 28L, Moss</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">1</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">$129.=
+00</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$129.00</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Merino hiking socks</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">3</td>=
+<td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">$1=
+6.00</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$48.00</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Rechargeable headlamp</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">1</td>=
+<td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">$3=
+4.99</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$34.99</td></tr></table>
+<table cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"margin-left:auto">
+<tr><td style=3D"padding:3px =
+16px">Subtotal</td><td style=3D"text-align:right">$211.99</td></tr>
+<tr><td style=3D"padding:3px 16px">Shipping</td><td =
+style=3D"text-align:right">$8.95</td></tr>
+<tr><td style=3D"padding:3px =
+16px">Tax</td><td style=3D"text-align:right">$17.49</td></tr>
+<tr><td style=3D"padding:3px 16px;font-weight:bold">Total</td><td =
+style=3D"text-align:right;font-weight:bold">$238.43</td></tr></table></div>=
+</body></html>
+----_NmP-ord01-Part_1--

@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Larchmont Print Co.",
+  "invoice_number": "LPC-20418",
+  "invoice_date": "2026-03-14",
+  "due_date": "2026-04-13",
+  "currency": "GBP",
+  "subtotal": 1180,
+  "tax": 236,
+  "total": 1416,
+  "purchase_order": "PO-7731"
+}

@@ -1,0 +1,61 @@
+X-Benchmark-ID: ord-07
+From: Orbit Bikes <hello@orbitbikes.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Pre-order confirmed #OB-2026-0441
+Message-ID: <ord-07@corpus.northwind-supply.example>
+Date: Thu, 19 Mar 2026 09:46:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ord07-Part_1"
+
+----_NmP-ord07-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Pre-order confirmed: #OB-2026-0441
+
+Hi Chris Novak, thanks for reserving =
+your Orbit Commuter. Ordered March 17, 2026.
+
+	Amount
+Orbit Commuter e-bike, Slate, size M (x1)	$2,499.00
+Shipping	$0.00 (free)
+Order total	$2,499.00
+Paid today (deposit)	$250.00
+Balance due before =
+shipping	$2,249.00
+
+Estimated ship date: June 2026.
+----_NmP-ord07-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:600px;margin:0 =
+auto;padding:28px;border-top:4px solid #111827"><p style=3D"font-size:20px;=
+font-weight:bold">Pre-order confirmed: #OB-2026-0441</p>
+<p>Hi Chris Novak, thanks for reserving your Orbit Commuter. Ordered March =
+17, 2026.</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa"></th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">Amount</th></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Orbit =
+Commuter e-bike, Slate, size M (x1)</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">$2,499.00</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Shippin=
+g</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$0.00 (free)</td></tr><tr><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left"><b>Order total</b></td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"><b>$2,=
+499.00</b></td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Paid today (deposit)</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">$250.00</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Balance=
+ due before shipping</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">$2,249.00</td></tr></table>
+<p>Estimated ship date: =
+June 2026.</p></div></body></html>
+----_NmP-ord07-Part_1--

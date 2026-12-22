@@ -1,0 +1,127 @@
+run,id,type,field,expected,actual,reason,case_note
+baseline,inv-06,invoice,vendor_name,Pohutukawa Cleaning Services Ltd,Pohutukawa Cleaning,name_variant,New Zealand GST-inclusive invoice with a GST number and bank account in the footer.
+baseline,inv-06,invoice,currency,NZD,USD,wrong_value,New Zealand GST-inclusive invoice with a GST number and bank account in the footer.
+baseline,inv-08,invoice,tax,98.4,812,wrong_value,Canadian invoice with GST and PST on separate lines that must be added together.
+baseline,rcp-03,receipt,receipt_number,2051-7763,,missing,"Subscription receipt with a billing period, so two other dates sit next to the payment date."
+baseline,rcp-05,receipt,tax,1.61,14,wrong_value,"Canadian parking payment with HST included, paid by Google Pay with a Visa."
+baseline,rcp-06,receipt,transaction_date,2026-03-16,2026-03-14,wrong_value,"Hotel folio as a PDF: room, two tax lines and parking; the payment date is the departure date."
+baseline,rcp-06,receipt,tax,49.14,26.46,wrong_value,"Hotel folio as a PDF: room, two tax lines and parking; the payment date is the departure date."
+baseline,rcp-08,receipt,currency,AUD,USD,wrong_value,"Australian restaurant: GST included, a card surcharge, and a receipt number with leading zeros."
+baseline,rcp-09,receipt,merchant_name,Atelier Nord Coworking,Atelier Nord,name_variant,German coworking day pass paid by bank transfer; dotted date and comma decimals.
+baseline,shp-01,shipping,tracking_number,SWL4418902771,Estimated delivery,wrong_value,Shop dispatch notice with an estimated delivery date.
+baseline,shp-01,shipping,delivery_date,2026-03-13,,missing,Shop dispatch notice with an estimated delivery date.
+baseline,shp-03,shipping,destination_city,Christchurch,Christchurch Central,name_variant,"Delivered notice with two parcels, a signature and a dispatch date earlier in the message."
+baseline,shp-04,shipping,tracking_number,ME-0049-2231-88,,missing,Delay notice that mentions both the original and the new estimated delivery date.
+baseline,shp-05,shipping,destination_city,Auckland,,missing,Split shipment: two of three items ship in one parcel; the third ships later.
+baseline,shp-06,shipping,carrier,BlueRoute Logistics,,missing,Failed delivery attempt with a new attempt date and a sender reference.
+baseline,shp-06,shipping,tracking_number,BRL0039912207,,missing,Failed delivery attempt with a new attempt date and a sender reference.
+baseline,shp-07,shipping,package_count,4,1,wrong_value,B2B freight consignment of four cartons with a numeric order reference.
+baseline,shp-08,shipping,tracking_number,1S9W 8810 4472 06,,missing,In-transit scan at a sort facility in a different city from the destination.
+baseline,shp-08,shipping,shipped_date,2026-03-20,,missing,In-transit scan at a sort facility in a different city from the destination.
+baseline,shp-09,shipping,destination_city,Leeds,Leeds LS AZ,name_variant,Plain-text notice with a master tracking number and three child parcel numbers.
+baseline,fwd-01,forwarded,request_type,quote,price_change,wrong_value,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+baseline,fwd-02,forwarded,reference_number,NW-30418,,missing,Outlook-style forward of a customer refund request; the order total appears in the support agent's earlier reply.
+baseline,fwd-03,forwarded,request_type,cancellation,refund,wrong_value,Apple Mail forward of a booking cancellation that mentions a non-refundable deposit.
+baseline,fwd-03,forwarded,amount,250,12,wrong_value,Apple Mail forward of a booking cancellation that mentions a non-refundable deposit.
+baseline,fwd-05,forwarded,request_type,price_change,delivery_change,wrong_value,Three-level thread about a price rise. Two superseded prices appear in older quoted messages.
+baseline,fwd-06,forwarded,amount,220,1980,wrong_value,The latest message contains three amounts; only the requested refund answers the field.
+baseline,fwd-08,forwarded,amount,,40,invented,Cancellation with immediate effect; the monthly price appears only in an older quoted message.
+baseline,ord-02,order,store_name,Bramble & Bee Candles,Bramble & Bee,name_variant,Plain-text only template with free delivery written as FREE.
+baseline,ord-04,order,shipping_cost,11.5,6.5,wrong_value,Marketplace order with two sellers and two shipping charges that must be added.
+baseline,ord-05,order,customer_name,Mia Thompson,,missing,Meal-kit order with a discount code and free delivery; subtotal is before the discount.
+baseline,ord-07,order,item_count,1,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+baseline,ord-07,order,subtotal,2499,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+baseline,ord-08,order,store_name,Juniper & Sage Apothecary,Juniper & Sage,name_variant,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+baseline,ord-08,order,customer_name,Ella Brooks,,missing,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+baseline,ord-10,order,store_name,Cedar & Pine Stationery,Cedar & Pine Wholesale,wrong_value,"Wholesale sales order: 39 units across three lines, freight and GST added."
+baseline,ops-02,ops_report,site_name,Northgate Fulfilment Centre,,missing,Night-shift handoff in plain text; on-time rate given as a fraction; no downtime.
+baseline,ops-02,ops_report,on_time_rate_percent,98.2,0.982,wrong_value,Night-shift handoff in plain text; on-time rate given as a fraction; no downtime.
+baseline,ops-02,ops_report,downtime_minutes,0,,missing,Night-shift handoff in plain text; on-time rate given as a fraction; no downtime.
+baseline,ops-04,ops_report,orders_shipped,9488,9120,wrong_value,"The KPI table is a CSV attachment with last week, this week and target columns."
+baseline,ops-04,ops_report,orders_pending,365,410365,wrong_value,"The KPI table is a CSV attachment with last week, this week and target columns."
+baseline,ops-04,ops_report,on_time_rate_percent,95.6,94.8,wrong_value,"The KPI table is a CSV attachment with last week, this week and target columns."
+baseline,ops-04,ops_report,incidents,2,3,wrong_value,"The KPI table is a CSV attachment with last week, this week and target columns."
+baseline,ops-04,ops_report,staff_on_shift,64,61,wrong_value,"The KPI table is a CSV attachment with last week, this week and target columns."
+baseline,ops-04,ops_report,downtime_minutes,95,140,wrong_value,"The KPI table is a CSV attachment with last week, this week and target columns."
+baseline,ops-05,ops_report,top_issue_category,inventory,staffing,wrong_value,Daily summary with month-to-date and year-to-date columns next to today.
+baseline,ops-06,ops_report,orders_pending,57,,missing,"Narrative report with figures in sentences, a target, and downtime given as about three hours."
+baseline,ops-06,ops_report,incidents,2,,missing,"Narrative report with figures in sentences, a target, and downtime given as about three hours."
+baseline,ops-06,ops_report,staff_on_shift,23,2,wrong_value,"Narrative report with figures in sentences, a target, and downtime given as about three hours."
+baseline,ops-06,ops_report,downtime_minutes,180,,missing,"Narrative report with figures in sentences, a target, and downtime given as about three hours."
+baseline,ops-08,ops_report,top_issue_category,system,staffing,wrong_value,A correction at the top overrides the shipped figure in the table below it.
+baseline,ops-09,ops_report,orders_shipped,1904,,missing,"One row per day plus a week total row; the answer is the total row, and pending is end of week."
+baseline,ops-09,ops_report,orders_pending,36,,missing,"One row per day plus a week total row; the answer is the total row, and pending is end of week."
+baseline,ops-09,ops_report,on_time_rate_percent,97.2,,missing,"One row per day plus a week total row; the answer is the total row, and pending is end of week."
+baseline,ops-09,ops_report,incidents,1,,missing,"One row per day plus a week total row; the answer is the total row, and pending is end of week."
+baseline,ops-09,ops_report,downtime_minutes,45,,missing,"One row per day plus a week total row; the answer is the total row, and pending is end of week."
+invoke-r1,shp-02,shipping,carrier,Northstar Parcel,Northstar Parcel NZ,name_variant,"Carrier out-for-delivery message: spaced tracking number, no shop order number, today's date only in prose."
+invoke-r1,shp-07,shipping,carrier,Polar Freight,Polar Freight Canada,name_variant,B2B freight consignment of four cartons with a numeric order reference.
+invoke-r1,fwd-01,forwarded,forwarded_by,Dana Whitfield,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,original_sender_name,Marco Bellini,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,original_sender_company,Bellini Metalworks,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,request_type,quote,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,reference_number,Q-5521,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,amount,4180,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,currency,EUR,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-01,forwarded,deadline,2026-03-27,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r1,fwd-03,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Apple Mail forward of a booking cancellation that mentions a non-refundable deposit.
+invoke-r1,fwd-08,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Cancellation with immediate effect; the monthly price appears only in an older quoted message.
+invoke-r1,ord-01,order,store_name,Fernwood Outdoor,FW,wrong_value,"Classic table template with quantities, shipping and tax."
+invoke-r1,ord-03,order,store_name,Moss & Stone Ceramics,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,order_number,1042,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,order_date,2026-03-11,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,customer_name,Sam,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,currency,CAD,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,item_count,3,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,subtotal,88,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,shipping_cost,8,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-03,order,total,96,,error,"Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+invoke-r1,ord-07,order,store_name,Orbit Bikes,Orbit,name_variant,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r1,ord-07,order,subtotal,2499,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r1,ord-08,order,store_name,Juniper & Sage Apothecary,Juniper & Sage,name_variant,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+invoke-r1,ord-10,order,store_name,Cedar & Pine Stationery,Cedar & Pine Stationery Wholesale,name_variant,"Wholesale sales order: 39 units across three lines, freight and GST added."
+invoke-r1+retry,shp-02,shipping,carrier,Northstar Parcel,Northstar Parcel NZ,name_variant,"Carrier out-for-delivery message: spaced tracking number, no shop order number, today's date only in prose."
+invoke-r1+retry,shp-07,shipping,carrier,Polar Freight,Polar Freight Canada,name_variant,B2B freight consignment of four cartons with a numeric order reference.
+invoke-r1+retry,fwd-03,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Apple Mail forward of a booking cancellation that mentions a non-refundable deposit.
+invoke-r1+retry,fwd-08,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Cancellation with immediate effect; the monthly price appears only in an older quoted message.
+invoke-r1+retry,ord-01,order,store_name,Fernwood Outdoor,FW,wrong_value,"Classic table template with quantities, shipping and tax."
+invoke-r1+retry,ord-07,order,store_name,Orbit Bikes,Orbit,name_variant,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r1+retry,ord-07,order,subtotal,2499,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r1+retry,ord-08,order,store_name,Juniper & Sage Apothecary,Juniper & Sage,name_variant,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+invoke-r1+retry,ord-10,order,store_name,Cedar & Pine Stationery,Cedar & Pine Stationery Wholesale,name_variant,"Wholesale sales order: 39 units across three lines, freight and GST added."
+invoke-r2,shp-02,shipping,carrier,Northstar Parcel,Northstar Parcel NZ,name_variant,"Carrier out-for-delivery message: spaced tracking number, no shop order number, today's date only in prose."
+invoke-r2,shp-07,shipping,carrier,Polar Freight,Polar Freight Canada,name_variant,B2B freight consignment of four cartons with a numeric order reference.
+invoke-r2,fwd-01,forwarded,forwarded_by,Dana Whitfield,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,original_sender_name,Marco Bellini,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,original_sender_company,Bellini Metalworks,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,request_type,quote,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,reference_number,Q-5521,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,amount,4180,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,currency,EUR,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-01,forwarded,deadline,2026-03-27,,error,Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply.
+invoke-r2,fwd-03,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Apple Mail forward of a booking cancellation that mentions a non-refundable deposit.
+invoke-r2,fwd-05,forwarded,forwarded_by,Mei Chen,Mei,wrong_value,Three-level thread about a price rise. Two superseded prices appear in older quoted messages.
+invoke-r2,fwd-08,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Cancellation with immediate effect; the monthly price appears only in an older quoted message.
+invoke-r2,ord-01,order,store_name,Fernwood Outdoor,FW,wrong_value,"Classic table template with quantities, shipping and tax."
+invoke-r2,ord-07,order,store_name,Orbit Bikes,Orbit,name_variant,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r2,ord-07,order,subtotal,2499,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r2,ord-08,order,store_name,Juniper & Sage Apothecary,Juniper & Sage,name_variant,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+invoke-r2,ord-10,order,store_name,Cedar & Pine Stationery,Cedar & Pine Stationery Wholesale,name_variant,"Wholesale sales order: 39 units across three lines, freight and GST added."
+invoke-r2+retry,shp-02,shipping,carrier,Northstar Parcel,Northstar Parcel NZ,name_variant,"Carrier out-for-delivery message: spaced tracking number, no shop order number, today's date only in prose."
+invoke-r2+retry,shp-07,shipping,carrier,Polar Freight,Polar Freight Canada,name_variant,B2B freight consignment of four cartons with a numeric order reference.
+invoke-r2+retry,fwd-03,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Apple Mail forward of a booking cancellation that mentions a non-refundable deposit.
+invoke-r2+retry,fwd-05,forwarded,forwarded_by,Mei Chen,Mei,wrong_value,Three-level thread about a price rise. Two superseded prices appear in older quoted messages.
+invoke-r2+retry,fwd-08,forwarded,forwarded_by,Priya Raman,Priya,name_variant,Cancellation with immediate effect; the monthly price appears only in an older quoted message.
+invoke-r2+retry,ord-01,order,store_name,Fernwood Outdoor,FW,wrong_value,"Classic table template with quantities, shipping and tax."
+invoke-r2+retry,ord-07,order,store_name,Orbit Bikes,Orbit,name_variant,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r2+retry,ord-07,order,subtotal,2499,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+invoke-r2+retry,ord-08,order,store_name,Juniper & Sage Apothecary,Juniper & Sage,name_variant,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+invoke-r2+retry,ord-10,order,store_name,Cedar & Pine Stationery,Cedar & Pine Stationery Wholesale,name_variant,"Wholesale sales order: 39 units across three lines, freight and GST added."
+pipeline-r3,shp-02,shipping,carrier,Northstar Parcel,Northstar Parcel NZ,name_variant,"Carrier out-for-delivery message: spaced tracking number, no shop order number, today's date only in prose."
+pipeline-r3,shp-07,shipping,carrier,Polar Freight,Polar Freight Canada,name_variant,B2B freight consignment of four cartons with a numeric order reference.
+pipeline-r3,fwd-05,forwarded,forwarded_by,Mei Chen,Mei,wrong_value,Three-level thread about a price rise. Two superseded prices appear in older quoted messages.
+pipeline-r3,ord-01,order,store_name,Fernwood Outdoor,FW,wrong_value,"Classic table template with quantities, shipping and tax."
+pipeline-r3,ord-07,order,store_name,Orbit Bikes,Orbit,name_variant,Pre-order where only a deposit was charged today; the full order total is the answer.
+pipeline-r3,ord-07,order,subtotal,2499,,missing,Pre-order where only a deposit was charged today; the full order total is the answer.
+pipeline-r3,ord-08,order,store_name,Juniper & Sage Apothecary,Juniper & Sage,name_variant,"Discount code, shipping, and a GST-included note; quantities add up to five items."
+pipeline-r3,ord-10,order,store_name,Cedar & Pine Stationery,Cedar & Pine Stationery Wholesale,name_variant,"Wholesale sales order: 39 units across three lines, freight and GST added."

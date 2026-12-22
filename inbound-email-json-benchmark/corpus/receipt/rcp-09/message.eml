@@ -1,0 +1,42 @@
+X-Benchmark-ID: rcp-09
+From: Atelier Nord <hallo@ateliernord.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: =?UTF-8?Q?Zahlungsbest=C3=A4tigung_Tagespass?=
+Message-ID: <rcp-09@corpus.northwind-supply.example>
+Date: Thu, 19 Mar 2026 09:18:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp09-Part_1"
+
+----_NmP-rcp09-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hallo Mei,
+
+vielen Dank! Wir haben deine =C3=9Cberweisung erhalten.
+
+Zahlungsreferenz: ANC-2026-0412
+Datum: 13.03.2026
+Tagespass Hot Desk: 45,00=
+ =E2=82=AC
+enthaltene MwSt. 19 %: 7,18 =E2=82=AC
+Zahlungsart: =
+Bank=C3=BCberweisung
+
+Bis bald,
+Atelier Nord Coworking
+Kastanienallee 12, 10435 Berlin
+----_NmP-rcp09-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px">Hallo Mei,=
+<br><br>vielen Dank! Wir haben deine =C3=9Cberweisung erhalten.=
+<br><br>Zahlungsreferenz: ANC-2026-0412<br>Datum: 13.03.2026<br>Tagespass =
+Hot Desk: 45,00 =E2=82=AC<br>enthaltene MwSt. 19 %: 7,18 =
+=E2=82=AC<br>Zahlungsart: Bank=C3=BCberweisung<br><br>Bis bald,<br>Atelier =
+Nord Coworking<br>Kastanienallee 12, 10435 Berlin</div></body></html>
+----_NmP-rcp09-Part_1--

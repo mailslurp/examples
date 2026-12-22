@@ -1,0 +1,11 @@
+{
+  "site_name": "Harbour Street Store #12",
+  "report_date": "2026-03-17",
+  "orders_shipped": 312,
+  "orders_pending": 41,
+  "on_time_rate_percent": 92,
+  "incidents": 2,
+  "staff_on_shift": 11,
+  "downtime_minutes": 30,
+  "top_issue_category": "system"
+}

@@ -1,0 +1,39 @@
+X-Benchmark-ID: shp-03
+From: Tasman Freightways <notify@tasmanfreight.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Delivered: TM-55102
+Message-ID: <shp-03@corpus.northwind-supply.example>
+Date: Mon, 23 Mar 2026 09:22:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp03-Part_1"
+
+----_NmP-shp03-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Kia ora,
+
+Your order TM-55102 has been delivered.
+
+Consignment: TFW-889120344
+Parcels: 2
+Dispatched: 13/03/2026
+Delivered: 16/03/2026 at 11:42
+Left at: front door, signed R. Patel
+Address: 9 Kilmore Street, Christchurch Central 8013
+
+Tasman Freightways
+----_NmP-shp03-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px">Kia ora,=
+<br><br>Your order TM-55102 has been delivered.<br><br>Consignment: =
+TFW-889120344<br>Parcels: 2<br>Dispatched: 13/03/2026<br>Delivered: =
+16/03/2026 at 11:42<br>Left at: front door, signed R. Patel<br>Address: 9 =
+Kilmore Street, Christchurch Central 8013<br><br>Tasman =
+Freightways</div></body></html>
+----_NmP-shp03-Part_1--

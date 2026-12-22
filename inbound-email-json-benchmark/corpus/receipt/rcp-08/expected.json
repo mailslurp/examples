@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Wattle & Ember",
+  "receipt_number": "004021",
+  "transaction_date": "2026-03-21",
+  "currency": "AUD",
+  "total": 150.22,
+  "tax": 13.45,
+  "payment_method": "card",
+  "card_last4": "7712"
+}

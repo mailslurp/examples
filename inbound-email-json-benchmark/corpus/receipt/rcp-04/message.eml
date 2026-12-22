@@ -1,0 +1,54 @@
+X-Benchmark-ID: rcp-04
+From: Fernhill Hardware <till@fernhillhardware.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your Fernhill Hardware e-receipt
+Message-ID: <rcp-04@corpus.northwind-supply.example>
+Date: Sat, 14 Mar 2026 09:13:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp04-Part_1"
+
+----_NmP-rcp04-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+FERNHILL HARDWARE
+27 High Street, Hebden Bridge HX7 8AD
+
+TXN 88213-04   21/03/2026 14:06
+
+Item                      Qty  Price
+------------------------  ---  -----
+Brass hinges 75mm (pair)    2   4.50
+Wood glue 250ml             1   5.49
+Sandpaper assorted          1   4.50
+
+TOTAL            =C2=A318.99
+Paid: Fernhill gift card
+Includes VAT @20%  =C2=A33.17
+
+Thank you for shopping local!
+----_NmP-rcp04-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><pre style=3D"font-family:Menlo,Consolas,=
+monospace;font-size:13px;padding:20px">FERNHILL HARDWARE
+27 High Street, Hebden Bridge HX7 8AD
+
+TXN 88213-04   21/03/2026 14:06
+
+Item                      Qty  Price
+------------------------  ---  -----
+Brass hinges 75mm (pair)    2   4.50
+Wood glue 250ml             1   5.49
+Sandpaper assorted          1   4.50
+
+TOTAL            =C2=A318.99
+Paid: Fernhill gift card
+Includes VAT @20%  =C2=A33.17
+
+Thank you for shopping local!</pre></body></html>
+----_NmP-rcp04-Part_1--

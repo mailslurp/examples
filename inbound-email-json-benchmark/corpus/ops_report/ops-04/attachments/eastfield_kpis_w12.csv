@@ -1,0 +1,7 @@
+metric,week_11,week_12,target
+orders_shipped,9120,9488,9000
+orders_pending,410,365,
+on_time_pct,94.8,95.6,97.0
+incidents,3,2,0
+headcount,61,64,
+downtime_min,140,95,60

@@ -1,0 +1,65 @@
+X-Benchmark-ID: rcp-01
+From: Copperleaf Coffee <receipts@copperleafcoffee.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your receipt from Copperleaf Coffee
+Message-ID: <rcp-01@corpus.northwind-supply.example>
+Date: Wed, 11 Mar 2026 09:10:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp01-Part_1"
+
+----_NmP-rcp01-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Copperleaf Coffee
+418 Alder Street, Eugene OR
+
+$12.61
+Mar 4, 2026 at 8:12 AM
+
+Oat latte	$5.25
+Almond croissant	$4.50
+Subtotal	$9.75
+Tax	$0.86
+Tip	$2.00
+Total	$12.61
+Visa	=
+=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2 3108
+
+Receipt #4471-2209. Thanks for =
+stopping by!
+----_NmP-rcp01-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:440px;margin:0 =
+auto;padding:24px;text-align:center">
+<p style=3D"font-size:20px;font-weigh=
+t:bold;margin:0">Copperleaf Coffee</p><p style=3D"color:#57606a;margin:4px =
+0 20px">418 Alder Street, Eugene OR</p>
+<p style=3D"font-size:32px;font-wei=
+ght:bold;margin:0">$12.61</p><p style=3D"color:#57606a;margin:4px 0 =
+20px">Mar 4, 2026 at 8:12 AM</p>
+<div style=3D"text-align:left"><table =
+cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%;max-width:420px"><t=
+r><td style=3D"padding:4px 0;color:#57606a">Oat latte</td><td =
+style=3D"padding:4px 0;text-align:right;">$5.25</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Almond croissant</td><td =
+style=3D"padding:4px 0;text-align:right;">$4.50</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Subtotal</td><td style=3D"padding:4px=
+ 0;text-align:right;">$9.75</td></tr><tr><td style=3D"padding:4px =
+0;color:#57606a">Tax</td><td style=3D"padding:4px 0;text-align:right;">$0.=
+86</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">Tip</td><td =
+style=3D"padding:4px 0;text-align:right;">$2.00</td></tr><tr><td =
+style=3D"padding:4px 0;font-weight:bold">Total</td><td style=3D"padding:4px=
+ 0;text-align:right;font-weight:bold">$12.61</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Visa</td><td style=3D"padding:4px =
+0;text-align:right;">=E2=80=A2=E2=80=A2=E2=80=A2=E2=80=A2 =
+3108</td></tr></table></div>
+<p style=3D"color:#57606a;font-size:12px;margi=
+n-top:20px">Receipt #4471-2209. Thanks for stopping by!=
+</p></div></body></html>
+----_NmP-rcp01-Part_1--

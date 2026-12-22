@@ -1,0 +1,65 @@
+{
+  "type": "object",
+  "properties": {
+    "site_name": {
+      "type": "string",
+      "description": "Warehouse, store or site the report covers."
+    },
+    "report_date": {
+      "type": "string",
+      "description": "Date of the reporting period. For a weekly report, the last day of the week. Format YYYY-MM-DD."
+    },
+    "orders_shipped": {
+      "type": "integer",
+      "description": "Orders shipped in the current period."
+    },
+    "orders_pending": {
+      "type": "integer",
+      "nullable": true,
+      "description": "Orders still waiting to ship at the end of the current period. Null if not stated."
+    },
+    "on_time_rate_percent": {
+      "type": "number",
+      "description": "On-time dispatch rate for the current period as a percentage from 0 to 100."
+    },
+    "incidents": {
+      "type": "integer",
+      "description": "Safety or quality incidents in the current period. 0 if none."
+    },
+    "staff_on_shift": {
+      "type": "integer",
+      "nullable": true,
+      "description": "Number of staff who worked in the current period or shift. Null if not stated."
+    },
+    "downtime_minutes": {
+      "type": "number",
+      "nullable": true,
+      "description": "Equipment or system downtime in the current period, converted to minutes. Null if not stated."
+    },
+    "top_issue_category": {
+      "type": "string",
+      "format": "enum",
+      "enumValues": [
+        "equipment",
+        "staffing",
+        "inventory",
+        "carrier",
+        "system",
+        "weather",
+        "none"
+      ],
+      "description": "Category of the main issue reported for the current period. none if no issue."
+    }
+  },
+  "required": [
+    "site_name",
+    "report_date",
+    "orders_shipped",
+    "orders_pending",
+    "on_time_rate_percent",
+    "incidents",
+    "staff_on_shift",
+    "downtime_minutes",
+    "top_issue_category"
+  ]
+}

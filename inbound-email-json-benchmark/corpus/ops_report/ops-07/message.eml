@@ -1,0 +1,65 @@
+X-Benchmark-ID: ops-07
+From: Airport Road Depot <airportroad@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Airport Road Depot - February report
+Message-ID: <ops-07@corpus.northwind-supply.example>
+Date: Sun, 01 Mar 2026 09:56:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ops07-Part_1"
+
+----_NmP-ops07-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Airport Road Depot - February 2026 report
+
+Metric	February	January	Target
+Orders shipped	18,420	17,905	18,000
+On-time dispatch	93.7%	95.2%	97.0%
+Incidents	4	2	0
+Downtime	6.5 hrs	2 hrs	Snow closed the yard on 9 and 10 =
+February, which explains the downtime and most of the late dispatches.
+Report period: 1-28 February 2026.
+----_NmP-ops07-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:680px;padding:20px"><=
+p><b>Airport Road Depot - February 2026 report</b></p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Metric</th><th style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Februa=
+ry</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">January</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Target</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Orders shipped</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">18,=
+420</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">17,905</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">18,000</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">On-time=
+ dispatch</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">93.7%</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">95.2%</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">97.=
+0%</td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Incidents</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">4</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">2</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">0</td>=
+</tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Downtime</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">6.5 hrs</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">2 =
+hrs</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">< 3 hrs</td></tr></table>
+<p>Snow closed the yard on=
+ 9 and 10 February, which explains the downtime and most of the late =
+dispatches.</p><p>Report period: 1-28 February 2026.=
+</p></div></body></html>
+----_NmP-ops07-Part_1--

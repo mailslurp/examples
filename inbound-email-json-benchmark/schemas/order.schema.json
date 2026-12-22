@@ -1,0 +1,55 @@
+{
+  "type": "object",
+  "properties": {
+    "store_name": {
+      "type": "string",
+      "description": "Shop or brand that took the order."
+    },
+    "order_number": {
+      "type": "string",
+      "description": "Order number exactly as printed."
+    },
+    "order_date": {
+      "type": "string",
+      "description": "Date the order was placed. Format YYYY-MM-DD."
+    },
+    "customer_name": {
+      "type": "string",
+      "nullable": true,
+      "description": "Name of the customer who placed the order. Null if not stated."
+    },
+    "currency": {
+      "type": "string",
+      "description": "Three-letter ISO 4217 currency code, for example USD, EUR, GBP."
+    },
+    "item_count": {
+      "type": "integer",
+      "description": "Total quantity of items ordered, adding up line quantities."
+    },
+    "subtotal": {
+      "type": "number",
+      "nullable": true,
+      "description": "Item total before shipping, tax and discounts are applied. Null if not stated."
+    },
+    "shipping_cost": {
+      "type": "number",
+      "nullable": true,
+      "description": "Shipping or delivery charge. 0 when shipping is free. Null if not stated."
+    },
+    "total": {
+      "type": "number",
+      "description": "Full order total. If only a deposit was charged today, still return the full order total."
+    }
+  },
+  "required": [
+    "store_name",
+    "order_number",
+    "order_date",
+    "customer_name",
+    "currency",
+    "item_count",
+    "subtotal",
+    "shipping_cost",
+    "total"
+  ]
+}

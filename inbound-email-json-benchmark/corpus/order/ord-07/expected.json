@@ -1,0 +1,11 @@
+{
+  "store_name": "Orbit Bikes",
+  "order_number": "OB-2026-0441",
+  "order_date": "2026-03-17",
+  "customer_name": "Chris Novak",
+  "currency": "USD",
+  "item_count": 1,
+  "subtotal": 2499,
+  "shipping_cost": 0,
+  "total": 2499
+}

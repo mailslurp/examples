@@ -1,0 +1,64 @@
+X-Benchmark-ID: rcp-05
+From: Bayview Parking <noreply@bayviewparking.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Parking receipt - Lot 7
+Message-ID: <rcp-05@corpus.northwind-supply.example>
+Date: Sun, 15 Mar 2026 09:14:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp05-Part_1"
+
+----_NmP-rcp05-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Bayview Parking - payment confirmation
+
+Detail	Value
+Session	55120934
+Location	Lot 7, 1550 Lower Water St, Halifax
+Date	2026-03-14
+Parked	09:02 - 13:10
+Amount (incl. HST 13%)	CAD 14.00
+HST	CAD 1.61
+Paid with	Google Pay - Visa =E2=80=A2=E2=80=A26620
+
+Keep this email for your expense claim.
+----_NmP-rcp05-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:480px;margin:0 =
+auto;padding:24px">
+<p style=3D"font-size:18px;font-weight:bold;margin:0 0 =
+12px">Bayview Parking - payment confirmation</p>
+<table cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Detail</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Value</th></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Session=
+</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">55120934</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Location</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Lot 7, =
+1550 Lower Water St, Halifax</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Date</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left">2026-03-14</td></tr><tr><td=
+ style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Parked=
+</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">09:02 - 13:10</td></tr><tr><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left">Amount (incl. HST =
+13%)</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">CAD 14.00</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">HST</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left">CAD 1.61</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Paid =
+with</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Google Pay - Visa =E2=80=A2=E2=80=A26620</td></tr></t=
+able>
+<p style=3D"color:#57606a;font-size:12px">Keep this email for your =
+expense claim.</p></div></body></html>
+----_NmP-rcp05-Part_1--

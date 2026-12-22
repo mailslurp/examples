@@ -1,0 +1,33 @@
+{
+  "headers": {
+    "x-event": "NEW_EMAIL",
+    "x-message-id": "<x-message-id>",
+    "x-signature": "<x-signature>"
+  },
+  "body": {
+    "messageId": "<messageId>",
+    "webhookId": "<webhookId>",
+    "eventName": "NEW_EMAIL",
+    "webhookName": null,
+    "inboxId": "<inboxId>",
+    "domainId": null,
+    "emailId": "<emailId>",
+    "createdAt": "2026-12-22T00:07:26.373Z",
+    "to": [
+      "<receiving inbox address>"
+    ],
+    "from": "<sender inbox address>",
+    "cc": [],
+    "bcc": [],
+    "subject": "Harborline invoice HCR-3317",
+    "attachmentMetaDatas": [
+      {
+        "name": "Harborline-HCR-3317.pdf",
+        "contentType": "application/pdf",
+        "contentLength": 2663,
+        "id": "<attachmentId>",
+        "contentId": "<contentId>"
+      }
+    ]
+  }
+}

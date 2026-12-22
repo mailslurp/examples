@@ -1,0 +1,10 @@
+{
+  "carrier": "Harbor Post",
+  "tracking_number": "HP 4402 9917 03",
+  "order_number": "LFK-8813",
+  "status": "shipped",
+  "shipped_date": "2026-03-18",
+  "delivery_date": "2026-03-23",
+  "destination_city": "Auckland",
+  "package_count": 1
+}

@@ -1,0 +1,54 @@
+X-Benchmark-ID: shp-09
+From: Boxwell Office Furniture <dispatch@boxwell.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Order BX-7781 shipped in 3 parcels
+Message-ID: <shp-09@corpus.northwind-supply.example>
+Date: Sun, 01 Mar 2026 09:28:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp09-Part_1"
+
+----_NmP-shp09-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+ORDER BX-7781 HAS SHIPPED
+
+Carrier: Kinetic Courier
+Master tracking number: KC-55-1182-7781
+Shipped: 2026-03-22
+Estimated delivery: 2026-03-26
+Deliver to: Unit 6, Kirkstall Road, Leeds LS4 2AZ
+
+Parcel  Weight         Parcel ID
+------  ------  ----------------
+1 of 3  4.2 kg  KC55118277810001
+2 of 3  3.9 kg  KC55118277810002
+3 of 3  1.1 kg  KC55118277810003
+
+Boxwell Office Furniture
+----_NmP-shp09-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><pre style=3D"font-family:Menlo,Consolas,=
+monospace;padding:20px">ORDER BX-7781 HAS SHIPPED
+
+Carrier: Kinetic Courier
+Master tracking number: KC-55-1182-7781
+Shipped: 2026-03-22
+Estimated delivery: 2026-03-26
+Deliver to: Unit 6, Kirkstall Road, Leeds =
+LS4 2AZ
+
+Parcel  Weight         Parcel ID
+------  ------  ----------------
+1 of 3  4.2 kg  KC55118277810001
+2 of 3  3.9 kg  KC55118277810002
+3 of 3  1.1 kg  KC55118277810003
+
+Boxwell Office Furniture</pre></body></ht=
+ml>
+----_NmP-shp09-Part_1--

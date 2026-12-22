@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Ridgeline Vintage",
+  "receipt_number": "RV-10388",
+  "transaction_date": "2026-03-19",
+  "currency": "USD",
+  "total": 64.5,
+  "tax": null,
+  "payment_method": "paypal",
+  "card_last4": null
+}

@@ -1,0 +1,11 @@
+{
+  "site_name": "Airport Road Depot",
+  "report_date": "2026-02-28",
+  "orders_shipped": 18420,
+  "orders_pending": null,
+  "on_time_rate_percent": 93.7,
+  "incidents": 4,
+  "staff_on_shift": null,
+  "downtime_minutes": 390,
+  "top_issue_category": "weather"
+}

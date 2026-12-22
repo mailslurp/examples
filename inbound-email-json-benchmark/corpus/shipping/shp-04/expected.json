@@ -1,0 +1,10 @@
+{
+  "carrier": "Meridian Express",
+  "tracking_number": "ME-0049-2231-88",
+  "order_number": "45021",
+  "status": "delayed",
+  "shipped_date": "2026-03-16",
+  "delivery_date": "2026-03-24",
+  "destination_city": "Denver",
+  "package_count": 1
+}

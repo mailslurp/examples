@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Harborline Coffee Roasters",
+  "invoice_number": "HCR-3317",
+  "invoice_date": "2026-02-27",
+  "due_date": "2026-03-29",
+  "currency": "USD",
+  "subtotal": 1250,
+  "tax": 0,
+  "total": 1250,
+  "purchase_order": "22-0417"
+}

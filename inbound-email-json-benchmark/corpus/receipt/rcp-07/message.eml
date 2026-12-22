@@ -1,0 +1,57 @@
+X-Benchmark-ID: rcp-07
+From: Ridgeline Vintage <hello@ridgelinevintage.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Receipt for order RV-10388
+Message-ID: <rcp-07@corpus.northwind-supply.example>
+Date: Tue, 17 Mar 2026 09:16:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp07-Part_1"
+
+----_NmP-rcp07-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Ridgeline Vintage
+Thanks for your purchase! This is your receipt for order =
+RV-10388, placed March 19, 2026.
+
+Item	Price
+1970s wool flannel shirt, size=
+ M	$52.00
+Shipping (USPS Ground Advantage)	$12.50
+Total paid	$64.50 USD
+
+Payment: PayPal
+Ridgeline Vintage, 902 Mill Street, Bozeman MT. All sales =
+final on vintage items.
+----_NmP-rcp07-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:6px solid #8b5e34">
+<p =
+style=3D"font-size:20px;font-weight:bold">Ridgeline Vintage</p><p>Thanks =
+for your purchase! This is your receipt for order <b>RV-10388</b>, placed =
+March 19, 2026.</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Item</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">Price</th></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">1970s =
+wool flannel shirt, size M</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">$52.00</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Shippin=
+g (USPS Ground Advantage)</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">$12.50</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left"><b>Tota=
+l paid</b></td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"><b>$64.50 USD</b></td></tr></table>
+<p>Payment: PayPal</p><p style=3D"color:#57606a;font-size:12px">Ridgeline =
+Vintage, 902 Mill Street, Bozeman MT. All sales final on vintage items.=
+</p></div></body></html>
+----_NmP-rcp07-Part_1--

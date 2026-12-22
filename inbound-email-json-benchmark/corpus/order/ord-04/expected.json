@@ -1,0 +1,11 @@
+{
+  "store_name": "Makers Lane",
+  "order_number": "ML-7781-2209",
+  "order_date": "2026-03-12",
+  "customer_name": "Jordan Ellis",
+  "currency": "USD",
+  "item_count": 3,
+  "subtotal": 108,
+  "shipping_cost": 11.5,
+  "total": 119.5
+}

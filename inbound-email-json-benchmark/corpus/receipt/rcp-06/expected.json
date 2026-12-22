@@ -1,0 +1,10 @@
+{
+  "merchant_name": "The Saltmarsh Inn",
+  "receipt_number": "F-310772",
+  "transaction_date": "2026-03-16",
+  "currency": "USD",
+  "total": 452.14,
+  "tax": 49.14,
+  "payment_method": "card",
+  "card_last4": "1004"
+}

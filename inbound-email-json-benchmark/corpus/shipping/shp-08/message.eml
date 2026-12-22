@@ -1,0 +1,60 @@
+X-Benchmark-ID: shp-08
+From: Copper Kettle Kitchenware <ship@copperkettle.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Order CK-41187 is in transit
+Message-ID: <shp-08@corpus.northwind-supply.example>
+Date: Sat, 28 Mar 2026 09:27:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp08-Part_1"
+
+----_NmP-shp08-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Your Copper Kettle order is in transit
+
+Order CK-41187 =C2=B7 Summit Parcel=
+ Service 1S9W 8810 4472 06
+
+Date	Location	Event
+Mar 22, 2026 04:10	=
+Sacramento, CA	Arrived at sort facility
+Mar 21, 2026 18:55	Portland, OR	=
+Departed facility
+Mar 20, 2026	Portland, OR	Picked up
+
+Estimated delivery: Mar 25, 2026
+Ship to: Reno, NV 89501
+----_NmP-shp08-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:5px solid #a16207"><p style=3D"font-size:20px;=
+font-weight:bold">Your Copper Kettle order is in transit</p>
+<p>Order CK-41187 &middot; Summit Parcel Service 1S9W 8810 4472 06</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Date</th><th style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left;background:#f6f8fa">Location=
+</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Event</th></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Mar 22,=
+ 2026 04:10</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Sacramento, CA</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Arrived at sort =
+facility</td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Mar 21, 2026 18:55</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Portland, OR</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Departe=
+d facility</td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Mar 20, 2026</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Portland, OR</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Picked =
+up</td></tr></table>
+<p>Estimated delivery: Mar 25, 2026<br>Ship to: Reno, =
+NV 89501</p></div></body></html>
+----_NmP-shp08-Part_1--

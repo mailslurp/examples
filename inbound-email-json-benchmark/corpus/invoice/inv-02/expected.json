@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Kestrel Freight GmbH",
+  "invoice_number": "RE-2026-0311",
+  "invoice_date": "2026-03-03",
+  "due_date": "2026-04-02",
+  "currency": "EUR",
+  "subtotal": 2450,
+  "tax": 465.5,
+  "total": 2915.5,
+  "purchase_order": null
+}

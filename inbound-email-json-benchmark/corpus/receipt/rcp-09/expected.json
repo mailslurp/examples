@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Atelier Nord Coworking",
+  "receipt_number": "ANC-2026-0412",
+  "transaction_date": "2026-03-13",
+  "currency": "EUR",
+  "total": 45,
+  "tax": 7.18,
+  "payment_method": "bank_transfer",
+  "card_last4": null
+}

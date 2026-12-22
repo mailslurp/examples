@@ -1,0 +1,11 @@
+{
+  "store_name": "Moss & Stone Ceramics",
+  "order_number": "1042",
+  "order_date": "2026-03-11",
+  "customer_name": "Sam",
+  "currency": "CAD",
+  "item_count": 3,
+  "subtotal": 88,
+  "shipping_cost": 8,
+  "total": 96
+}

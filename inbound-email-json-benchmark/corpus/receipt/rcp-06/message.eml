@@ -1,0 +1,86 @@
+X-Benchmark-ID: rcp-06
+From: The Saltmarsh Inn <frontdesk@saltmarshinn.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your stay at The Saltmarsh Inn
+Message-ID: <rcp-06@corpus.northwind-supply.example>
+Date: Mon, 16 Mar 2026 09:15:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-rcp06-Part_1"
+
+----_NmP-rcp06-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-rcp06-Part_2"
+
+----_NmP-rcp06-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Dear guest,
+
+Thank you for staying at The Saltmarsh Inn. Your folio is =
+attached for your records.
+
+We hope to welcome you back soon.
+Front Desk, The Saltmarsh Inn
+----_NmP-rcp06-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px">Dear guest,=
+<br><br>Thank you for staying at The Saltmarsh Inn. Your folio is attached =
+for your records.<br><br>We hope to welcome you back soon.<br>Front Desk, =
+The Saltmarsh Inn</div></body></html>
+----_NmP-rcp06-Part_2--
+
+----_NmP-rcp06-Part_1
+Content-Type: application/pdf; name=Folio_F-310772.pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=Folio_F-310772.pdf
+
+JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRp
+YUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBS
+Ci9Vc2VyVW5pdCAxCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9J
+bWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YxIDkgMCBSCj4+Ci9D
+b2xvclNwYWNlIDw8Cj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggOTY0Ci9GaWx0ZXIg
+L0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nO1Y247bNhB911fwB1Ylh8MZEgj2IekF6EOBdv1W9CGR
+JSBAUqAIkPx+z9Ar3yJ5bQexXKArwPByV+SZmcMzl+A8noeAj8yhzcV1H5sffuw/v+/6P3557bpP
+jW+9HP6oO3ftU/d3808Tpg55vXpeDy55pxnrMbsVTv+ZXGC3Gpo/XyWWLIl8ihKkU5a1BKVHF5J7
+pVEyeS7SS//o/F9u9Wvz06r5/Sv4dARL3Llr58MXbTXrBn5wuU0b/DFEAkbWBJRmB8kAS5g6rMIm
+9bbKsOrRRQ+bCmzz+FL/oee35KOPORI++cDI82AlbYuEr2BRjoIdCxXsn+yhNX4PePJJV4agwupT
+zoR3CgdzGyknX7LtFxLihbWolLj4UMRr5ohwnefKWFKbhZyqtL7wSAeiDW74MXECXIZ3hAfuuPBw
+EvEtuOt9y7TlbhmxIuhJo14RN8m62zGMOybsFAjkAIfWcEAnxn1WxETKlQeptp746CDuZbBb9sBG
+SVxBhKMeZRcRnPKgbWdUvei4GGddJbDIrBkutkBazoe77qwQkDqC0j7COZGugCs5TcGFBCnB5fLo
+ajggTRduzqXgYvLhAVvkQBxpAHLGp119inINep10NoOVfiOjD1QDjJCSpGtN0Cnnb02QbzMhTQWg
+qijuwKVsISDO+XDTHWIyhy+tJRImGceIF1uqoMHSiemKxMpBj3VcnBdS4PdGHhk64sMc/B4QFTLC
+GheFyRHwis7ABK2ql5flQAjw5BxEDqiABqsmdHGqpjKVpPa0y9O6li+jEPjx3pIX1G4mQWBF2lRz
+teB5V9OMLktlgUoUmTOPliUwUcvKM+CIrYBDGdbD635hGr8ANCIl53sACiJrmaq2UFCNqgvSmt7W
+vAmCRkXdXP+KBgTE/p6Kcc+7nUMDhF/zjItBA0J/1MO3p9uOW5BAwlQNWVswrd2nJd29sOv/YX85
+7JNOrWEXhJ2PasIlws5x6u4Dlz5X9gg7Utm2YrZcJXeVpyYtiGHhPPVMgElwlQDpHsQ//Ddggqd0
+slHc67JQZgEtV/aOQyUUjbVkRIkVeM0pQcA0b57aIB9Pl+5Zfm7vfeQu1ZkQoMZlCFmqeey4gUTg
+It742CRO9duHffRvnoC+jsd24zIbqGW/v0i2Mo7Wnkdt7unNb/au+9I83V54MrU2L3BcpI0pbGe2
+fhwv2qAq1zmVZUvprN63uSZW8m5+a/r5UBfTUVt4TkzQb6Y4D+FEUG6uhSYyGVgnayCmmmRqWXnx
+DCZZO5BpZmv4wE+o178ekBxPCmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKKFBERktpdCkKZW5k
+b2JqCjEyIDAgb2JqCihQREZLaXQpCmVuZG9iagoxMyAwIG9iagooRDoyMDI2MDMwMTAwMDAwMFop
+CmVuZG9iagoxNCAwIG9iagooR1VFU1QgRk9MSU8gVGhlIFNhbHRtYXJzaCBJbm4pCmVuZG9iagox
+NSAwIG9iagooVGhlIFNhbHRtYXJzaCBJbm4pCmVuZG9iagoxNiAwIG9iagooRDoyMDI2MDMwMTAw
+MDAwMFopCmVuZG9iagoxMCAwIG9iago8PAovUHJvZHVjZXIgMTEgMCBSCi9DcmVhdG9yIDEyIDAg
+UgovQ3JlYXRpb25EYXRlIDEzIDAgUgovVGl0bGUgMTQgMCBSCi9BdXRob3IgMTUgMCBSCi9Nb2RE
+YXRlIDE2IDAgUgo+PgplbmRvYmoKOSAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hl
+bHZldGljYQovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5k
+b2JqCjggMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZAovU3Vi
+dHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjQgMCBvYmoK
+PDwKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1l
+cyAyIDAgUgo+PgplbmRvYmoKMSAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMg
+WzcgMCBSXQo+PgplbmRvYmoKMiAwIG9iago8PAovRGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+
+CmVuZG9iagp4cmVmCjAgMTcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAxODk5IDAwMDAwIG4g
+CjAwMDAwMDE5NTYgMDAwMDAgbiAKMDAwMDAwMTgzNyAwMDAwMCBuIAowMDAwMDAxODE2IDAwMDAw
+IG4gCjAwMDAwMDAyNTQgMDAwMDAgbiAKMDAwMDAwMDEzNyAwMDAwMCBuIAowMDAwMDAwMDE1IDAw
+MDAwIG4gCjAwMDAwMDE3MTQgMDAwMDAgbiAKMDAwMDAwMTYxNyAwMDAwMCBuIAowMDAwMDAxNDk2
+IDAwMDAwIG4gCjAwMDAwMDEyOTAgMDAwMDAgbiAKMDAwMDAwMTMxNSAwMDAwMCBuIAowMDAwMDAx
+MzQwIDAwMDAwIG4gCjAwMDAwMDEzNzYgMDAwMDAgbiAKMDAwMDAwMTQyNCAwMDAwMCBuIAowMDAw
+MDAxNDYwIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTcKL1Jvb3QgMyAwIFIKL0luZm8gMTAg
+MCBSCi9JRCBbPDBkM2QxYWFkMmVlZDcyODc5NTc0NDJkM2MyZDRiMjAzPiA8MGQzZDFhYWQyZWVk
+NzI4Nzk1NzQ0MmQzYzJkNGIyMDM+XQo+PgpzdGFydHhyZWYKMjAwMwolJUVPRgo=
+----_NmP-rcp06-Part_1--

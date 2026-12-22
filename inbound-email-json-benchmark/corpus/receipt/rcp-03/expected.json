@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Inkwell Notes",
+  "receipt_number": "2051-7763",
+  "transaction_date": "2026-03-01",
+  "currency": "USD",
+  "total": 12.96,
+  "tax": 0.96,
+  "payment_method": "card",
+  "card_last4": "5519"
+}

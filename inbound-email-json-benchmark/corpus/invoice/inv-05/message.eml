@@ -1,0 +1,108 @@
+X-Benchmark-ID: inv-05
+From: Tidewater Software <billing@tidewatersoftware.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your Tidewater Software invoice INV-000482
+Message-ID: <inv-05@corpus.northwind-supply.example>
+Date: Thu, 05 Mar 2026 09:04:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-inv05-Part_1"
+
+----_NmP-inv05-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-inv05-Part_2"
+
+----_NmP-inv05-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Tidewater Software
+
+Your invoice is ready.
+
+Invoice: INV-000482
+Issued: Mar 9, 2026
+Amount due: $1,152.00
+Terms: Net 30
+
+View invoice: https://billing.tidewatersoftware.example/i/000482
+
+Tidewater Software LLC, 77 Harbor Way, Portland, ME 04101
+----_NmP-inv05-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:32px 24px">
+<p style=3D"font-size:18px;font-weight:bold;margin=
+:0 0 20px">Tidewater Software</p>
+<p style=3D"margin:0 0 16px">Your invoice=
+ is ready.</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"width:100%;border-top:1px solid #e5e7eb;border-bottom:1px solid =
+#e5e7eb">
+<tr><td style=3D"padding:10px 0;color:#6b7280">Invoice</td><td =
+style=3D"padding:10px 0;text-align:right">INV-000482</td></tr>
+<tr><td style=3D"padding:10px 0;color:#6b7280">Issued</td><td =
+style=3D"padding:10px 0;text-align:right">Mar 9, 2026</td></tr>
+<tr><td style=3D"padding:10px 0;color:#6b7280">Amount due</td><td =
+style=3D"padding:10px 0;text-align:right;font-weight:bold">$1,152.=
+00</td></tr>
+<tr><td style=3D"padding:10px 0;color:#6b7280">Terms</td><td =
+style=3D"padding:10px 0;text-align:right">Net 30</td></tr></table>
+<p style=3D"margin:20px 0"><a href=3D"https://billing.tidewatersoftware.=
+example/i/000482" style=3D"background:#0f766e;color:#ffffff;padding:10px =
+16px;text-decoration:none;border-radius:4px">View invoice</a></p>
+<p style=3D"color:#6b7280;font-size:12px">Questions about this invoice? =
+Reply to this email. Tidewater Software LLC, 77 Harbor Way, Portland, ME =
+04101</p></div></body></html>
+----_NmP-inv05-Part_2--
+
+----_NmP-inv05-Part_1
+Content-Type: application/pdf; name=Invoice-INV-000482.pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=Invoice-INV-000482.pdf
+
+JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRp
+YUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBS
+Ci9Vc2VyVW5pdCAxCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9J
+bWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YxIDkgMCBSCj4+Ci9D
+b2xvclNwYWNlIDw8Cj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggNzcyCi9GaWx0ZXIg
+L0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nM1XTY8aRxC9z6/oP+BO13e3tOJgO4nkg6VkuVk+DSBF
+ii1Zlpy/n9czLLvjBQwrxQTEAD2i33tVr6oLSgXPV4RLVcq1pfHT8Mvb7be/xu2fv79O49eh5OLL
+R6RL176On4cvAx0Deb3er1OykqJiXWpaA/03TqRpvRs+3Jl6c3VbJbJ0F+EU+BbMxcR3QNBpjd24
+6IinrFL5mNbvhl/Xwx/PhPB3BD1duna5EI8cNWYhlGq2WYmEBDjWiS37rmtYJS3pzmJ+d1olwXu0
+hYbLUC1yc3qGasCwvjfwVulVh0EARyffuvIIQhtF6KSICuFKL4DWmknsGTRENiCNuG6RpxKHVHJn
+EXNKHxIah3Qe1vkh7bztn6bQIHy+iYJd7Wyii9XKYtyUKFyjGLKqzqFWWi3SmKw7tqsONm2Fmhds
+f2GisWMOrgnuy6Xpg22ZZ+0KzXNSw2fmUNdcfsT6J9RZgWg+1Fnb893ninuWdtd7wGs87kqHXbdL
+21VEq03GQ/XCsaUn8iVu94hcWL+DA1gJ0eInYTexgKVSLjLXjzmJnIzsSSdw6Xeo3zHfoFqsk74K
+VltkbLaEfgx/060BtHaVGykyl3mVa2G6Oq92TJ3O9QstqF5cW/Q+Z1cHEGHKLXwJ86hk09sB97KF
+RYWlv/wlKuJYjkxXyXtmkAEYQK41JNWMvr7c/GkRWMDxAvxbF7/LUYv2BiyOPoj0zW161615Q65i
+JbdaTxDG0W/dd3H+sP+vSSpJ1sanSBpaTuuZR0z5/9D8iXIpccoEaH1omyAdenObEh8pJDs7P0wD
+oXiFMxQqxnmNN7wfgHqNE09F3rs8T4dAH4N6R5nGocdmTD7e1v2uuXVjHY0DJha+re8Zh33UE/RY
+pYnztp82NzYSouhnaBKPiKUJHyELy7BS+jSY2vTp76f839yDf9TF8AjYXMvTRe4r06QJW+4nz3T/
+5n3/bfpnuP/5vqo1h2FUtypZjA5/tsrDzP60C6As9CUneUhmojMgz0OP4jUTXTaefwGUQBWhCmVu
+ZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKKFBERktpdCkKZW5kb2JqCjEyIDAgb2JqCihQREZLaXQp
+CmVuZG9iagoxMyAwIG9iagooRDoyMDI2MDMwMTAwMDAwMFopCmVuZG9iagoxNCAwIG9iagooSW52
+b2ljZSBUaWRld2F0ZXIgU29mdHdhcmUgTExDKQplbmRvYmoKMTUgMCBvYmoKKFRpZGV3YXRlciBT
+b2Z0d2FyZSBMTEMpCmVuZG9iagoxNiAwIG9iagooRDoyMDI2MDMwMTAwMDAwMFopCmVuZG9iagox
+MCAwIG9iago8PAovUHJvZHVjZXIgMTEgMCBSCi9DcmVhdG9yIDEyIDAgUgovQ3JlYXRpb25EYXRl
+IDEzIDAgUgovVGl0bGUgMTQgMCBSCi9BdXRob3IgMTUgMCBSCi9Nb2REYXRlIDE2IDAgUgo+Pgpl
+bmRvYmoKOSAwIG9iago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hlbHZldGljYQovU3VidHlw
+ZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjggMCBvYmoKPDwK
+L1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EtQm9sZAovU3VidHlwZSAvVHlwZTEKL0Vu
+Y29kaW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjQgMCBvYmoKPDwKPj4KZW5kb2JqCjMg
+MCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1lcyAyIDAgUgo+PgplbmRv
+YmoKMSAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWzcgMCBSXQo+PgplbmRv
+YmoKMiAwIG9iago8PAovRGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+CmVuZG9iagp4cmVmCjAg
+MTcKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAxNzEzIDAwMDAwIG4gCjAwMDAwMDE3NzAgMDAw
+MDAgbiAKMDAwMDAwMTY1MSAwMDAwMCBuIAowMDAwMDAxNjMwIDAwMDAwIG4gCjAwMDAwMDAyNTQg
+MDAwMDAgbiAKMDAwMDAwMDEzNyAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDE1
+MjggMDAwMDAgbiAKMDAwMDAwMTQzMSAwMDAwMCBuIAowMDAwMDAxMzEwIDAwMDAwIG4gCjAwMDAw
+MDEwOTggMDAwMDAgbiAKMDAwMDAwMTEyMyAwMDAwMCBuIAowMDAwMDAxMTQ4IDAwMDAwIG4gCjAw
+MDAwMDExODQgMDAwMDAgbiAKMDAwMDAwMTIzMyAwMDAwMCBuIAowMDAwMDAxMjc0IDAwMDAwIG4g
+CnRyYWlsZXIKPDwKL1NpemUgMTcKL1Jvb3QgMyAwIFIKL0luZm8gMTAgMCBSCi9JRCBbPDA0ZTcy
+YzJjMGMyZDVhN2FlYmUxODQxZTg0MTBkOWEwPiA8MDRlNzJjMmMwYzJkNWE3YWViZTE4NDFlODQx
+MGQ5YTA+XQo+PgpzdGFydHhyZWYKMTgxNwolJUVPRgo=
+----_NmP-inv05-Part_1--

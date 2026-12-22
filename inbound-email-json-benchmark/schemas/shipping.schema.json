@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "properties": {
+    "carrier": {
+      "type": "string",
+      "description": "Delivery company carrying the parcel."
+    },
+    "tracking_number": {
+      "type": "string",
+      "description": "Carrier tracking number."
+    },
+    "order_number": {
+      "type": "string",
+      "nullable": true,
+      "description": "The shop's order number. Null if not stated."
+    },
+    "status": {
+      "type": "string",
+      "format": "enum",
+      "enumValues": [
+        "shipped",
+        "in_transit",
+        "out_for_delivery",
+        "delivered",
+        "delayed",
+        "exception"
+      ],
+      "description": "Current delivery status."
+    },
+    "shipped_date": {
+      "type": "string",
+      "nullable": true,
+      "description": "Date the parcel was dispatched. Format YYYY-MM-DD. Null if not stated."
+    },
+    "delivery_date": {
+      "type": "string",
+      "nullable": true,
+      "description": "Actual delivery date if delivered, otherwise the latest estimated delivery date. Format YYYY-MM-DD. Null if not stated."
+    },
+    "destination_city": {
+      "type": "string",
+      "nullable": true,
+      "description": "City the parcel is going to. Null if not stated."
+    },
+    "package_count": {
+      "type": "integer",
+      "description": "Number of parcels covered by this notice."
+    }
+  },
+  "required": [
+    "carrier",
+    "tracking_number",
+    "order_number",
+    "status",
+    "shipped_date",
+    "delivery_date",
+    "destination_city",
+    "package_count"
+  ]
+}

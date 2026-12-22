@@ -1,0 +1,29 @@
+{
+  "name": "inbound-email-json-benchmark",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A test set of business emails and attachments with expected JSON, a runner that parses them through a MailSlurp inbound address and AI extraction, a regex baseline and a field-level scorer.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "node src/generate.mjs",
+    "baseline": "node src/baseline.mjs",
+    "run": "node src/run.mjs",
+    "pipeline": "node src/pipeline.mjs",
+    "score": "node src/score.mjs",
+    "webhook:node": "node webhook/node/server.mjs",
+    "webhook:python": "python3 webhook/python/server.py",
+    "zip": "zip -qr inbound-email-json-corpus.zip corpus schemas",
+    "test": "node --test test/"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "mailparser": "^3.15.7",
+    "nodemailer": "^10.6.10",
+    "pdfjs-dist": "^6.5.438",
+    "pdfkit": "^0.21.0"
+  }
+}

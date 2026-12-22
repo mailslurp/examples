@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Lantern Books",
+  "receipt_number": "LB-0315-0087",
+  "transaction_date": "2026-03-15",
+  "currency": "GBP",
+  "total": 36.95,
+  "tax": 0,
+  "payment_method": "cash",
+  "card_last4": null
+}

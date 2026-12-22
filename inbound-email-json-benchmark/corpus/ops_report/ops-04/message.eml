@@ -1,0 +1,48 @@
+X-Benchmark-ID: ops-04
+From: Owen Price <owen.price@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Eastfield Warehouse KPIs week 12
+Message-ID: <ops-04@corpus.northwind-supply.example>
+Date: Thu, 26 Mar 2026 09:53:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-ops04-Part_1"
+
+----_NmP-ops04-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-ops04-Part_2"
+
+----_NmP-ops04-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi team,
+
+Eastfield Warehouse weekly KPI export attached (week 12, ending =
+22 March 2026).
+
+Main issue this week: carrier collection delays. Meridian =
+Express missed two afternoon pickups.
+
+Owen
+----_NmP-ops04-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px">Hi team,=
+<br><br>Eastfield Warehouse weekly KPI export attached (week 12, ending 22 =
+March 2026).<br><br>Main issue this week: carrier collection delays. =
+Meridian Express missed two afternoon pickups.<br><br>Owen</div></body></ht=
+ml>
+----_NmP-ops04-Part_2--
+
+----_NmP-ops04-Part_1
+Content-Type: text/csv; name=eastfield_kpis_w12.csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=eastfield_kpis_w12.csv
+
+bWV0cmljLHdlZWtfMTEsd2Vla18xMix0YXJnZXQKb3JkZXJzX3NoaXBwZWQsOTEyMCw5NDg4LDkw
+MDAKb3JkZXJzX3BlbmRpbmcsNDEwLDM2NSwKb25fdGltZV9wY3QsOTQuOCw5NS42LDk3LjAKaW5j
+aWRlbnRzLDMsMiwwCmhlYWRjb3VudCw2MSw2NCwKZG93bnRpbWVfbWluLDE0MCw5NSw2MAo=
+----_NmP-ops04-Part_1--

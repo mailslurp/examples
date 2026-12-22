@@ -1,0 +1,95 @@
+X-Benchmark-ID: inv-02
+From: Kestrel Freight Buchhaltung <rechnung@kestrelfreight.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Rechnung RE-2026-0311
+Message-ID: <inv-02@corpus.northwind-supply.example>
+Date: Mon, 02 Mar 2026 09:01:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-inv02-Part_1"
+
+----_NmP-inv02-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-inv02-Part_2"
+
+----_NmP-inv02-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Good morning,
+
+attached is our invoice RE-2026-0311 for the March container=
+ shipment. Please quote the invoice number with your payment.
+
+Best regards / Mit freundlichen Gr=C3=BC=C3=9Fen
+Jonas Albrecht
+Kestrel Freight GmbH
+Billwerder Ring 14, 21035 =
+Hamburg
+----_NmP-inv02-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px;max-width:620px"><=
+p style=3D"margin:0 0 12px">Good morning,</p><p style=3D"margin:0 0 =
+12px">attached is our invoice RE-2026-0311 for the March container shipment=
+. Please quote the invoice number with your payment.</p><p =
+style=3D"margin:0 0 12px">Best regards / Mit freundlichen =
+Gr=C3=BC=C3=9Fen<br>Jonas Albrecht<br>Kestrel Freight GmbH<br>Billwerder =
+Ring 14, 21035 Hamburg</p></div></body></html>
+----_NmP-inv02-Part_2--
+
+----_NmP-inv02-Part_1
+Content-Type: application/pdf; name=Rechnung_RE-2026-0311.pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=Rechnung_RE-2026-0311.pdf
+
+JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRp
+YUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBS
+Ci9Vc2VyVW5pdCAxCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9J
+bWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YxIDkgMCBSCj4+Ci9D
+b2xvclNwYWNlIDw8Cj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggMTExNwovRmlsdGVy
+IC9GbGF0ZURlY29kZQo+PgpzdHJlYW0KeJzVWNuO4zYMffdX6AfWK1G8SMAgD7u9AH0o0M68FX2Y
+cRygwM4C7QLt7/dQdpJJ1imSDLCZxoBjy7ZIkYfkEVOION4lnAqnvtQwPHcSA0vgKsFi+Gvs3n83
+/v3HMP7644cwfOlin1I2Eq4xVY1WOIfY5yilUBaqnJKp+NDhS0nCl+FztzmaLgU//MmfXVrS5sPD
+PJ6CcjC1XnJ4eO7e/0CBYnjYdL/d8dMqYP47FcvGRio6UGRtV1VNizHuTddKXFYh/h4efuq+f+h+
+OVMqW89UJrEp1FkqYe5BBzNIj006KfuZovizEQrEnDJkU7TBz5lwH3OGpSIXTa7RytdxZ/617d8U
+EayF1lyVeTS8Bb/c0bgK6v+RmTEHZkq54F9wQG6umJ0PVnjsvqiHPwvnjp3nJaipVXqOtHVT0slg
+QiycufAowiPbzdW0uHcrbd0qDpo8u7ToOF2ZuDst49naIHNkv19BwOz5C1Hl4mURVaNufLZ37FIZ
+0LUGJYAIgBCLkD5YBQAGPOUrxALMkfhILGAE+PBTg/ToswOco8oV82ftlb6KlbamFqTVg1Q3LURJ
+AGDAlqXw4ypkhzbGJ7CLrkLZBpY0KyCYzUMsu66r4Dba6DQ++2l6M+ulYZ7zlYDY369xXI4EpIGe
+LR8KT3vhCPM10oanDsXVFPLpmtWJXL461oTsh7Vduqpae2SuQ6F7tGEVNM7neW3XrIgX/fUI6BbA
+mKA7QI1/QO5a/XnJK65x059fpz8tecSBnbc+ANhxfi3GJMW+lkN5+9h8Aqy8KnEu+XBmRCGxNi6Q
+yhIXqPnwh4RcXxZ9kAAfQs55QRBokQm8NuXfoIBIWfQfeYLax9ScknZ1fiocNyx9mZFxop1Sf61y
+UNtuqiv07HM9pWorCva4UxWVMU7mPgr4bw6OpL2UkyZ2hDhPTTNGbk6FRJe4iDjdEUxEs57JC2vj
+0svcde2se8pe7gy4oUzFfuLne6Y83Xup9/JvpTFj6G+35a5ZkfWrnjDHUdX95qGQqGc9rRxKUcEu
+INKAXI4dRIk3RtX/TN2A7epSEDw6V1Xnw6Q7cL+k6E5K30BW32J3cRU3xy6UAxc4oZw2CLwVIFyt
+KjCUI4fnTlja1aeX2n+8h/ZbVjS3RiC0L/HloPOlkislAYclY6hTwv3Hn/3b8E93f4MKnPGtBKG0
+vF31Uub7ubmo7UqFXbx3nBPGoqBGuPkNJQyGukKwS9Qlu6yRE7yBs2vYwMPYtdPlO+oZjotiYBEF
+qR6aXW5tkWy1l5ixXYh9lrRr/8ReZqNYY8ZgDgDMf3Ogc3Zo0mez09IaYirMfq596GjdGs4dO7vE
+sGSkANt6sews43tUDyOhuBmabWjPlpzOOin3FhCqDd6Z9oXeQDkOOrApPLG5D8nexLFWuuav5u6k
+OJM7p5ex7Tpe2gZizr3nt69WWpk48Th1MIFfnrgfDu9nTp3M2MKFsKHk1tvUbK3LWfOhB/8FRrjQ
+qgplbmRzdHJlYW0KZW5kb2JqCjExIDAgb2JqCihQREZLaXQpCmVuZG9iagoxMiAwIG9iagooUERG
+S2l0KQplbmRvYmoKMTMgMCBvYmoKKEQ6MjAyNjAzMDEwMDAwMDBaKQplbmRvYmoKMTQgMCBvYmoK
+KFJFQ0hOVU5HIEtlc3RyZWwgRnJlaWdodCBHbWJIKQplbmRvYmoKMTUgMCBvYmoKKEtlc3RyZWwg
+RnJlaWdodCBHbWJIKQplbmRvYmoKMTYgMCBvYmoKKEQ6MjAyNjAzMDEwMDAwMDBaKQplbmRvYmoK
+MTAgMCBvYmoKPDwKL1Byb2R1Y2VyIDExIDAgUgovQ3JlYXRvciAxMiAwIFIKL0NyZWF0aW9uRGF0
+ZSAxMyAwIFIKL1RpdGxlIDE0IDAgUgovQXV0aG9yIDE1IDAgUgovTW9kRGF0ZSAxNiAwIFIKPj4K
+ZW5kb2JqCjkgMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EKL1N1YnR5
+cGUgL1R5cGUxCi9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCj4+CmVuZG9iago4IDAgb2JqCjw8
+Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQKL1N1YnR5cGUgL1R5cGUxCi9F
+bmNvZGluZyAvV2luQW5zaUVuY29kaW5nCj4+CmVuZG9iago0IDAgb2JqCjw8Cj4+CmVuZG9iagoz
+IDAgb2JqCjw8Ci9UeXBlIC9DYXRhbG9nCi9QYWdlcyAxIDAgUgovTmFtZXMgMiAwIFIKPj4KZW5k
+b2JqCjEgMCBvYmoKPDwKL1R5cGUgL1BhZ2VzCi9Db3VudCAxCi9LaWRzIFs3IDAgUl0KPj4KZW5k
+b2JqCjIgMCBvYmoKPDwKL0Rlc3RzIDw8CiAgL05hbWVzIFsKXQo+Pgo+PgplbmRvYmoKeHJlZgow
+IDE3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMjA1NiAwMDAwMCBuIAowMDAwMDAyMTEzIDAw
+MDAwIG4gCjAwMDAwMDE5OTQgMDAwMDAgbiAKMDAwMDAwMTk3MyAwMDAwMCBuIAowMDAwMDAwMjU0
+IDAwMDAwIG4gCjAwMDAwMDAxMzcgMDAwMDAgbiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAx
+ODcxIDAwMDAwIG4gCjAwMDAwMDE3NzQgMDAwMDAgbiAKMDAwMDAwMTY1MyAwMDAwMCBuIAowMDAw
+MDAxNDQ0IDAwMDAwIG4gCjAwMDAwMDE0NjkgMDAwMDAgbiAKMDAwMDAwMTQ5NCAwMDAwMCBuIAow
+MDAwMDAxNTMwIDAwMDAwIG4gCjAwMDAwMDE1NzggMDAwMDAgbiAKMDAwMDAwMTYxNyAwMDAwMCBu
+IAp0cmFpbGVyCjw8Ci9TaXplIDE3Ci9Sb290IDMgMCBSCi9JbmZvIDEwIDAgUgovSUQgWzwyYTA0
+NGI4M2ViZTYxNmU3ZWIyNmRjYWM3OTgwNTFjZD4gPDJhMDQ0YjgzZWJlNjE2ZTdlYjI2ZGNhYzc5
+ODA1MWNkPl0KPj4Kc3RhcnR4cmVmCjIxNjAKJSVFT0YK
+----_NmP-inv02-Part_1--

@@ -1,0 +1,10 @@
+{
+  "carrier": "Northstar Parcel",
+  "tracking_number": "NSP 7731 0294 5518",
+  "order_number": null,
+  "status": "out_for_delivery",
+  "shipped_date": null,
+  "delivery_date": "2026-03-17",
+  "destination_city": "Wellington",
+  "package_count": 1
+}

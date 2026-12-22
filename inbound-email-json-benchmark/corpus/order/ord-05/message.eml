@@ -1,0 +1,73 @@
+X-Benchmark-ID: ord-05
+From: Harvest Table <hello@harvesttable.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your first Harvest Table box is confirmed
+Message-ID: <ord-05@corpus.northwind-supply.example>
+Date: Tue, 17 Mar 2026 09:44:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ord05-Part_1"
+
+----_NmP-ord05-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Your Harvest Table box is confirmed
+
+Mia Thompson =C2=B7 Order HT-55190 =
+=C2=B7 Sunday, 15 March 2026
+
+	Qty	Amount
+Classic box, 4 recipes for 2 =
+people	1	$109.99
+Add-on: garlic bread	2	$9.98
+Items		$119.97
+Discount (WELCOME20)		-$24.00
+Delivery		Free
+Total charged		NZ$95.97
+
+Delivery Thursday evening to Grey Lynn, Auckland.
+----_NmP-ord05-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:600px;margin:0 =
+auto;padding:28px;border-top:4px solid #3f6212"><p style=3D"font-size:20px;=
+font-weight:bold">Your Harvest Table box is confirmed</p>
+<p>Mia Thompson &middot; Order HT-55190 &middot; Sunday, 15 March 2026</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa"></th><th style=3D"border:1px solid=
+ #d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Qty</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Amount</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Classic box, 4 recipes for 2 =
+people</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">1</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">$109.99</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Add-on:=
+ garlic bread</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">2</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">$9.98</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Items</=
+td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"></td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">$119.97</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Discoun=
+t (WELCOME20)</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"></td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">-$24.00</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Deliver=
+y</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"></td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">Free</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left"><b>Tota=
+l charged</b></td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"></td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right"><b>NZ$95.=
+97</b></td></tr></table>
+<p>Delivery Thursday evening to Grey Lynn, =
+Auckland.</p></div></body></html>
+----_NmP-ord05-Part_1--

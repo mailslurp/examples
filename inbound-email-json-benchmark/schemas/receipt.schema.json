@@ -1,0 +1,60 @@
+{
+  "type": "object",
+  "properties": {
+    "merchant_name": {
+      "type": "string",
+      "description": "Business that took the payment."
+    },
+    "receipt_number": {
+      "type": "string",
+      "nullable": true,
+      "description": "Receipt, transaction or order reference. Null if not stated."
+    },
+    "transaction_date": {
+      "type": "string",
+      "description": "Date of the payment. Format YYYY-MM-DD."
+    },
+    "currency": {
+      "type": "string",
+      "description": "Three-letter ISO 4217 currency code, for example USD, EUR, GBP."
+    },
+    "total": {
+      "type": "number",
+      "description": "Total amount paid, including tips, fees and surcharges."
+    },
+    "tax": {
+      "type": "number",
+      "nullable": true,
+      "description": "Total tax included in or added to the payment. Add up separate tax lines. Null if not stated."
+    },
+    "payment_method": {
+      "type": "string",
+      "format": "enum",
+      "enumValues": [
+        "card",
+        "paypal",
+        "apple_pay",
+        "google_pay",
+        "bank_transfer",
+        "cash",
+        "gift_card"
+      ],
+      "description": "How the payment was made."
+    },
+    "card_last4": {
+      "type": "string",
+      "nullable": true,
+      "description": "Last four digits of the card used. Null if not stated."
+    }
+  },
+  "required": [
+    "merchant_name",
+    "receipt_number",
+    "transaction_date",
+    "currency",
+    "total",
+    "tax",
+    "payment_method",
+    "card_last4"
+  ]
+}

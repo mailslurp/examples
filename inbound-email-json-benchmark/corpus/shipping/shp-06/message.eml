@@ -1,0 +1,39 @@
+X-Benchmark-ID: shp-06
+From: BlueRoute Logistics <noreply@blueroute.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Delivery attempted - action may be needed
+Message-ID: <shp-06@corpus.northwind-supply.example>
+Date: Thu, 26 Mar 2026 09:25:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp06-Part_1"
+
+----_NmP-shp06-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+We missed you!
+
+We tried to deliver your parcel BRL0039912207 today but no =
+one was available to sign.
+
+Sender reference: ORD-66120
+Delivery address: 31 Boundary Street, West End, Brisbane QLD 4101
+
+We will attempt delivery again on 21 March 2026. You can also collect it =
+from the West End depot after 2pm.
+
+BlueRoute Logistics
+----_NmP-shp06-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px">We missed you!=
+<br><br>We tried to deliver your parcel BRL0039912207 today but no one was =
+available to sign.<br><br>Sender reference: ORD-66120<br>Delivery address: =
+31 Boundary Street, West End, Brisbane QLD 4101<br><br>We will attempt =
+delivery again on 21 March 2026. You can also collect it from the West End =
+depot after 2pm.<br><br>BlueRoute Logistics</div></body></html>
+----_NmP-shp06-Part_1--

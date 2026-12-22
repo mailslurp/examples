@@ -1,0 +1,11 @@
+{
+  "site_name": "Millbrook Bakery Plant",
+  "report_date": "2026-03-22",
+  "orders_shipped": 1904,
+  "orders_pending": 36,
+  "on_time_rate_percent": 97.2,
+  "incidents": 1,
+  "staff_on_shift": null,
+  "downtime_minutes": 45,
+  "top_issue_category": "staffing"
+}

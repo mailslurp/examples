@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Ostara Linen Supply Inc.",
+  "invoice_number": "OLS-58820",
+  "invoice_date": "2026-03-23",
+  "due_date": "2026-04-22",
+  "currency": "CAD",
+  "subtotal": 820,
+  "tax": 98.4,
+  "total": 918.4,
+  "purchase_order": "HSK-2291"
+}

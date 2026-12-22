@@ -1,0 +1,52 @@
+X-Benchmark-ID: ops-02
+From: Kezia Morgan <kezia.morgan@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Night shift handoff 16 Mar 2026
+Message-ID: <ops-02@corpus.northwind-supply.example>
+Date: Tue, 24 Mar 2026 09:51:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ops02-Part_1"
+
+----_NmP-ops02-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+SHIFT HANDOFF - NORTHGATE FULFILMENT CENTRE
+Mon 16 Mar 2026, night shift
+
+Measure         Night shift
+--------------  -----------
+Orders shipped        1,206
+Orders pending           88
+On-time rate          0.982
+Staff on shift           19
+Downtime               none
+
+No incidents.
+Issue: two call-outs on the pick line, covered with overtime.
+
+- Kezia (night lead)
+----_NmP-ops02-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><pre style=3D"font-family:Menlo,Consolas,=
+monospace;padding:20px">SHIFT HANDOFF - NORTHGATE FULFILMENT CENTRE
+Mon 16 Mar 2026, night shift
+
+Measure         Night shift
+--------------  -----------
+Orders shipped        1,206
+Orders pending           88
+On-time rate          0.982
+Staff on shift           19
+Downtime               none
+
+No incidents.
+Issue: two call-outs on the pick line, covered with overtime.
+
+- Kezia (night lead)</pre></body></html>
+----_NmP-ops02-Part_1--

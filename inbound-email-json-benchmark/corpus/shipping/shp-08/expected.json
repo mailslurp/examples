@@ -1,0 +1,10 @@
+{
+  "carrier": "Summit Parcel Service",
+  "tracking_number": "1S9W 8810 4472 06",
+  "order_number": "CK-41187",
+  "status": "in_transit",
+  "shipped_date": "2026-03-20",
+  "delivery_date": "2026-03-25",
+  "destination_city": "Reno",
+  "package_count": 1
+}

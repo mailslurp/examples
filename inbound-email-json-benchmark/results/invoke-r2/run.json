@@ -1,0 +1,22 @@
+{
+  "run": "invoke-r2",
+  "method": "mailslurp_ai",
+  "endpoint": "POST /ai/transformer/invoke (entityType EMAIL, contentSelector BODY_ATTACHMENTS)",
+  "models": [
+    {
+      "model": "BALANCED_V1",
+      "tokenMultiplier": 0.5,
+      "pricingVersion": "ai-tokens-v1"
+    },
+    {
+      "model": "FLASH_LATEST",
+      "tokenMultiplier": 0.5,
+      "pricingVersion": "ai-tokens-v1"
+    }
+  ],
+  "emails": 60,
+  "errors": 1,
+  "concurrency": 3,
+  "startedAt": "2026-12-21T23:53:11.470Z",
+  "finishedAt": "2026-12-21T23:57:13.327Z"
+}

@@ -1,0 +1,7 @@
+run,method,emails,delivery_p50_ms,delivery_p90_ms,extraction_p50_ms,extraction_p90_ms,extraction_max_ms,arrival_to_json_p50_ms,arrival_to_json_p90_ms,send_to_webhook_p50_ms,send_to_webhook_p90_ms,send_to_webhook_max_ms,tokens_mean,tokens_median,tokens_max,weighted_tokens_per_email,usd_per_100_emails
+baseline,regex_baseline,60,,,0,1,3,,,,,,,,,,
+invoke-r1,mailslurp_ai,60,4969,5047,4267,9254,60569,4228,7186,,,,1643,1412,7854,822,8.22
+invoke-r1+retry,mailslurp_ai,60,4972,5056,4267,8273,52343,4267,8273,,,,1655,1412,7854,828,8.28
+invoke-r2,mailslurp_ai,60,4940,5051,4376,7281,60326,4362,7173,,,,1495,1337,5114,748,7.48
+invoke-r2+retry,mailslurp_ai,60,4940,5051,4376,7281,30450,4376,7281,,,,1518,1353,5114,759,7.59
+pipeline-r3,mailslurp_ai,60,,,,,,,,8303,39348,318674,,,,,

@@ -1,0 +1,13 @@
+{
+  "messageId": "<messageId>",
+  "webhookId": "<webhookId>",
+  "eventName": "NEW_AI_TRANSFORM_RESULT",
+  "webhookName": "benchmark invoice results",
+  "aiTransformResultId": "<aiTransformResultId>",
+  "userId": "<userId>",
+  "aiTransformId": "<aiTransformId>",
+  "aiTransformMappingId": "<aiTransformMappingId>",
+  "entityId": "<entityId>",
+  "entityType": "INBOX",
+  "result": "{\"tax\":236.0,\"total\":1416.0,\"currency\":\"GBP\",\"due_date\":\"2026-04-13\",\"subtotal\":1180.0,\"vendor_name\":\"Larchmont Print Co.\",\"invoice_date\":\"2026-03-14\",\"invoice_number\":\"LPC-20418\",\"purchase_order\":\"PO-7731\"}"
+}

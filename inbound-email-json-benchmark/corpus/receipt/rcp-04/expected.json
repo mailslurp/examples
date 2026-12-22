@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Fernhill Hardware",
+  "receipt_number": "88213-04",
+  "transaction_date": "2026-03-21",
+  "currency": "GBP",
+  "total": 18.99,
+  "tax": 3.17,
+  "payment_method": "gift_card",
+  "card_last4": null
+}

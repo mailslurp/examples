@@ -1,0 +1,60 @@
+X-Benchmark-ID: ops-03
+From: Ruth Adeyemi <store12@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Store 12 daily 17/03/2026
+Message-ID: <ops-03@corpus.northwind-supply.example>
+Date: Wed, 25 Mar 2026 09:52:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ops03-Part_1"
+
+----_NmP-ops03-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Harbour Street Store #12 - daily report 17/03/2026
+
+Online orders	Value
+Dispatched	312
+Awaiting pick	41
+On time	92.0%
+Team on shift	11
+Till/POS downtime	0.5 hours
+
+Incidents: 2 (customer slip near entrance, no =
+injury; damaged pallet in receiving).
+
+Biggest problem today was the POS =
+outage at lunch, which also held up click and collect.
+Ruth
+----_NmP-ops03-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:680px;padding:20px"><=
+p><b>Harbour Street Store #12 - daily report 17/03/2026</b></p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Online orders</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Value</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Dispatched</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">312</t=
+d></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Awaiting pick</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">41</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">On =
+time</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">92.0%</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Team on shift</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">11</td=
+></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Till/POS downtime</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">0.5 hours</td></tr></table>
+<p>Incidents: 2 (customer slip near entrance, no injury; damaged pallet in =
+receiving).</p>
+<p>Biggest problem today was the POS outage at lunch, which=
+ also held up click and collect.</p><p>Ruth</p></div></body></html>
+----_NmP-ops03-Part_1--

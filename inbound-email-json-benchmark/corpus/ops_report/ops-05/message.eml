@@ -1,0 +1,76 @@
+X-Benchmark-ID: ops-05
+From: Kingsway Ops <kingsway-ops@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Kingsway daily 2026-03-18
+Message-ID: <ops-05@corpus.northwind-supply.example>
+Date: Fri, 27 Mar 2026 09:54:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ops05-Part_1"
+
+----_NmP-ops05-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Kingsway Micro-fulfilment - daily summary 2026-03-18
+
+Metric	Today	Month to date	Year to date
+Orders shipped	642	11,204	37,880
+Pending at close	17	-	-
+On-time %	99.1	98.7	98.4
+Incidents	0	1	3
+Staff	8	-	-
+Downtime (min)	12	64	210
+
+Stockouts on 3 fast-moving SKUs =
+slowed picking this afternoon; replenishment arrives tomorrow.
+----_NmP-ops05-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:680px;padding:20px"><=
+p><b>Kingsway Micro-fulfilment</b> - daily summary 2026-03-18</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Metric</th><th style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Today<=
+/th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">Month to date</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Year to date</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Orders shipped</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">642</t=
+d><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">11,204</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">37,880</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Pending=
+ at close</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">17</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">-</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">-</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">On-time=
+ %</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">99.1</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">98.7</td><td style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right">98.4</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Inciden=
+ts</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">0</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">1</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">3</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Staff</=
+td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">8</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">-</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">-</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Downtim=
+e (min)</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">12</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">64</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">210</td></tr></table>
+<p>Stockouts on 3 fast-moving SKUs slowed picking this afternoon; =
+replenishment arrives tomorrow.=
+</p></div></body></html>
+----_NmP-ops05-Part_1--

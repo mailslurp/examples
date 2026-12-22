@@ -1,0 +1,91 @@
+X-Benchmark-ID: inv-07
+From: Maison Verdier <compta@maisonverdier.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Facture F-2026-118
+Message-ID: <inv-07@corpus.northwind-supply.example>
+Date: Sat, 07 Mar 2026 09:06:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-inv07-Part_1"
+
+----_NmP-inv07-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-inv07-Part_2"
+
+----_NmP-inv07-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Bonjour,
+
+Veuillez trouver ci-joint notre facture F-2026-118 pour le buffet=
+ du 12 mars.
+
+Cordialement,
+Claire Verdier
+Maison Verdier Traiteur
+----_NmP-inv07-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px;max-width:620px"><=
+p style=3D"margin:0 0 12px">Bonjour,</p><p style=3D"margin:0 0 =
+12px">Veuillez trouver ci-joint notre facture F-2026-118 pour le buffet du =
+12 mars.</p><p style=3D"margin:0 0 12px">Cordialement,<br>Claire =
+Verdier<br>Maison Verdier Traiteur</p></div></body></html>
+----_NmP-inv07-Part_2--
+
+----_NmP-inv07-Part_1
+Content-Type: application/pdf; name=Facture_F-2026-118.pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=Facture_F-2026-118.pdf
+
+JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRp
+YUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBS
+Ci9Vc2VyVW5pdCAxCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9J
+bWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YxIDkgMCBSCj4+Ci9D
+b2xvclNwYWNlIDw8Cj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggMTA5NgovRmlsdGVy
+IC9GbGF0ZURlY29kZQo+PgpzdHJlYW0KeJzNWMuO4zYQvPsr+AOjkP0iCQx82M0DyCFAMr4FOUxk
+GQiwu0CyQPL7qabs8dgjJbZ3MRoLkGyZUld3F5vFTiHiuEs4FUldqaH/uPrm2+HvP/rhlx/ehf7z
+KnYqKWWTHLUUYuUQO1aqz+8a7sXDgP1fGj73n1Z/rtKUjXeb/f0UNIacS1fNwgbGv6eQStjsVr/e
+y9aS1cy2s4HiOpQY7tXW/sS9aaZ1IP8mVv2Xj0jRh8g4NFN7XPBnGxx/C5sfV99tVj+/cJHs7BMu
+vXe5j5Y6oTL6mEIdXeRC0bHdJQVgNaVoDpjdG907k5qbyQYczZfMuIkHqKfIxpUjDgRA+nVg97zu
+Q4PAnfh9GVJNXSQ5Q6osVUlUBTYLJ7fHzIJ8O4bsnvB4EKcbrErsjM6NiufbkykIAgLjRoXTAcII
+YDT/nwmOZ3nL4dJ7lyVYkN2UZZbJT16sg/iV4Zl6OBdF7WGP8UhLOsRd2HqfVTZkuT6VVvIE1WWw
+XaO6BwCzsuQME4OBT8pgNeqH9bn6L0nKN5jNeYK3IAlIkxMmF6qBv92v7hhtJfkVs8Rx6A0WzV5y
+9itPSObZJNn+pQn8F68LrXwMv8crTUgtneR6auaYN6MtgujT2r8lHOUGH6zolA+YOF6hr0ZcMc3k
+9KXHDCTOtANixnmP/BbEeSrqfTWvvh73MtRWlfl2/Hkq4sBvDb98GX6djDiNy6kvMzj74rq1bfPj
++jxorJ0UOzV1ZA4JgzGKA3hOXo3JQ8kQB/Ua+dfwovRVPv2gylWpMVWLuUjLsN86yhJXHdTq3u4r
+19EFqrKl6ckyuBqqlpEsnzb1RT15baysIHLNM4AVIIe67MJM0mFhmQMY9+qKBtWxVNMwLtEo3kVl
+WexVO8ywOTZsPftgQVvE3gBc8Fbr5MpPWHzxGQMMCSteflA8H13ONlFLo9ptglY4kouBJnTdxzaC
+l+W5CXhOMw465MVZXrPNwXMJ1LsmoViWBeoLRs2zcSw44puBGjTXCZRQkI2wd03ZGaowt6W08Tq7
+KNMmylCrwV+Fku5tWZ2PNQPstRl/znZrr87dtKfEDDhMrgJKlDdBiZuhuuDB/vDjChu/9u3Dc/Tv
+H4D+oGt01Dkw2pX4/KYrnsKVkloxvANwSnh4/5M/G/5ZPSyQOuvA+qA61ds4ti52bZXqJ9aoS2JO
+nWBHPW2jtQJcIL8VikiKHSFTKBKTIXnez3Btj7G3iO7GwkkTbcOgiAZqz/LRiIydJRiP+tixpqe+
+SOz0SJJywpGnLp6KXNsFcMXEOc+b4zHsjK1V742j/43QK3QGpTDmfj7ksTyFhoYCqY/FA/szHUUe
+ZFHyVqcvO77fP/4zxNaPwxmyanfSJYSitaZodd9UHLzfkbzFk9uW4rAb9Dd6GnD1Lt/jXpT5Rjo+
+ybedjU/07Qkfrbn4GyiPfRW8kYbHJvL6wTcrntbTbcq/7cHBNgplbmRzdHJlYW0KZW5kb2JqCjEx
+IDAgb2JqCihQREZLaXQpCmVuZG9iagoxMiAwIG9iagooUERGS2l0KQplbmRvYmoKMTMgMCBvYmoK
+KEQ6MjAyNjAzMDEwMDAwMDBaKQplbmRvYmoKMTQgMCBvYmoKKEZBQ1RVUkUgTWFpc29uIFZlcmRp
+ZXIgVHJhaXRldXIpCmVuZG9iagoxNSAwIG9iagooTWFpc29uIFZlcmRpZXIgVHJhaXRldXIpCmVu
+ZG9iagoxNiAwIG9iagooRDoyMDI2MDMwMTAwMDAwMFopCmVuZG9iagoxMCAwIG9iago8PAovUHJv
+ZHVjZXIgMTEgMCBSCi9DcmVhdG9yIDEyIDAgUgovQ3JlYXRpb25EYXRlIDEzIDAgUgovVGl0bGUg
+MTQgMCBSCi9BdXRob3IgMTUgMCBSCi9Nb2REYXRlIDE2IDAgUgo+PgplbmRvYmoKOSAwIG9iago8
+PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hlbHZldGljYQovU3VidHlwZSAvVHlwZTEKL0VuY29k
+aW5nIC9XaW5BbnNpRW5jb2RpbmcKPj4KZW5kb2JqCjggMCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jh
+c2VGb250IC9IZWx2ZXRpY2EtQm9sZAovU3VidHlwZSAvVHlwZTEKL0VuY29kaW5nIC9XaW5BbnNp
+RW5jb2RpbmcKPj4KZW5kb2JqCjQgMCBvYmoKPDwKPj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUg
+L0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1lcyAyIDAgUgo+PgplbmRvYmoKMSAwIG9iago8PAov
+VHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWzcgMCBSXQo+PgplbmRvYmoKMiAwIG9iago8PAov
+RGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+CmVuZG9iagp4cmVmCjAgMTcKMDAwMDAwMDAwMCA2
+NTUzNSBmIAowMDAwMDAyMDQwIDAwMDAwIG4gCjAwMDAwMDIwOTcgMDAwMDAgbiAKMDAwMDAwMTk3
+OCAwMDAwMCBuIAowMDAwMDAxOTU3IDAwMDAwIG4gCjAwMDAwMDAyNTQgMDAwMDAgbiAKMDAwMDAw
+MDEzNyAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDE4NTUgMDAwMDAgbiAKMDAw
+MDAwMTc1OCAwMDAwMCBuIAowMDAwMDAxNjM3IDAwMDAwIG4gCjAwMDAwMDE0MjMgMDAwMDAgbiAK
+MDAwMDAwMTQ0OCAwMDAwMCBuIAowMDAwMDAxNDczIDAwMDAwIG4gCjAwMDAwMDE1MDkgMDAwMDAg
+biAKMDAwMDAwMTU1OSAwMDAwMCBuIAowMDAwMDAxNjAxIDAwMDAwIG4gCnRyYWlsZXIKPDwKL1Np
+emUgMTcKL1Jvb3QgMyAwIFIKL0luZm8gMTAgMCBSCi9JRCBbPDJhYWViMjY2NGRmZGJjYmEzYzAx
+YzRmNjJlNWM2NTJlPiA8MmFhZWIyNjY0ZGZkYmNiYTNjMDFjNGY2MmU1YzY1MmU+XQo+PgpzdGFy
+dHhyZWYKMjE0NAolJUVPRgo=
+----_NmP-inv07-Part_1--

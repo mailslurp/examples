@@ -1,0 +1,73 @@
+X-Benchmark-ID: ops-01
+From: Graham Fisher <graham.fisher@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Weekly ops summary - Riverside DC - w/e 14 Mar 2026
+Message-ID: <ops-01@corpus.northwind-supply.example>
+Date: Mon, 23 Mar 2026 09:50:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ops01-Part_1"
+
+----_NmP-ops01-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi all, here is the weekly summary for Riverside DC, week ending 14 March =
+2026.
+
+Metric	This week	Last week
+Orders shipped	4,812	4,550
+Orders pending at close	233	190
+On-time dispatch	96.4%	97.1%
+Incidents	1	0
+Staff	42	40
+Downtime	1 h 15 min	20 min
+
+Main issue: conveyor 3 jammed twice=
+ on Tuesday. Maintenance replaced the drive belt.
+Thanks,
+Graham Fisher
+Site Manager
+----_NmP-ops01-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:680px;padding:20px"><=
+p>Hi all, here is the weekly summary for Riverside DC, week ending 14 March=
+ 2026.</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Metric</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">This week</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Last week</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Orders shipped</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">4,=
+812</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">4,550</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Orders pending at close</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">233</t=
+d><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">190</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">On-time dispatch</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">96.=
+4%</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">97.1%</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Incidents</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">1</td>=
+<td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">0<=
+/td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Staff</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">42</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">40</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Downtim=
+e</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">1 h 15 min</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">20 min</td></tr></table>
+<p>Main issue: conveyor 3 jammed twice on Tuesday. Maintenance replaced the=
+ drive belt.</p><p>Thanks,<br>Graham Fisher<br>Site =
+Manager</p></div></body></html>
+----_NmP-ops01-Part_1--

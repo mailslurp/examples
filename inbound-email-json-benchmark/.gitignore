@@ -1,0 +1,10 @@
+node_modules/
+.env
+# Raw CSV exports carry inbox, email and mapping IDs; a sanitized sample is committed instead.
+results/*/export-*.csv
+!results/*/export-*.sample.csv
+# Runtime output of the webhook receivers and their test setup.
+webhook/*/results.jsonl
+webhook/.e2e-setup.json
+results/ci-*/
+inbound-email-json-corpus.zip

@@ -1,0 +1,24 @@
+{
+  "receiver": "node",
+  "seconds": 9.1,
+  "events": [
+    "NEW_EMAIL",
+    "NEW_AI_TRANSFORM_RESULT"
+  ],
+  "checks": [
+    {
+      "id": "inv-01",
+      "event": "NEW_EMAIL",
+      "invoice_number": "LPC-20418",
+      "total": 1416,
+      "matches": true
+    },
+    {
+      "id": "inv-04",
+      "event": "NEW_AI_TRANSFORM_RESULT",
+      "invoice_number": "HCR-3317",
+      "total": 1250,
+      "matches": true
+    }
+  ]
+}

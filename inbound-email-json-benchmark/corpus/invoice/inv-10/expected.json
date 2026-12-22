@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Granite Peak Electrical",
+  "invoice_number": "GPE-1206",
+  "invoice_date": "2026-03-25",
+  "due_date": "2026-04-24",
+  "currency": "USD",
+  "subtotal": 1960,
+  "tax": 59.45,
+  "total": 2019.45,
+  "purchase_order": "3391-B"
+}

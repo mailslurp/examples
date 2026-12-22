@@ -1,0 +1,57 @@
+X-Benchmark-ID: rcp-02
+From: Lumo Rides <receipts@lumorides.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your Thursday evening trip with Lumo
+Message-ID: <rcp-02@corpus.northwind-supply.example>
+Date: Thu, 12 Mar 2026 09:11:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp02-Part_1"
+
+----_NmP-rcp02-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Thanks for riding, Priya
+Thursday, 12 March 2026 =C2=B7 Shoreditch to =
+King's Cross
+
+Base fare	=C2=A33.10
+Distance (6.1 mi)	=C2=A314.20
+Time (24 min)	=C2=A36.35
+Booking fee	=C2=A32.50
+Tip	=C2=A34.00
+Total	=C2=A330.15
+
+Paid with Apple Pay (Mastercard ending 8841)
+
+Trip ID 7F3K-29QX =C2=B7 Lumo Rides Ltd
+----_NmP-rcp02-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:520px;margin:0 =
+auto;padding:28px">
+<p style=3D"font-size:22px;font-weight:bold;margin:0 0 =
+4px">Thanks for riding, Priya</p><p style=3D"color:#57606a;margin:0 0 =
+24px">Thursday, 12 March 2026 &middot; Shoreditch to King's Cross</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%;max-width:42=
+0px"><tr><td style=3D"padding:4px 0;color:#57606a">Base fare</td><td =
+style=3D"padding:4px 0;text-align:right;">=C2=A33.10</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Distance (6.1 mi)</td><td =
+style=3D"padding:4px 0;text-align:right;">=C2=A314.20</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Time (24 min)</td><td =
+style=3D"padding:4px 0;text-align:right;">=C2=A36.35</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Booking fee</td><td =
+style=3D"padding:4px 0;text-align:right;">=C2=A32.50</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Tip</td><td style=3D"padding:4px =
+0;text-align:right;">=C2=A34.00</td></tr><tr><td style=3D"padding:4px =
+0;font-weight:bold">Total</td><td style=3D"padding:4px =
+0;text-align:right;font-weight:bold">=C2=A330.15</td></tr></table>
+<p style=3D"margin:20px 0 0;color:#57606a">Paid with Apple Pay (Mastercard =
+ending 8841)</p>
+<p style=3D"margin:4px 0 0;color:#57606a;font-size:12px">T=
+rip ID 7F3K-29QX &middot; Lumo Rides Ltd</p></div></body></html>
+----_NmP-rcp02-Part_1--

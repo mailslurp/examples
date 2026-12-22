@@ -1,0 +1,41 @@
+X-Benchmark-ID: ord-03
+From: "Moss & Stone Ceramics" <hello@mossandstone.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Order #1042 confirmed
+Message-ID: <ord-03@corpus.northwind-supply.example>
+Date: Sun, 15 Mar 2026 09:42:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ord03-Part_1"
+
+----_NmP-ord03-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Thanks for your order, Sam!
+
+Order #1042 =C2=B7 Placed on Mar 11, 2026
+
+3 items =C2=B7 ships from Montreal in 2-3 business days
+
+Subtotal $88.00
+Shipping $8.00
+Total $96.00 CAD
+
+Moss & Stone Ceramics, handmade in =
+Quebec
+----_NmP-ord03-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:600px;margin:0 =
+auto;padding:28px;border-top:4px solid #6b7280"><p style=3D"font-size:24px;=
+font-weight:bold;margin:0 0 8px">Thanks for your order, Sam!</p>
+<p style=3D"color:#57606a">Order #1042 &middot; Placed on Mar 11, 2026</p>
+<p>3 items &middot; ships from Montreal in 2-3 business days</p>
+<p>Subtotal $88.00<br>Shipping $8.00<br><b>Total $96.00 CAD</b></p>
+<p style=3D"color:#57606a;font-size:12px">Moss &amp; Stone Ceramics, =
+handmade in Quebec</p></div></body></html>
+----_NmP-ord03-Part_1--

@@ -1,0 +1,22 @@
+{
+  "run": "raw-check",
+  "method": "mailslurp_ai",
+  "endpoint": "POST /ai/transformer/invoke (entityType EMAIL, contentSelector RAW)",
+  "models": [
+    {
+      "model": "BALANCED_V1",
+      "tokenMultiplier": 0.5,
+      "pricingVersion": "ai-tokens-v1"
+    },
+    {
+      "model": "FLASH_LATEST",
+      "tokenMultiplier": 0.5,
+      "pricingVersion": "ai-tokens-v1"
+    }
+  ],
+  "emails": 3,
+  "errors": 0,
+  "concurrency": 3,
+  "startedAt": "2026-12-21T23:48:08.703Z",
+  "finishedAt": "2026-12-21T23:48:29.162Z"
+}

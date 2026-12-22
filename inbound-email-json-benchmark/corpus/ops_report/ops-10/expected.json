@@ -1,0 +1,11 @@
+{
+  "site_name": "Hillcrest DC",
+  "report_date": "2026-03-24",
+  "orders_shipped": 2876,
+  "orders_pending": 140,
+  "on_time_rate_percent": 95,
+  "incidents": 0,
+  "staff_on_shift": 37,
+  "downtime_minutes": 0,
+  "top_issue_category": "none"
+}

@@ -1,0 +1,93 @@
+X-Benchmark-ID: inv-10
+From: Rick Alvarez <rick@granitepeakelectric.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Invoice GPE-1206 - 18 Elm St
+Message-ID: <inv-10@corpus.northwind-supply.example>
+Date: Tue, 10 Mar 2026 09:09:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-inv10-Part_1"
+
+----_NmP-inv10-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-inv10-Part_2"
+
+----_NmP-inv10-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hello Dana,
+
+Attached is invoice GPE-1206 for the panel upgrade at 18 Elm =
+St.
+
+Friendly reminder that invoice GPE-1180 ($640.00) from February is =
+still unpaid.
+
+Thanks,
+Rick Alvarez
+Granite Peak Electrical
+----_NmP-inv10-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px;max-width:620px"><=
+p style=3D"margin:0 0 12px">Hello Dana,</p><p style=3D"margin:0 0 =
+12px">Attached is invoice GPE-1206 for the panel upgrade at 18 Elm St.=
+</p><p style=3D"margin:0 0 12px">Friendly reminder that invoice GPE-1180 =
+($640.00) from February is still unpaid.</p><p style=3D"margin:0 0 =
+12px">Thanks,<br>Rick Alvarez<br>Granite Peak Electrical</p></div></body></=
+html>
+----_NmP-inv10-Part_2--
+
+----_NmP-inv10-Part_1
+Content-Type: application/pdf; name=GPE-1206.pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=GPE-1206.pdf
+
+JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRp
+YUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBS
+Ci9Vc2VyVW5pdCAxCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9J
+bWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YxIDkgMCBSCj4+Ci9D
+b2xvclNwYWNlIDw8Cj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggOTQ2Ci9GaWx0ZXIg
+L0ZsYXRlRGVjb2RlCj4+CnN0cmVhbQp4nM1Y227bRhB911fsD4TdnZ3LLmD4IZcW6EOB1nor+lKK
+BAo0AZIA6e/3zFKpJZkMJKYwLcO2tCJ3zsycPTPDFCJ+XiX8KZy6UkP/fvfD2+HLX/3w20+vQ/95
+FzuNuVISLUrGEmuIHV0sFaxFi1IKZaHKKZlK+Nx/2H3cpTkbr/fH9RQkBrPSVdWwh/EfKaQS9uPu
+9zs2I006aDVWoSjxPuQY7lSw+idFFu3xPhvjuqoZq/19iH+E/c+7d/vdr088Ib14hWvXrndFU8dU
+JldSqJMnWXLKlCN8SAb0Rkb34ZU7YxWLpCPA8xn468xJ6iLxhTnGfubBQdjcEC68ox4ByzwidSXH
+nPGbVthj8IEuzfUt+qKDZc8TC+cpUzTADAw173Mu38xOvAi6hWvXrssOGxYLL7Kt8iA6BYtHfMos
+m+L1cMf4yCY6SW9FcpFQnIvx9iRqsRmO8gDSOCvZWcm4yGBmUPaDZ86oOLHp6wUVH/MK62ZzlOV2
+0hPhjPv+YhAXP/fqdpzKKyypPiUrqFiO0nGAZxCPdjKuOzF0Iwjcs5RDhHby1PSoauN0iijS7VGl
+rlo9N/UYWhP4S4dJgrKu8EGLzPmAnLky37gh14rzx+ebPuYHkaYxex0ZG15ah9hmo45YrMdrc9EF
+Qm5I+fvwylyEkbhxDR+SdBVKd7bpI2J/1ZzowOd8BukpKfwVF8VPwxPFq/n8BXGrXGOqGq0w+GXk
+S8qnrQA1uRv/Z/ncQIw1LRwCyCCaEIiyxSaLox/tDQsHqAjdswXA6EAYTcfIxYUuCRQob1uXM2DW
+Rbg0IzLPnv2ENisuQeSkh1Y+BuOtOwaps7W9R3X1EkdQE5S9JlQRZxNNe6u70roJwScDJ7wq0fTf
+29KNg5+Vu1ppwTWvatvSlwDLygI8YkitTH3wxtxAFPUbMBP1iCVjSHkJYINYnSPyYVKD1oe6dkFu
+MfVZnnh9wmbwGRpI06x4H6jNjZi78qR5/r03uH7FxuxGd1F1wd+LGe35uU3gNi+AA2lKm2pfAGHS
+SqDe8+C+9zthae/+PsX+5gHYv7Y2MrU6MNmVeLroTU+5fCDy8OYXvzf8s3t4/rQlbfOAyNzDCMw8
+4jBRDvjJI5MbhGR286OQVHREL4EXaHSRGoDOOhsJ99/7tzZKJ8NkiJwObfrwQazoot7Um3vyY5mY
+RYKwCRg0QH+3lSMm6UxEAtzvsqT/npLETo5BQ49T2ry6ij5cS0eud0v7IxQEBvlTo7mA/AuXLWDn
+CmVuZHN0cmVhbQplbmRvYmoKMTEgMCBvYmoKKFBERktpdCkKZW5kb2JqCjEyIDAgb2JqCihQREZL
+aXQpCmVuZG9iagoxMyAwIG9iagooRDoyMDI2MDMwMTAwMDAwMFopCmVuZG9iagoxNCAwIG9iagoo
+SU5WT0lDRSBHcmFuaXRlIFBlYWsgRWxlY3RyaWNhbCkKZW5kb2JqCjE1IDAgb2JqCihHcmFuaXRl
+IFBlYWsgRWxlY3RyaWNhbCkKZW5kb2JqCjE2IDAgb2JqCihEOjIwMjYwMzAxMDAwMDAwWikKZW5k
+b2JqCjEwIDAgb2JqCjw8Ci9Qcm9kdWNlciAxMSAwIFIKL0NyZWF0b3IgMTIgMCBSCi9DcmVhdGlv
+bkRhdGUgMTMgMCBSCi9UaXRsZSAxNCAwIFIKL0F1dGhvciAxNSAwIFIKL01vZERhdGUgMTYgMCBS
+Cj4+CmVuZG9iago5IDAgb2JqCjw8Ci9UeXBlIC9Gb250Ci9CYXNlRm9udCAvSGVsdmV0aWNhCi9T
+dWJ0eXBlIC9UeXBlMQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKOCAwIG9i
+ago8PAovVHlwZSAvRm9udAovQmFzZUZvbnQgL0hlbHZldGljYS1Cb2xkCi9TdWJ0eXBlIC9UeXBl
+MQovRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZwo+PgplbmRvYmoKNCAwIG9iago8PAo+PgplbmRv
+YmoKMyAwIG9iago8PAovVHlwZSAvQ2F0YWxvZwovUGFnZXMgMSAwIFIKL05hbWVzIDIgMCBSCj4+
+CmVuZG9iagoxIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovQ291bnQgMQovS2lkcyBbNyAwIFJdCj4+
+CmVuZG9iagoyIDAgb2JqCjw8Ci9EZXN0cyA8PAogIC9OYW1lcyBbCl0KPj4KPj4KZW5kb2JqCnhy
+ZWYKMCAxNwowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDE4ODkgMDAwMDAgbiAKMDAwMDAwMTk0
+NiAwMDAwMCBuIAowMDAwMDAxODI3IDAwMDAwIG4gCjAwMDAwMDE4MDYgMDAwMDAgbiAKMDAwMDAw
+MDI1NCAwMDAwMCBuIAowMDAwMDAwMTM3IDAwMDAwIG4gCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAw
+MDAwMTcwNCAwMDAwMCBuIAowMDAwMDAxNjA3IDAwMDAwIG4gCjAwMDAwMDE0ODYgMDAwMDAgbiAK
+MDAwMDAwMTI3MiAwMDAwMCBuIAowMDAwMDAxMjk3IDAwMDAwIG4gCjAwMDAwMDEzMjIgMDAwMDAg
+biAKMDAwMDAwMTM1OCAwMDAwMCBuIAowMDAwMDAxNDA4IDAwMDAwIG4gCjAwMDAwMDE0NTAgMDAw
+MDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxNwovUm9vdCAzIDAgUgovSW5mbyAxMCAwIFIKL0lEIFs8
+NzBmNTRjNzZmZGY0MTYwNmU3MjdhMjFjZDk3NTg4NjA+IDw3MGY1NGM3NmZkZjQxNjA2ZTcyN2Ey
+MWNkOTc1ODg2MD5dCj4+CnN0YXJ0eHJlZgoxOTkzCiUlRU9GCg==
+----_NmP-inv10-Part_1--

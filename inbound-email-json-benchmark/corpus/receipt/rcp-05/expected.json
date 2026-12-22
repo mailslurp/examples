@@ -1,0 +1,10 @@
+{
+  "merchant_name": "Bayview Parking",
+  "receipt_number": "55120934",
+  "transaction_date": "2026-03-14",
+  "currency": "CAD",
+  "total": 14,
+  "tax": 1.61,
+  "payment_method": "google_pay",
+  "card_last4": "6620"
+}

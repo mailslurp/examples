@@ -1,0 +1,42 @@
+X-Benchmark-ID: shp-10
+From: Driftwood Home Goods <orders@driftwoodhome.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Delivered: order #CD-2299
+Message-ID: <shp-10@corpus.northwind-supply.example>
+Date: Mon, 02 Mar 2026 09:29:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp10-Part_1"
+
+----_NmP-shp10-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Delivered!
+
+Your order #CD-2299 was delivered on March 26, 2026 by =
+Coastline Delivery (tracking CLD 6610 2284). Our driver left it by the side=
+ gate and took a photo.
+
+Delivered to: 3870 Ray Street, San Diego, CA 92104
+
+Need to return something? Start a return by April 25, 2026.
+Driftwood Home Goods
+----_NmP-shp10-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:5px solid #0e7490"><p style=3D"font-size:20px;=
+font-weight:bold">Delivered!</p>
+<p>Your order #CD-2299 was delivered on =
+March 26, 2026 by Coastline Delivery (tracking CLD 6610 2284). Our driver =
+left it by the side gate and took a photo.</p>
+<p>Delivered to: 3870 Ray =
+Street, San Diego, CA 92104</p>
+<p>Need to return something? Start a return=
+ by April 25, 2026.</p><p style=3D"color:#57606a;font-size:12px">Driftwood =
+Home Goods</p></div></body></html>
+----_NmP-shp10-Part_1--

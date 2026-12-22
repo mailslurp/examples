@@ -1,0 +1,71 @@
+X-Benchmark-ID: ops-10
+From: Hillcrest DC <hillcrest@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Hillcrest daily ops 2026-03-24
+Message-ID: <ops-10@corpus.northwind-supply.example>
+Date: Wed, 04 Mar 2026 09:59:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-ops10-Part_1"
+
+----_NmP-ops10-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-ops10-Part_2"
+
+----_NmP-ops10-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Hillcrest DC - daily ops, 24 March 2026
+
+Metric	Today
+Orders shipped	2,876
+Pending	140
+On-time	95.0%
+Incidents	0
+Staff	37
+Downtime	0 min
+
+No significant issues today. Hourly throughput is attached.
+----_NmP-ops10-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:680px;padding:20px"><=
+p><b>Hillcrest DC - daily ops, 24 March 2026</b></p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:collaps=
+e;margin:12px 0"><tr><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Metric</th><th style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">Today<=
+/th></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Orders shipped</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">2,876</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Pending=
+</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">140</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">On-time</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">95.=
+0%</td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Incidents</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">0</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Staff</=
+td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">37</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Downtime</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">0 =
+min</td></tr></table>
+<p>No significant issues today. Hourly throughput is =
+attached.</p></div></body></html>
+----_NmP-ops10-Part_2--
+
+----_NmP-ops10-Part_1
+Content-Type: text/csv; name=hillcrest_hourly_2026-03-24.csv
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=hillcrest_hourly_2026-03-24.csv
+
+aG91cixvcmRlcnNfc2hpcHBlZCxwaWNrX3JhdGVfcGVyX2hvdXIKMDY6MDAsMTQ4LDIwNwowNzow
+MCwyMDEsMjgxCjA4OjAwLDIyNiwzMTYKMDk6MDAsMjQwLDMzNgoxMDowMCwyNTEsMzUxCjExOjAw
+LDIzMywzMjYKMTI6MDAsMTk4LDI3NwoxMzowMCwyMTAsMjk0CjE0OjAwLDIzNiwzMzAKMTU6MDAs
+MjQ0LDM0MgoxNjowMCwyMjksMzIxCjE3OjAwLDE5OCwyNzcKMTg6MDAsMjYyLDM2Nwo=
+----_NmP-ops10-Part_1--

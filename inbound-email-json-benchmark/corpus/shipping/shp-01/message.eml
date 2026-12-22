@@ -1,0 +1,49 @@
+X-Benchmark-ID: shp-01
+From: Fernwood Outdoor <orders@fernwoodoutdoor.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Shipped: order #FW-20931
+Message-ID: <shp-01@corpus.northwind-supply.example>
+Date: Sat, 21 Mar 2026 09:20:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp01-Part_1"
+
+----_NmP-shp01-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Your Fernwood Outdoor order is on its way
+
+Good news, Alex! Order #FW-20931 left our warehouse on Mar 10, 2026.
+
+Carrier	Tracking number	Estimated delivery
+Swiftline Couriers	SWL4418902771	Friday, March 13, 2026
+
+Shipping to: Alex Rivera, 2218 NE Alberta St, Portland, OR 97211
+Fernwood Outdoor, Bend, Oregon
+----_NmP-shp01-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:5px solid #2d5a27"><p style=3D"font-size:20px;=
+font-weight:bold">Your Fernwood Outdoor order is on its way</p>
+<p>Good news, Alex! Order <b>#FW-20931</b> left our warehouse on Mar 10, =
+2026.</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Carrier</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Tracking number</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Estimated delivery</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Swiftline Couriers</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">SWL4418=
+902771</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Friday, March 13, 2026</td></tr></table>
+<p>Shipping to: Alex Rivera, 2218 NE Alberta St, Portland, OR 97211</p><p =
+style=3D"color:#57606a;font-size:12px">Fernwood Outdoor, Bend, =
+Oregon</p></div></body></html>
+----_NmP-shp01-Part_1--

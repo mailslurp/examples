@@ -1,0 +1,680 @@
+[
+  {
+    "id": "inv-01",
+    "type": "invoice",
+    "subject": "Invoice LPC-20418 - spring catalogue",
+    "from": "Larchmont Print Co. Accounts <accounts@larchmontprint.example>",
+    "attachments": [
+      {
+        "filename": "LPC-20418.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2703
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Body summarises the invoice; full detail in the PDF."
+  },
+  {
+    "id": "inv-02",
+    "type": "invoice",
+    "subject": "Rechnung RE-2026-0311",
+    "from": "Kestrel Freight Buchhaltung <rechnung@kestrelfreight.example>",
+    "attachments": [
+      {
+        "filename": "Rechnung_RE-2026-0311.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2655
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "German invoice: dotted dates, comma decimals, a customer number that is not a PO."
+  },
+  {
+    "id": "inv-03",
+    "type": "invoice",
+    "subject": "Tax invoice attached",
+    "from": "Bluegum Facilities <no-reply@bluegumfacilities.example>",
+    "attachments": [
+      {
+        "filename": "TaxInvoice.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2562
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Attachment-only: the subject and body contain no invoice data at all."
+  },
+  {
+    "id": "inv-04",
+    "type": "invoice",
+    "subject": "Harborline invoice HCR-3317",
+    "from": "Sam Ortega <sam@harborlinecoffee.example>",
+    "attachments": [
+      {
+        "filename": "Harborline-HCR-3317.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2663
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Two totals: the invoice total and a larger account balance that includes an earlier invoice."
+  },
+  {
+    "id": "inv-05",
+    "type": "invoice",
+    "subject": "Your Tidewater Software invoice INV-000482",
+    "from": "Tidewater Software <billing@tidewatersoftware.example>",
+    "attachments": [
+      {
+        "filename": "Invoice-INV-000482.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2312
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "SaaS invoice with only an amount due and payment terms; no tax, no subtotal, no explicit due date."
+  },
+  {
+    "id": "inv-06",
+    "type": "invoice",
+    "subject": "Invoice PCS-1172 from Pohutukawa Cleaning",
+    "from": "Aroha Ngata <aroha@pohutukawacleaning.example>",
+    "attachments": [
+      {
+        "filename": "PCS-1172.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2556
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "New Zealand GST-inclusive invoice with a GST number and bank account in the footer."
+  },
+  {
+    "id": "inv-07",
+    "type": "invoice",
+    "subject": "Facture F-2026-118",
+    "from": "Maison Verdier <compta@maisonverdier.example>",
+    "attachments": [
+      {
+        "filename": "Facture_F-2026-118.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2639
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "French invoice: HT/TVA/TTC labels, space-grouped amounts, a bon de commande reference."
+  },
+  {
+    "id": "inv-08",
+    "type": "invoice",
+    "subject": "Invoice OLS-58820",
+    "from": "Ostara Linen Supply <ar@ostaralinen.example>",
+    "attachments": [
+      {
+        "filename": "OLS-58820.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2500
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Canadian invoice with GST and PST on separate lines that must be added together."
+  },
+  {
+    "id": "inv-09",
+    "type": "invoice",
+    "subject": "Invoice for March",
+    "from": "Kumo Office Supplies <billing@kumo-office.example>",
+    "attachments": [
+      {
+        "filename": "KOS-77120.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2430
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Japanese yen invoice with no decimal places and year/month/day dates."
+  },
+  {
+    "id": "inv-10",
+    "type": "invoice",
+    "subject": "Invoice GPE-1206 - 18 Elm St",
+    "from": "Rick Alvarez <rick@granitepeakelectric.example>",
+    "attachments": [
+      {
+        "filename": "GPE-1206.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2488
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "The body mentions an older unpaid invoice and its amount; the attached invoice is a different one."
+  },
+  {
+    "id": "rcp-01",
+    "type": "receipt",
+    "subject": "Your receipt from Copperleaf Coffee",
+    "from": "Copperleaf Coffee <receipts@copperleafcoffee.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Cafe receipt with a tip; the total paid is higher than the subtotal plus tax."
+  },
+  {
+    "id": "rcp-02",
+    "type": "receipt",
+    "subject": "Your Thursday evening trip with Lumo",
+    "from": "Lumo Rides <receipts@lumorides.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Ride receipt: fare components, booking fee and tip, paid with Apple Pay backed by a Mastercard."
+  },
+  {
+    "id": "rcp-03",
+    "type": "receipt",
+    "subject": "Your receipt from Inkwell Notes #2051-7763",
+    "from": "Inkwell Notes <receipts@inkwellnotes.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Subscription receipt with a billing period, so two other dates sit next to the payment date."
+  },
+  {
+    "id": "rcp-04",
+    "type": "receipt",
+    "subject": "Your Fernhill Hardware e-receipt",
+    "from": "Fernhill Hardware <till@fernhillhardware.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "UK hardware shop: VAT included in the total, paid with a gift card."
+  },
+  {
+    "id": "rcp-05",
+    "type": "receipt",
+    "subject": "Parking receipt - Lot 7",
+    "from": "Bayview Parking <noreply@bayviewparking.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Canadian parking payment with HST included, paid by Google Pay with a Visa."
+  },
+  {
+    "id": "rcp-06",
+    "type": "receipt",
+    "subject": "Your stay at The Saltmarsh Inn",
+    "from": "The Saltmarsh Inn <frontdesk@saltmarshinn.example>",
+    "attachments": [
+      {
+        "filename": "Folio_F-310772.pdf",
+        "contentType": "application/pdf",
+        "bytes": 2498
+      }
+    ],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Hotel folio as a PDF: room, two tax lines and parking; the payment date is the departure date."
+  },
+  {
+    "id": "rcp-07",
+    "type": "receipt",
+    "subject": "Receipt for order RV-10388",
+    "from": "Ridgeline Vintage <hello@ridgelinevintage.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Online shop receipt paid with PayPal: no card digits and no tax line."
+  },
+  {
+    "id": "rcp-08",
+    "type": "receipt",
+    "subject": "Your receipt from Wattle & Ember",
+    "from": "Wattle & Ember <receipts@wattleandember.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Australian restaurant: GST included, a card surcharge, and a receipt number with leading zeros."
+  },
+  {
+    "id": "rcp-09",
+    "type": "receipt",
+    "subject": "Zahlungsbestätigung Tagespass",
+    "from": "Atelier Nord <hallo@ateliernord.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "German coworking day pass paid by bank transfer; dotted date and comma decimals."
+  },
+  {
+    "id": "rcp-10",
+    "type": "receipt",
+    "subject": "Your e-receipt from Lantern Books",
+    "from": "Lantern Books <shop@lanternbooks.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Cash payment: cash tendered and change appear next to the total; books are zero-rated for VAT."
+  },
+  {
+    "id": "shp-01",
+    "type": "shipping",
+    "subject": "Shipped: order #FW-20931",
+    "from": "Fernwood Outdoor <orders@fernwoodoutdoor.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Shop dispatch notice with an estimated delivery date."
+  },
+  {
+    "id": "shp-02",
+    "type": "shipping",
+    "subject": "Out for delivery today",
+    "from": "Northstar Parcel <tracking@northstarparcel.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Carrier out-for-delivery message: spaced tracking number, no shop order number, today's date only in prose."
+  },
+  {
+    "id": "shp-03",
+    "type": "shipping",
+    "subject": "Delivered: TM-55102",
+    "from": "Tasman Freightways <notify@tasmanfreight.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Delivered notice with two parcels, a signature and a dispatch date earlier in the message."
+  },
+  {
+    "id": "shp-04",
+    "type": "shipping",
+    "subject": "Update: delivery delayed for order #45021",
+    "from": "Meridian Express <updates@meridianexpress.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Delay notice that mentions both the original and the new estimated delivery date."
+  },
+  {
+    "id": "shp-05",
+    "type": "shipping",
+    "subject": "Your Little Fern order LFK-8813 has partly shipped",
+    "from": "Little Fern Kids <hello@littlefernkids.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Split shipment: two of three items ship in one parcel; the third ships later."
+  },
+  {
+    "id": "shp-06",
+    "type": "shipping",
+    "subject": "Delivery attempted - action may be needed",
+    "from": "BlueRoute Logistics <noreply@blueroute.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Failed delivery attempt with a new attempt date and a sender reference."
+  },
+  {
+    "id": "shp-07",
+    "type": "shipping",
+    "subject": "Dispatch advice PF-77812-C",
+    "from": "Polar Freight <dispatch@polarfreight.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "B2B freight consignment of four cartons with a numeric order reference."
+  },
+  {
+    "id": "shp-08",
+    "type": "shipping",
+    "subject": "Order CK-41187 is in transit",
+    "from": "Copper Kettle Kitchenware <ship@copperkettle.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "In-transit scan at a sort facility in a different city from the destination."
+  },
+  {
+    "id": "shp-09",
+    "type": "shipping",
+    "subject": "Order BX-7781 shipped in 3 parcels",
+    "from": "Boxwell Office Furniture <dispatch@boxwell.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Plain-text notice with a master tracking number and three child parcel numbers."
+  },
+  {
+    "id": "shp-10",
+    "type": "shipping",
+    "subject": "Delivered: order #CD-2299",
+    "from": "Driftwood Home Goods <orders@driftwoodhome.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Delivered with a photo note and a return-by date that is not a delivery date."
+  },
+  {
+    "id": "fwd-01",
+    "type": "forwarded",
+    "subject": "Fwd: Re: Quote Q-5521 - wall brackets",
+    "from": "Dana Whitfield <dana@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Gmail-style forward. The latest message revises the price; the original higher quote is in the quoted reply."
+  },
+  {
+    "id": "fwd-02",
+    "type": "forwarded",
+    "subject": "FW: RE: Damaged tiles",
+    "from": "Ben Okafor <ben@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Outlook-style forward of a customer refund request; the order total appears in the support agent's earlier reply."
+  },
+  {
+    "id": "fwd-03",
+    "type": "forwarded",
+    "subject": "Fwd: Booking BK-2210",
+    "from": "Priya Raman <priya@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Apple Mail forward of a booking cancellation that mentions a non-refundable deposit."
+  },
+  {
+    "id": "fwd-04",
+    "type": "forwarded",
+    "subject": "Fwd: Re: PO 7720 delivery",
+    "from": "Tom Lindqvist <tom@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Delivery change with a new deadline; the original delivery date is in the quoted reply."
+  },
+  {
+    "id": "fwd-05",
+    "type": "forwarded",
+    "subject": "Fwd: Re: Re: Case pricing CV-118",
+    "from": "Mei Chen <mei@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Three-level thread about a price rise. Two superseded prices appear in older quoted messages."
+  },
+  {
+    "id": "fwd-06",
+    "type": "forwarded",
+    "subject": "FW: Invoice INV-22918 overcharge",
+    "from": "Dana Whitfield <dana@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "The latest message contains three amounts; only the requested refund answers the field."
+  },
+  {
+    "id": "fwd-07",
+    "type": "forwarded",
+    "subject": "Fwd: Re: Courtyard planting - quote DL-0912",
+    "from": "Ben Okafor <ben@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Short acceptance that confirms a figure our colleague proposed; the original higher quote is older."
+  },
+  {
+    "id": "fwd-08",
+    "type": "forwarded",
+    "subject": "Fwd: Re: Standing order SO-4471",
+    "from": "Priya Raman <priya@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Cancellation with immediate effect; the monthly price appears only in an older quoted message."
+  },
+  {
+    "id": "fwd-09",
+    "type": "forwarded",
+    "subject": "FW: RE: Order PF-3321 confirmed",
+    "from": "Tom Lindqvist <tom@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "Request to move a delivery date; the order total and the old date are in the quoted confirmation."
+  },
+  {
+    "id": "fwd-10",
+    "type": "forwarded",
+    "subject": "Fwd: Acoustic panels - Lambton Quay fit-out",
+    "from": "Mei Chen <mei@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 8,
+    "note": "New quote request with a budget, no reference number, and a signature full of phone and tax numbers."
+  },
+  {
+    "id": "ord-01",
+    "type": "order",
+    "subject": "Order confirmation #FW-20931",
+    "from": "Fernwood Outdoor <orders@fernwoodoutdoor.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Classic table template with quantities, shipping and tax."
+  },
+  {
+    "id": "ord-02",
+    "type": "order",
+    "subject": "Bramble & Bee order BB-1042",
+    "from": "Bramble & Bee <shop@brambleandbee.example>",
+    "attachments": [],
+    "hasHtml": false,
+    "fields": 9,
+    "note": "Plain-text only template with free delivery written as FREE."
+  },
+  {
+    "id": "ord-03",
+    "type": "order",
+    "subject": "Order #1042 confirmed",
+    "from": "Moss & Stone Ceramics <hello@mossandstone.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Minimal summary: first name only, item count stated, dollar amounts marked CAD once."
+  },
+  {
+    "id": "ord-04",
+    "type": "order",
+    "subject": "Your Makers Lane order ML-7781-2209",
+    "from": "Makers Lane <orders@makerslane.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Marketplace order with two sellers and two shipping charges that must be added."
+  },
+  {
+    "id": "ord-05",
+    "type": "order",
+    "subject": "Your first Harvest Table box is confirmed",
+    "from": "Harvest Table <hello@harvesttable.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Meal-kit order with a discount code and free delivery; subtotal is before the discount."
+  },
+  {
+    "id": "ord-06",
+    "type": "order",
+    "subject": "Your fonts are ready (order PG-30017)",
+    "from": "Pixel Grove Fonts <orders@pixelgrove.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Digital download with VAT and no shipping line at all."
+  },
+  {
+    "id": "ord-07",
+    "type": "order",
+    "subject": "Pre-order confirmed #OB-2026-0441",
+    "from": "Orbit Bikes <hello@orbitbikes.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Pre-order where only a deposit was charged today; the full order total is the answer."
+  },
+  {
+    "id": "ord-08",
+    "type": "order",
+    "subject": "Order #JS10422 confirmed",
+    "from": "Juniper & Sage <orders@juniperandsage.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Discount code, shipping, and a GST-included note; quantities add up to five items."
+  },
+  {
+    "id": "ord-09",
+    "type": "order",
+    "subject": "Deine Bestellung 100-77214",
+    "from": "Bergfeld Kaffee <shop@bergfeldkaffee.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "German shop confirmation: Bestellnummer, dotted date, comma decimals."
+  },
+  {
+    "id": "ord-10",
+    "type": "order",
+    "subject": "Sales order CPS-SO-8812 acknowledged",
+    "from": "Cedar & Pine Wholesale <orders@cedarpine.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Wholesale sales order: 39 units across three lines, freight and GST added."
+  },
+  {
+    "id": "ops-01",
+    "type": "ops_report",
+    "subject": "Weekly ops summary - Riverside DC - w/e 14 Mar 2026",
+    "from": "Graham Fisher <graham.fisher@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Weekly table with this week and last week side by side; downtime written in hours and minutes."
+  },
+  {
+    "id": "ops-02",
+    "type": "ops_report",
+    "subject": "Night shift handoff 16 Mar 2026",
+    "from": "Kezia Morgan <kezia.morgan@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Night-shift handoff in plain text; on-time rate given as a fraction; no downtime."
+  },
+  {
+    "id": "ops-03",
+    "type": "ops_report",
+    "subject": "Store 12 daily 17/03/2026",
+    "from": "Ruth Adeyemi <store12@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Store daily report: half an hour of downtime written in hours, two incidents listed in prose."
+  },
+  {
+    "id": "ops-04",
+    "type": "ops_report",
+    "subject": "Eastfield Warehouse KPIs week 12",
+    "from": "Owen Price <owen.price@northwind-supply.example>",
+    "attachments": [
+      {
+        "filename": "eastfield_kpis_w12.csv",
+        "contentType": "text/csv",
+        "bytes": 167
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "The KPI table is a CSV attachment with last week, this week and target columns."
+  },
+  {
+    "id": "ops-05",
+    "type": "ops_report",
+    "subject": "Kingsway daily 2026-03-18",
+    "from": "Kingsway Ops <kingsway-ops@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Daily summary with month-to-date and year-to-date columns next to today."
+  },
+  {
+    "id": "ops-06",
+    "type": "ops_report",
+    "subject": "Southport cold store - week wrap",
+    "from": "Liam Doherty <liam.doherty@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Narrative report with figures in sentences, a target, and downtime given as about three hours."
+  },
+  {
+    "id": "ops-07",
+    "type": "ops_report",
+    "subject": "Airport Road Depot - February report",
+    "from": "Airport Road Depot <airportroad@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Monthly report with last month and target columns; pending orders and staff are not reported."
+  },
+  {
+    "id": "ops-08",
+    "type": "ops_report",
+    "subject": "RE: Westlake weekly report (corrected)",
+    "from": "Westlake Returns <westlake@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "A correction at the top overrides the shipped figure in the table below it."
+  },
+  {
+    "id": "ops-09",
+    "type": "ops_report",
+    "subject": "Millbrook dispatch week 12",
+    "from": "Millbrook Plant <millbrook@northwind-supply.example>",
+    "attachments": [],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "One row per day plus a week total row; the answer is the total row, and pending is end of week."
+  },
+  {
+    "id": "ops-10",
+    "type": "ops_report",
+    "subject": "Hillcrest daily ops 2026-03-24",
+    "from": "Hillcrest DC <hillcrest@northwind-supply.example>",
+    "attachments": [
+      {
+        "filename": "hillcrest_hourly_2026-03-24.csv",
+        "contentType": "text/csv",
+        "bytes": 221
+      }
+    ],
+    "hasHtml": true,
+    "fields": 9,
+    "note": "Summary in the body with an hourly CSV attached as a distractor; no issues reported."
+  }
+]

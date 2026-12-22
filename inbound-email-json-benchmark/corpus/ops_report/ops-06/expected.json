@@ -1,0 +1,11 @@
+{
+  "site_name": "Southport Cold Store",
+  "report_date": "2026-03-21",
+  "orders_shipped": 2140,
+  "orders_pending": 57,
+  "on_time_rate_percent": 91.5,
+  "incidents": 2,
+  "staff_on_shift": 23,
+  "downtime_minutes": 180,
+  "top_issue_category": "equipment"
+}

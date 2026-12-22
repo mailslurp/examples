@@ -1,0 +1,10 @@
+{
+  "run": "pipeline-r3",
+  "method": "mailslurp_ai",
+  "mode": "inbox mapping (BODY_ATTACHMENTS, PER_MESSAGE) + NEW_AI_TRANSFORM_RESULT webhook",
+  "emails": 60,
+  "webhookDeliveries": 60,
+  "gapMs": 1500,
+  "startedAt": "2026-12-21T23:58:50.481Z",
+  "finishedAt": "2026-12-22T00:06:06.450Z"
+}

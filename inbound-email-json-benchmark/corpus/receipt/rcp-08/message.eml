@@ -1,0 +1,58 @@
+X-Benchmark-ID: rcp-08
+From: "Wattle & Ember" <receipts@wattleandember.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your receipt from Wattle & Ember
+Message-ID: <rcp-08@corpus.northwind-supply.example>
+Date: Wed, 18 Mar 2026 09:17:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp08-Part_1"
+
+----_NmP-rcp08-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Wattle & Ember
+Shop 3, 120 James Street, Fortitude Valley QLD
+
+Receipt no. 004021
+Sat 21 Mar 2026 19:48 =C2=B7 Table 12 =C2=B7 4 guests
+
+Food	$112.00
+Drinks	$36.00
+Subtotal (incl. GST $13.45)	$148.00
+Card surcharge 1.5%	$2.22
+Total	$150.22
+Mastercard	****7712
+
+Prices in AUD. ABN 22 640 118 902.
+----_NmP-rcp08-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:420px;margin:0 =
+auto;padding:24px;font-family:Georgia,serif">
+<p style=3D"text-align:center=
+;font-size:22px;margin:0">Wattle &amp; Ember</p><p style=3D"text-align:cent=
+er;color:#57606a;margin:4px 0 16px">Shop 3, 120 James Street, Fortitude =
+Valley QLD</p>
+<p>Receipt no. 004021<br>Sat 21 Mar 2026 19:48 &middot; =
+Table 12 &middot; 4 guests</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"width:100%;max-width:420px"><tr><td style=3D"padding:4px =
+0;color:#57606a">Food</td><td style=3D"padding:4px 0;text-align:right;">$11=
+2.00</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">Drinks</td><td =
+style=3D"padding:4px 0;text-align:right;">$36.00</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Subtotal (incl. GST $13.45)</td><td =
+style=3D"padding:4px 0;text-align:right;">$148.00</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Card surcharge 1.5%</td><td =
+style=3D"padding:4px 0;text-align:right;">$2.22</td></tr><tr><td =
+style=3D"padding:4px 0;font-weight:bold">Total</td><td style=3D"padding:4px=
+ 0;text-align:right;font-weight:bold">$150.22</td></tr><tr><td =
+style=3D"padding:4px 0;color:#57606a">Mastercard</td><td =
+style=3D"padding:4px 0;text-align:right;">****7712</td></tr></table>
+<p style=3D"color:#57606a;font-size:12px">Prices in AUD. ABN 22 640 118 902=
+.</p></div></body></html>
+----_NmP-rcp08-Part_1--

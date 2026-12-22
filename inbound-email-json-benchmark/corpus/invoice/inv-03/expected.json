@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Bluegum Facilities Pty Ltd",
+  "invoice_number": "BF-00981",
+  "invoice_date": "2026-03-20",
+  "due_date": "2026-04-19",
+  "currency": "AUD",
+  "subtotal": 3200,
+  "tax": 320,
+  "total": 3520,
+  "purchase_order": "4500128812"
+}

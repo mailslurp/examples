@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "properties": {
+    "vendor_name": {
+      "type": "string",
+      "description": "Name of the company that issued the invoice."
+    },
+    "invoice_number": {
+      "type": "string",
+      "description": "The invoice number or reference exactly as printed."
+    },
+    "invoice_date": {
+      "type": "string",
+      "description": "Date the invoice was issued. Format YYYY-MM-DD."
+    },
+    "due_date": {
+      "type": "string",
+      "nullable": true,
+      "description": "Date payment is due. Format YYYY-MM-DD. Null if not stated."
+    },
+    "currency": {
+      "type": "string",
+      "description": "Three-letter ISO 4217 currency code, for example USD, EUR, GBP."
+    },
+    "subtotal": {
+      "type": "number",
+      "nullable": true,
+      "description": "Amount before tax. Null if not stated."
+    },
+    "tax": {
+      "type": "number",
+      "nullable": true,
+      "description": "Total tax on this invoice. Add up separate tax lines. Null if not stated."
+    },
+    "total": {
+      "type": "number",
+      "description": "Amount due for this invoice only, including tax. Not an account balance that includes earlier invoices."
+    },
+    "purchase_order": {
+      "type": "string",
+      "nullable": true,
+      "description": "Customer purchase order (PO) number. Null if not stated."
+    }
+  },
+  "required": [
+    "vendor_name",
+    "invoice_number",
+    "invoice_date",
+    "due_date",
+    "currency",
+    "subtotal",
+    "tax",
+    "total",
+    "purchase_order"
+  ]
+}

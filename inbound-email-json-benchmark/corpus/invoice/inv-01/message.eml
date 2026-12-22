@@ -1,0 +1,94 @@
+X-Benchmark-ID: inv-01
+From: "Larchmont Print Co. Accounts" <accounts@larchmontprint.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Invoice LPC-20418 - spring catalogue
+Message-ID: <inv-01@corpus.northwind-supply.example>
+Date: Sun, 01 Mar 2026 09:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="--_NmP-inv01-Part_1"
+
+----_NmP-inv01-Part_1
+Content-Type: multipart/alternative; boundary="--_NmP-inv01-Part_2"
+
+----_NmP-inv01-Part_2
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Priya,
+
+Please find attached invoice LPC-20418 for the spring catalogue =
+print run. The total of =C2=A31,416.00 is due by 13 April 2026.
+
+Kind regards,
+Martha Quill
+Accounts, Larchmont Print Co.
++44 20 7946 0381
+----_NmP-inv01-Part_2
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"padding:20px;max-width:620px"><=
+p style=3D"margin:0 0 12px">Hi Priya,</p><p style=3D"margin:0 0 =
+12px">Please find attached invoice LPC-20418 for the spring catalogue print=
+ run. The total of =C2=A31,416.00 is due by 13 April 2026.</p><p =
+style=3D"margin:0 0 12px">Kind regards,<br>Martha Quill<br>Accounts, =
+Larchmont Print Co.<br>+44 20 7946 0381</p></div></body></html>
+----_NmP-inv01-Part_2--
+
+----_NmP-inv01-Part_1
+Content-Type: application/pdf; name=LPC-20418.pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename=LPC-20418.pdf
+
+JVBERi0xLjMKJf////8KNyAwIG9iago8PAovVHlwZSAvUGFnZQovUGFyZW50IDEgMCBSCi9NZWRp
+YUJveCBbMCAwIDU5NS4yOCA4NDEuODldCi9Db250ZW50cyA1IDAgUgovUmVzb3VyY2VzIDYgMCBS
+Ci9Vc2VyVW5pdCAxCj4+CmVuZG9iago2IDAgb2JqCjw8Ci9Qcm9jU2V0IFsvUERGIC9UZXh0IC9J
+bWFnZUIgL0ltYWdlQyAvSW1hZ2VJXQovRm9udCA8PAovRjIgOCAwIFIKL0YxIDkgMCBSCj4+Ci9D
+b2xvclNwYWNlIDw8Cj4+Cj4+CmVuZG9iago1IDAgb2JqCjw8Ci9MZW5ndGggMTE2OAovRmlsdGVy
+IC9GbGF0ZURlY29kZQo+PgpzdHJlYW0KeJzVWMuuGzcM3fsr9AOZSqRISUDgRdIH0EWB9npXdHHv
+eAwUSAK0Adrf76E0tsf2OLCdIJPagD2WZyQ+DslDBufxfhXwkWPocnH9+9V33w///NkPv/30xvUf
+V76LKUcOnEhi8aEoO9+F7LlQEM1KKQo26MgufDn+4T72H1Z/rcLcGW8243pw4l1KuSuqboPDfyQX
+stvsVr+/jr2GRGtH3r1WXrtg31m3utMhRfLiE2lp15F1R8Pa+T/c5ufVD5vVrxd6kJ693K1rtyui
+oYuUmyLBlaaHiA5aTEqO1ENWXTs2XbCeEjTgUccX8mtXcCUF2kZbggE0nqh1myASOk/xTBAYFKbT
+aJ8wH0fhAKFwszxyRvSd0rmu0C1D8BiggSkl5iiCqsnco1iBAWALMwZntu/AhRn48iwsn3ShP/NM
+creu3ebCmLCY41VAljiYgmIK7vALFlxUXvOC90fI0cHTFhi9AmwJ3r7ft5rTDJDjoDsLyFcGTWyc
+K3oBKANTkuST1z4VOLjHvw9ASlOag21IQIwO/NxM3yIfYgRBhJRUxvAJFWkBCSLo8MDhqpd4BjgB
+0fhSzTmYZra5wu12eI1mmsrCZm+ty8I1uqLk+HynNMxXHVtMtWr/fRbZWQZRwZHDRQ68AfKlWIY/
+PW6SMQSplbZMbPEaOD+giWa5UxOkKPhc5V5dcuxKOj1v6kmrE9uaUlkzXGNKEesjKqVZ58QknyN+
+wSKn082n8jPkD2mKfUPa56ghc56p1cdXhyCoycIt3p9DkEEznZ5wrBLYEKBCtCDxh5OtEYgUFLYQ
+S7t/Dxc51WrF9IX0WRox8XuiYksak5eciYVKDFQT6u4LJ+gF0r2G2VgC2BIrGx9KlvKLlfhFSxNL
+6YoF46zAYim9LFvrA3ex0DUBD5wtNZbJunCpD2B0/po9o1U9RKuR4aUZiZQ57gCCcJK4BhBCD6ta
+ogxqxDRZ8jzWVaOHxihQG/YrRD1SHd71yR3YRjHcL4tzNZzrFa3PkttXxzgRinu8Itwzg3hnWHMw
+my6M7v+LoMB3KnNMSSzh0khnSGp711eQghEYLwS87bWHfmjEGUfT2Nraykv7f+HUDWegds8reozC
+ZaHNnxISiDG0hKXRsof1NSGpZrNLWBsLwnPvVxKlXr2byv72CbKfTWVsBJP9dNFoUJ5OaXzJ7unt
+L/as+3f1tEDFVdDz4kRmpyToIE1MhEytCHcTTnB/zVc2f7ZerLf+5ZvIIsY94ConrHOWmJuhGFTo
+3o7igL/Zcyr+mPVbMAi8FzSJQ67sWMJh8uI7GY0Sm1H28LAuqxGGO3us3JGV62vnjEixMLrFMF9h
+qBizgSXtnZcPFvGtfdbQ2udUwAGljUN1HJvWYQzF8Y7Iwm0i1AYZrRE+HahOGNp+rtqOocE4WOKT
+EVAjYuh3ZUTo1izXWju7HZ7iStVGuazdQy23yV/G/XT3uMLskbizfHdpD9RbgVZ1hJACzjSsSNU4
+1768XNTo48hhaFUYT22VtPa9thee3s+Xxm4YFX3G4slmnIfBbv01tKahEtpTPf8DVt/5hwplbmRz
+dHJlYW0KZW5kb2JqCjExIDAgb2JqCihQREZLaXQpCmVuZG9iagoxMiAwIG9iagooUERGS2l0KQpl
+bmRvYmoKMTMgMCBvYmoKKEQ6MjAyNjAzMDEwMDAwMDBaKQplbmRvYmoKMTQgMCBvYmoKKElOVk9J
+Q0UgTGFyY2htb250IFByaW50IENvLikKZW5kb2JqCjE1IDAgb2JqCihMYXJjaG1vbnQgUHJpbnQg
+Q28uKQplbmRvYmoKMTYgMCBvYmoKKEQ6MjAyNjAzMDEwMDAwMDBaKQplbmRvYmoKMTAgMCBvYmoK
+PDwKL1Byb2R1Y2VyIDExIDAgUgovQ3JlYXRvciAxMiAwIFIKL0NyZWF0aW9uRGF0ZSAxMyAwIFIK
+L1RpdGxlIDE0IDAgUgovQXV0aG9yIDE1IDAgUgovTW9kRGF0ZSAxNiAwIFIKPj4KZW5kb2JqCjkg
+MCBvYmoKPDwKL1R5cGUgL0ZvbnQKL0Jhc2VGb250IC9IZWx2ZXRpY2EKL1N1YnR5cGUgL1R5cGUx
+Ci9FbmNvZGluZyAvV2luQW5zaUVuY29kaW5nCj4+CmVuZG9iago4IDAgb2JqCjw8Ci9UeXBlIC9G
+b250Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQKL1N1YnR5cGUgL1R5cGUxCi9FbmNvZGluZyAv
+V2luQW5zaUVuY29kaW5nCj4+CmVuZG9iago0IDAgb2JqCjw8Cj4+CmVuZG9iagozIDAgb2JqCjw8
+Ci9UeXBlIC9DYXRhbG9nCi9QYWdlcyAxIDAgUgovTmFtZXMgMiAwIFIKPj4KZW5kb2JqCjEgMCBv
+YmoKPDwKL1R5cGUgL1BhZ2VzCi9Db3VudCAxCi9LaWRzIFs3IDAgUl0KPj4KZW5kb2JqCjIgMCBv
+YmoKPDwKL0Rlc3RzIDw8CiAgL05hbWVzIFsKXQo+Pgo+PgplbmRvYmoKeHJlZgowIDE3CjAwMDAw
+MDAwMDAgNjU1MzUgZiAKMDAwMDAwMjEwNCAwMDAwMCBuIAowMDAwMDAyMTYxIDAwMDAwIG4gCjAw
+MDAwMDIwNDIgMDAwMDAgbiAKMDAwMDAwMjAyMSAwMDAwMCBuIAowMDAwMDAwMjU0IDAwMDAwIG4g
+CjAwMDAwMDAxMzcgMDAwMDAgbiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAxOTE5IDAwMDAw
+IG4gCjAwMDAwMDE4MjIgMDAwMDAgbiAKMDAwMDAwMTcwMSAwMDAwMCBuIAowMDAwMDAxNDk1IDAw
+MDAwIG4gCjAwMDAwMDE1MjAgMDAwMDAgbiAKMDAwMDAwMTU0NSAwMDAwMCBuIAowMDAwMDAxNTgx
+IDAwMDAwIG4gCjAwMDAwMDE2MjcgMDAwMDAgbiAKMDAwMDAwMTY2NSAwMDAwMCBuIAp0cmFpbGVy
+Cjw8Ci9TaXplIDE3Ci9Sb290IDMgMCBSCi9JbmZvIDEwIDAgUgovSUQgWzxiZDg0NTE2NjkxZGRi
+OTkwZWNmYzljN2Y2MDJmMGJhMD4gPGJkODQ1MTY2OTFkZGI5OTBlY2ZjOWM3ZjYwMmYwYmEwPl0K
+Pj4Kc3RhcnR4cmVmCjIyMDgKJSVFT0YK
+----_NmP-inv01-Part_1--

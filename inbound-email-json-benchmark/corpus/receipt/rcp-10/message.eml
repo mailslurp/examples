@@ -1,0 +1,60 @@
+X-Benchmark-ID: rcp-10
+From: Lantern Books <shop@lanternbooks.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Your e-receipt from Lantern Books
+Message-ID: <rcp-10@corpus.northwind-supply.example>
+Date: Fri, 20 Mar 2026 09:19:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-rcp10-Part_1"
+
+----_NmP-rcp10-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Lantern Books
+5 Market Row, Ludlow SY8 1AN
+
+15 March 2026 =C2=B7 Receipt =
+LB-0315-0087
+
+Tidelines, a novel (paperback)	=C2=A39.99
+A Field Guide to Lichens	=C2=A316.99
+Notebook, A5 lined	=C2=A39.97
+VAT (books zero-rated)	=C2=A30.00
+Total	=C2=A336.95
+Cash tendered	=C2=A340.00
+Change	=C2=A33.05
+
+Exchanges within 28 days with =
+this receipt.
+----_NmP-rcp10-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:440px;margin:0 =
+auto;padding:24px">
+<p style=3D"font-size:20px;margin:0">Lantern =
+Books</p><p style=3D"color:#57606a;margin:2px 0 16px">5 Market Row, Ludlow =
+SY8 1AN</p>
+<p>15 March 2026 &middot; Receipt LB-0315-0087</p>
+<table cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%;max-width:42=
+0px"><tr><td style=3D"padding:4px 0;color:#57606a">Tidelines, a novel =
+(paperback)</td><td style=3D"padding:4px 0;text-align:right;">=C2=A39.=
+99</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">A Field Guide to =
+Lichens</td><td style=3D"padding:4px 0;text-align:right;">=C2=A316.=
+99</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">Notebook, A5 =
+lined</td><td style=3D"padding:4px 0;text-align:right;">=C2=A39.=
+97</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">VAT (books =
+zero-rated)</td><td style=3D"padding:4px 0;text-align:right;">=C2=A30.=
+00</td></tr><tr><td style=3D"padding:4px 0;font-weight:bold">Total</td><td =
+style=3D"padding:4px 0;text-align:right;font-weight:bold">=C2=A336.=
+95</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">Cash =
+tendered</td><td style=3D"padding:4px 0;text-align:right;">=C2=A340.=
+00</td></tr><tr><td style=3D"padding:4px 0;color:#57606a">Change</td><td =
+style=3D"padding:4px 0;text-align:right;">=C2=A33.05</td></tr></table>
+<p style=3D"color:#57606a;font-size:12px">Exchanges within 28 days with =
+this receipt.</p></div></body></html>
+----_NmP-rcp10-Part_1--

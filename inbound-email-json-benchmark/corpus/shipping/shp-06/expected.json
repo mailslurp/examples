@@ -1,0 +1,10 @@
+{
+  "carrier": "BlueRoute Logistics",
+  "tracking_number": "BRL0039912207",
+  "order_number": "ORD-66120",
+  "status": "exception",
+  "shipped_date": null,
+  "delivery_date": "2026-03-21",
+  "destination_city": "Brisbane",
+  "package_count": 1
+}

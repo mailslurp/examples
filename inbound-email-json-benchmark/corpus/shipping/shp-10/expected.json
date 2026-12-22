@@ -1,0 +1,10 @@
+{
+  "carrier": "Coastline Delivery",
+  "tracking_number": "CLD 6610 2284",
+  "order_number": "CD-2299",
+  "status": "delivered",
+  "shipped_date": null,
+  "delivery_date": "2026-03-26",
+  "destination_city": "San Diego",
+  "package_count": 1
+}

@@ -1,0 +1,55 @@
+X-Benchmark-ID: shp-04
+From: Meridian Express <updates@meridianexpress.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Update: delivery delayed for order #45021
+Message-ID: <shp-04@corpus.northwind-supply.example>
+Date: Tue, 24 Mar 2026 09:23:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp04-Part_1"
+
+----_NmP-shp04-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Your delivery is running late
+
+We're sorry - severe weather has delayed =
+shipment ME-0049-2231-88 for order #45021.
+
+	Date
+Shipped	March 16, 2026
+Previously estimated	March 20, 2026
+New estimated delivery	March 24, 2026
+
+Destination: Denver, CO 80205
+Meridian Express customer =
+care
+----_NmP-shp04-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:5px solid #b45309"><p style=3D"font-size:20px;=
+font-weight:bold">Your delivery is running late</p>
+<p>We're sorry - severe weather has delayed shipment ME-0049-2231-88 for =
+order #45021.</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa"></th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Date</th></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Shipped=
+</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">March 16, 2026</td></tr><tr><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left">Previously =
+estimated</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">March 20, 2026</td></tr><tr><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:left">New estimated =
+delivery</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">March 24, 2026</td></tr></table>
+<p>Destination: Denver, CO 80205</p><p style=3D"color:#57606a;font-size:12p=
+x">Meridian Express customer care</p></div></body></html>
+----_NmP-shp04-Part_1--

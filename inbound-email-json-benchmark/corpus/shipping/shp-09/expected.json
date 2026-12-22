@@ -1,0 +1,10 @@
+{
+  "carrier": "Kinetic Courier",
+  "tracking_number": "KC-55-1182-7781",
+  "order_number": "BX-7781",
+  "status": "shipped",
+  "shipped_date": "2026-03-22",
+  "delivery_date": "2026-03-26",
+  "destination_city": "Leeds",
+  "package_count": 3
+}

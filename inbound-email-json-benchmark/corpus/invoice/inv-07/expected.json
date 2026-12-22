@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Maison Verdier Traiteur",
+  "invoice_number": "F-2026-118",
+  "invoice_date": "2026-03-17",
+  "due_date": "2026-04-16",
+  "currency": "EUR",
+  "subtotal": 1028.8,
+  "tax": 205.76,
+  "total": 1234.56,
+  "purchase_order": "BC-5530"
+}

@@ -1,0 +1,114 @@
+X-Benchmark-ID: ops-09
+From: Millbrook Plant <millbrook@northwind-supply.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Millbrook dispatch week 12
+Message-ID: <ops-09@corpus.northwind-supply.example>
+Date: Tue, 03 Mar 2026 09:58:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-ops09-Part_1"
+
+----_NmP-ops09-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Millbrook Bakery Plant dispatch report, week 12 (Monday 16 to Sunday 22 =
+March 2026)
+
+Day	Shipped	Pending (end of day)	On-time %	Incidents	Downtime =
+(min)
+Mon	268	41	96.3	0	0
+Tue	281	38	97.5	1	30
+Wed	275	44	97.1	0	0
+Thu	290	35	98.0	0	15
+Fri	312	40	97.4	0	0
+Sat	262	33	96.9	0	0
+Sun	216	36	97.2	0	0
+Week total	1,904	36	97.2	1	45
+
+We were short two =
+packers on Tuesday and Wednesday; agency cover is booked for next week.
+----_NmP-ops09-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:680px;padding:20px"><=
+p>Millbrook Bakery Plant dispatch report, week 12 (Monday 16 to Sunday 22 =
+March 2026)</p>
+<table cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Day</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">Shipped</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Pending (end of day)</th><th style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right;background:#f6f8fa">On-time =
+%</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right;background:#f6f8fa">Incidents</th><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right;backgro=
+und:#f6f8fa">Downtime (min)</th></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Mon</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">268</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">41</td=
+><td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">9=
+6.3</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">0</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">0</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Tue</td=
+><td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">2=
+81</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">38</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">97.5</td><td style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right">1</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">30</td=
+></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Wed</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">275</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">44</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">97.=
+1</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">0</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">0</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Thu</td=
+><td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">2=
+90</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">35</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">98.0</td><td style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right">0</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">15</td=
+></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Fri</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">312</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">40</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">97.=
+4</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">0</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">0</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Sat</td=
+><td style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">2=
+62</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">33</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">96.9</td><td style=3D"border:1px=
+ solid #d0d7de;padding:6px 10px;text-align:right">0</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">0</td>=
+</tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Sun</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">216</td><td style=3D"border:1px =
+solid #d0d7de;padding:6px 10px;text-align:right">36</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right">97.=
+2</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right">0</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right">0</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left"><b>Week=
+ total</b></td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"><b>1,904</b></td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right"><b>36</b></td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:right"><b>97.=
+2</b></td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:right"><b>1</b></td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:right"><b>45</b></td></tr></table>
+<p>We were short two packers on Tuesday and Wednesday; agency cover is =
+booked for next week.</p></div></body></html>
+----_NmP-ops09-Part_1--

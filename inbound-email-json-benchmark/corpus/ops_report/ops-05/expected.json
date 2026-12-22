@@ -1,0 +1,11 @@
+{
+  "site_name": "Kingsway Micro-fulfilment",
+  "report_date": "2026-03-18",
+  "orders_shipped": 642,
+  "orders_pending": 17,
+  "on_time_rate_percent": 99.1,
+  "incidents": 0,
+  "staff_on_shift": 8,
+  "downtime_minutes": 12,
+  "top_issue_category": "inventory"
+}

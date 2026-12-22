@@ -1,0 +1,10 @@
+{
+  "carrier": "Tasman Freightways",
+  "tracking_number": "TFW-889120344",
+  "order_number": "TM-55102",
+  "status": "delivered",
+  "shipped_date": "2026-03-13",
+  "delivery_date": "2026-03-16",
+  "destination_city": "Christchurch",
+  "package_count": 2
+}

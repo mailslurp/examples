@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Kumo Office Supplies K.K.",
+  "invoice_number": "KOS-77120",
+  "invoice_date": "2026-03-18",
+  "due_date": "2026-04-30",
+  "currency": "JPY",
+  "subtotal": 117000,
+  "tax": 11700,
+  "total": 128700,
+  "purchase_order": null
+}

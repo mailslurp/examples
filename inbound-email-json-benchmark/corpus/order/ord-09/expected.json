@@ -1,0 +1,11 @@
+{
+  "store_name": "Bergfeld Kaffee",
+  "order_number": "100-77214",
+  "order_date": "2026-03-21",
+  "customer_name": "Lena Hofmann",
+  "currency": "EUR",
+  "item_count": 3,
+  "subtotal": 64.3,
+  "shipping_cost": 4.9,
+  "total": 69.2
+}

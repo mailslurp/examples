@@ -1,0 +1,61 @@
+{
+  "type": "object",
+  "properties": {
+    "forwarded_by": {
+      "type": "string",
+      "description": "Name of the colleague who forwarded the thread."
+    },
+    "original_sender_name": {
+      "type": "string",
+      "description": "Name of the external person who wrote the most recent message in the forwarded thread."
+    },
+    "original_sender_company": {
+      "type": "string",
+      "nullable": true,
+      "description": "Company of that external sender. Null if not stated."
+    },
+    "request_type": {
+      "type": "string",
+      "format": "enum",
+      "enumValues": [
+        "quote",
+        "refund",
+        "cancellation",
+        "delivery_change",
+        "price_change",
+        "complaint"
+      ],
+      "description": "What the external sender is asking for or confirming in the most recent message."
+    },
+    "reference_number": {
+      "type": "string",
+      "nullable": true,
+      "description": "Order, quote, invoice or booking reference the thread is about. Null if not stated."
+    },
+    "amount": {
+      "type": "number",
+      "nullable": true,
+      "description": "The amount the external sender is asking for, offering or confirming in the most recent message. Ignore superseded amounts in older quoted replies. Null if not stated."
+    },
+    "currency": {
+      "type": "string",
+      "nullable": true,
+      "description": "ISO 4217 code for amount. Null when there is no amount."
+    },
+    "deadline": {
+      "type": "string",
+      "nullable": true,
+      "description": "The date the external sender needs something done by in the most recent message, such as a requested delivery date or a confirmation deadline. Format YYYY-MM-DD. Null if not stated."
+    }
+  },
+  "required": [
+    "forwarded_by",
+    "original_sender_name",
+    "original_sender_company",
+    "request_type",
+    "reference_number",
+    "amount",
+    "currency",
+    "deadline"
+  ]
+}

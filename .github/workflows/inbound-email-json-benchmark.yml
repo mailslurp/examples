@@ -1,0 +1,62 @@
+# inbound-email-json-benchmark: offline checks on every change (generator, schemas, scorer,
+# regex baseline). A manual run can also send a small sample through MailSlurp AI extraction;
+# that job needs the MAILSLURP_API_KEY (or API_KEY) repository secret.
+name: inbound-email-json-benchmark
+
+on:
+  workflow_dispatch:
+    inputs:
+      live_sample:
+        description: "Comma-separated email IDs to send through MailSlurp (empty skips the live job)"
+        required: false
+        default: "inv-04,rcp-02,shp-04,fwd-06,ord-04,ops-04"
+  push:
+    branches: [master]
+    paths:
+      - "inbound-email-json-benchmark/**"
+      - ".github/workflows/inbound-email-json-benchmark.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: inbound-email-json-benchmark
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: inbound-email-json-benchmark/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run baseline
+      - run: npm run score
+
+  live:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.live_sample != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: inbound-email-json-benchmark
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: inbound-email-json-benchmark/package-lock.json
+      - run: npm ci
+      - run: node src/run.mjs --run ci-live --only "${{ github.event.inputs.live_sample }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inbound-email-json-live
+          path: inbound-email-json-benchmark/results/ci-live/

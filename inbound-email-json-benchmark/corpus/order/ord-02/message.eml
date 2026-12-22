@@ -1,0 +1,27 @@
+X-Benchmark-ID: ord-02
+From: "Bramble & Bee" <shop@brambleandbee.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Bramble & Bee order BB-1042
+Message-ID: <ord-02@corpus.northwind-supply.example>
+Date: Sat, 14 Mar 2026 09:41:00 +0000
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+BRAMBLE & BEE CANDLES
+Order confirmation
+
+Order: BB-1042
+Ordered: 19/03/2026
+Name: Hannah Cole
+
+Item                Qty   Price
+------------------  ---  ------
+Fig & Cedar candle    2  =C2=A336.00
+Wick trimmer          1   =C2=A39.50
+
+Subtotal: =C2=A345.50
+Delivery: FREE
+Order total: =C2=A345.50
+
+We'll email you when it ships.

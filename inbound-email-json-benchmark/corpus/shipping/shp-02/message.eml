@@ -1,0 +1,42 @@
+X-Benchmark-ID: shp-02
+From: Northstar Parcel <tracking@northstarparcel.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Out for delivery today
+Message-ID: <shp-02@corpus.northwind-supply.example>
+Date: Sun, 22 Mar 2026 09:21:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp02-Part_1"
+
+----_NmP-shp02-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Your parcel from Juniper & Sage is out for delivery today
+
+Expect it on Tuesday, 17 March 2026 between 10:00 and 14:00.
+
+Tracking number: NSP 7731 0294 5518
+Delivering to: 45 Aro Street, Aro Valley, Wellington 6021
+
+Not home? You can leave instructions for your driver in the Northstar app.
+Northstar Parcel NZ
+----_NmP-shp02-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:5px solid #1f4e79"><p style=3D"font-size:20px;=
+font-weight:bold">Your parcel from Juniper &amp; Sage is out for delivery =
+today</p>
+<p>Expect it on <b>Tuesday, 17 March 2026</b> between 10:00 and =
+14:00.</p>
+<p>Tracking number: NSP 7731 0294 5518<br>Delivering to: 45 Aro =
+Street, Aro Valley, Wellington 6021</p>
+<p>Not home? You can leave =
+instructions for your driver in the Northstar app.</p><p =
+style=3D"color:#57606a;font-size:12px">Northstar Parcel =
+NZ</p></div></body></html>
+----_NmP-shp02-Part_1--

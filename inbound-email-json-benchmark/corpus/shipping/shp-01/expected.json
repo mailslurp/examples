@@ -1,0 +1,10 @@
+{
+  "carrier": "Swiftline Couriers",
+  "tracking_number": "SWL4418902771",
+  "order_number": "FW-20931",
+  "status": "shipped",
+  "shipped_date": "2026-03-10",
+  "delivery_date": "2026-03-13",
+  "destination_city": "Portland",
+  "package_count": 1
+}

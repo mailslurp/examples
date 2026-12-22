@@ -1,0 +1,64 @@
+X-Benchmark-ID: shp-07
+From: Polar Freight <dispatch@polarfreight.example>
+To: Northwind Supply intake <intake@northwind-supply.example>
+Subject: Dispatch advice PF-77812-C
+Message-ID: <shp-07@corpus.northwind-supply.example>
+Date: Fri, 27 Mar 2026 09:26:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="--_NmP-shp07-Part_1"
+
+----_NmP-shp07-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 7bit
+
+Dispatch advice
+
+Field	Value
+Consignment	PF-77812-C
+Your order	88104
+Cartons	4
+Gross weight	86 kg
+Dispatched	19 March 2026
+ETA	25 March 2026
+Consignee	Northwind Supply, 400 Queens Quay W, Toronto ON
+
+Polar Freight Canada - this advice was generated automatically.
+----_NmP-shp07-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html><head><meta charset=3D"utf-8"><meta name=3D"viewport" =
+content=3D"width=3Ddevice-width"></head><body style=3D"margin:0;padding:0;b=
+ackground:#ffffff;font-family:Arial, Helvetica, sans-serif;color:#1f2328;fo=
+nt-size:14px;line-height:1.5"><div style=3D"max-width:560px;margin:0 =
+auto;padding:28px;border-top:5px solid #334155"><p style=3D"font-size:18px;=
+font-weight:bold">Dispatch advice</p>
+<table cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"border-collapse:collapse;margin:12px 0"><tr><th =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left;backgrou=
+nd:#f6f8fa">Field</th><th style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left;background:#f6f8fa">Value</th></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Consign=
+ment</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">PF-77812-C</td></tr><tr><td style=3D"border:1px solid=
+ #d0d7de;padding:6px 10px;text-align:left">Your order</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">88104</=
+td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Cartons</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">4</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Gross =
+weight</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">86 kg</td></tr><tr><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">Dispatched</td><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">19 =
+March 2026</td></tr><tr><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">ETA</td><td style=3D"border:1px solid =
+#d0d7de;padding:6px 10px;text-align:left">25 March 2026</td></tr><tr><td =
+style=3D"border:1px solid #d0d7de;padding:6px 10px;text-align:left">Consign=
+ee</td><td style=3D"border:1px solid #d0d7de;padding:6px =
+10px;text-align:left">Northwind Supply, 400 Queens Quay W, Toronto =
+ON</td></tr></table>
+<p style=3D"color:#57606a;font-size:12px">Polar =
+Freight Canada - this advice was generated automatically.=
+</p></div></body></html>
+----_NmP-shp07-Part_1--

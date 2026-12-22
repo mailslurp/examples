@@ -1,0 +1,11 @@
+{
+  "vendor_name": "Pohutukawa Cleaning Services Ltd",
+  "invoice_number": "PCS-1172",
+  "invoice_date": "2026-03-16",
+  "due_date": "2026-03-31",
+  "currency": "NZD",
+  "subtotal": 750,
+  "tax": 112.5,
+  "total": 862.5,
+  "purchase_order": null
+}
