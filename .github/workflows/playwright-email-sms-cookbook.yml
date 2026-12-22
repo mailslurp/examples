@@ -1,0 +1,142 @@
+# Runs playwright-email-sms-cookbook nightly and on changes: email verification codes, magic
+# links, password resets, SMS codes, TOTP two-factor and receipt attachments against the
+# auth-test-app demo, plus a real Amazon Cognito sign-up email from MailSlurp's Playground.
+#
+# Secrets: MAILSLURP_API_KEY (or API_KEY). Optional MAILSLURP_SMS_API_KEY, for an account
+# with a US phone number, enables the real-SMS test on manual runs.
+name: playwright-email-sms-cookbook
+
+on:
+  schedule:
+    - cron: "17 14 * * *" # nightly
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "playwright-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/playwright-email-sms-cookbook.yml"
+  pull_request:
+    paths:
+      - "playwright-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/playwright-email-sms-cookbook.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playwright-email-sms-cookbook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      # Real texts only when someone starts the workflow by hand and the secret exists.
+      MAILSLURP_SMS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.MAILSLURP_SMS_API_KEY || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            playwright-email-sms-cookbook/package-lock.json
+            auth-test-app/package-lock.json
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      - name: Self-test the demo app (no network)
+        run: npm run self-test
+        working-directory: auth-test-app
+      - name: Install the cookbook
+        run: npm ci && npx playwright install --with-deps chromium
+        working-directory: playwright-email-sms-cookbook
+      - name: Run the recipes
+        run: npm test
+        working-directory: playwright-email-sms-cookbook
+        env:
+          TIMINGS_FILE: ${{ github.workspace }}/playwright-email-sms-cookbook/timings/ci.csv
+          TIMINGS_RUN: ${{ github.run_id }}
+      - name: Summarise email and SMS wait times
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f timings/ci.csv ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            node scripts/summarise-timings.mjs timings/ci.csv >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+        working-directory: playwright-email-sms-cookbook
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report-typescript
+          path: |
+            playwright-email-sms-cookbook/playwright-report/
+            playwright-email-sms-cookbook/test-results/
+            playwright-email-sms-cookbook/timings/
+          retention-days: 14
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: auth-test-app/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: playwright-email-sms-cookbook/python/requirements.txt
+      - name: Install the demo app
+        run: npm ci
+        working-directory: auth-test-app
+      - name: Install the Python recipes
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+        working-directory: playwright-email-sms-cookbook/python
+      - name: Run the Python recipes
+        run: pytest --tracing=retain-on-failure --output=test-results
+        working-directory: playwright-email-sms-cookbook/python
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-traces-python
+          path: playwright-email-sms-cookbook/python/test-results/
+          retention-days: 14
+          if-no-files-found: ignore
+
+  java:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: auth-test-app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - name: Install the demo app and browser system libraries
+        run: |
+          npm ci --prefix auth-test-app
+          npx -y playwright@1.66.1 install-deps chromium
+      - name: Run the Java recipes
+        run: mvn -B test
+        working-directory: playwright-email-sms-cookbook/java

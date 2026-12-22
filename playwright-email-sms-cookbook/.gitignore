@@ -1,0 +1,11 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+timings/
+.env
+python/.venv/
+python/test-results/
+__pycache__/
+.pytest_cache/
+java/target/

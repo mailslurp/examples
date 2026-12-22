@@ -1,0 +1,21 @@
+{
+  "name": "auth-test-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Northwind Tickets: a small Better Auth app with email codes, magic links, password reset, SMS codes and TOTP two-factor, for end-to-end email and SMS testing.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "self-test": "node --test test/"
+  },
+  "dependencies": {
+    "better-auth": "1.7.31",
+    "mailslurp-client": "17.6.0",
+    "nodemailer": "10.6.10",
+    "pdf-lib": "1.17.1",
+    "qrcode": "1.5.4"
+  }
+}

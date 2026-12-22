@@ -1,0 +1,3 @@
+pytest==9.2.0
+pytest-playwright==0.10.0
+mailslurp-client==17.6.0

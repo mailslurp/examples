@@ -1,0 +1,24 @@
+{
+  "name": "playwright-email-sms-cookbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright recipes for email verification codes, magic links, password resets, SMS codes, TOTP two-factor and attachments, with a real inbox per test.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "npm ci && npm ci --prefix ../auth-test-app && playwright install chromium",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && playwright test",
+    "test:unit": "playwright test --project=unit",
+    "test:sms": "playwright test tests/sms-real-number.spec.ts",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.20.5",
+    "mailslurp-client": "17.6.0",
+    "pdf-lib": "1.17.1",
+    "typescript": "5.9.3"
+  }
+}
