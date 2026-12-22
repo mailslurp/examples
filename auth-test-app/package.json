@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "self-test": "node --test test/"
+    "self-test": "node --test test/self-test.test.js"
   },
   "dependencies": {
     "better-auth": "1.7.31",
