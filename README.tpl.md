@@ -6,6 +6,10 @@ This repository contains examples of [MailSlurp](https://www.mailslurp.com) usag
 
 See developer page for [more guides and documentation](https://www.mailslurp.com/developers/). If you notice an issue in the examples please open an issue, pull request, or [contact support](https://www.mailslurp.com/support/).
 
+## Email preview workflows
+
+[Build a receipt in Next.js, Laravel Blade or Rails](./email-preview-recipes), compare React Email and MJML, or review an email locally with Cursor, Claude Code or Codex.
+
 ## Projects
 
 {{#topLevelDirs}}
