@@ -18,7 +18,15 @@ How long does a verification email or SMS code take to reach the person who aske
 | `cognito/signup-code` | Sign-up form on [playground.mailslurp.com](https://playground.mailslurp.com) (Amazon Cognito) | new inbox | Shared demo app; Cognito's default email allows 50 a day per AWS account, so keep runs small |
 | `sns/signup-sms` | Sign-up form on [playground-sms.mailslurp.com](https://playground-sms.mailslurp.com) (Cognito texting through Amazon SNS) | MailSlurp US number | One account per number; the driver deletes it after each attempt |
 
-**Not yet run end to end:** `supabase/*` (the development project's SMTP sender needs reconfiguring), `appwrite/phone-sms` and `sns/signup-sms` (they need a MailSlurp account with an SMS-capable number). Their drivers follow the provider examples in this repository but have not delivered a message through this harness yet. All other flows have.
+**Not yet run end to end:** `supabase/*` (custom SMTP sender pending: the development project's SMTP settings need a working sender), `appwrite/phone-sms` and `sns/signup-sms` (they need a MailSlurp account with an SMS-capable number). Their drivers follow the provider examples in this repository but have not delivered a message through this harness yet. All other flows have.
+
+Once the Supabase project has a working custom SMTP sender, run its three flows with 6 attempts each and one request every 4 to 5 minutes. That is at most 15 emails an hour against the 30 an hour Supabase allows with custom SMTP by default, and the driver also waits 65 seconds between requests for the same user:
+
+```sh
+node src/runner.js --flows supabase/signup-confirmation,supabase/magic-link,supabase/password-reset --attempts 6 --gap 240 --jitter 60 --out results/wave1-supabase
+```
+
+The runner skips a provider's remaining attempts after a rate-limit response.
 
 Run `npm run flows` to see which flows have the settings they need.
 

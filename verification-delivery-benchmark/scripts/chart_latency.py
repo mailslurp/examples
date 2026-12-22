@@ -5,7 +5,7 @@
 Reads the attempts.csv written by src/summarize.js. Rows are ordered by median, fastest first.
 """
 import csv
-import statistics
+import math
 import sys
 from collections import defaultdict
 
@@ -21,6 +21,14 @@ TEXT_2 = "#666666"
 GRID = "#e6e6e6"
 
 source, target = sys.argv[1], sys.argv[2]
+
+
+def median(values):
+    """Nearest-rank median, the same definition summarize.js uses."""
+    ordered = sorted(values)
+    return ordered[math.ceil(0.5 * len(ordered)) - 1]
+
+
 flows = defaultdict(list)
 labels = {}
 for row in csv.DictReader(open(source, newline="")):
@@ -30,7 +38,7 @@ for row in csv.DictReader(open(source, newline="")):
     flows[key].append(int(row["latency_ms"]) / 1000)
     labels[key] = f"{row['provider']}  ·  {row['flow_label']}"
 
-ordered = sorted(flows, key=lambda k: statistics.median(flows[k]), reverse=True)
+ordered = sorted(flows, key=lambda k: median(flows[k]), reverse=True)
 plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 11})
 fig, ax = plt.subplots(figsize=(10, 0.55 * len(ordered) + 1.4), dpi=200)
 fig.patch.set_facecolor("white")
@@ -43,9 +51,9 @@ for y, key in enumerate(ordered):
     offsets = [((i % 5) - 2) * 0.07 for i in range(len(values))]
     ax.scatter(values, [y + o for o in offsets], s=34, color=SERIES, alpha=0.85,
                edgecolors="white", linewidths=1, zorder=3)
-    median = statistics.median(values)
-    ax.plot([median, median], [y - 0.3, y + 0.3], color=MEDIAN, linewidth=2, zorder=4)
-    ax.text(1.02, y, f"median {median:.1f} s, n={len(values)}", va="center", ha="left",
+    mid = median(values)
+    ax.plot([mid, mid], [y - 0.3, y + 0.3], color=MEDIAN, linewidth=2, zorder=4)
+    ax.text(1.02, y, f"median {math.floor(mid * 10 + 0.5) / 10:.1f} s, n={len(values)}", va="center", ha="left",
             color=TEXT_2, fontsize=9.5, transform=ax.get_yaxis_transform())
 
 ax.set_yticks(range(len(ordered)))

@@ -9,11 +9,13 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { percentile } from './inspect.js';
+import { flowLabel } from './drivers/index.js';
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { out: { type: 'string', default: '' } } });
 if (!positionals.length) { console.error('Usage: node src/summarize.js [--out dir] results/*/attempts.jsonl'); process.exit(1); }
 
-const rows = positionals.flatMap(file => readFileSync(file, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)));
+const rows = positionals.flatMap(file => readFileSync(file, 'utf8').split('\n').filter(Boolean).map(line => JSON.parse(line)))
+  .map(row => ({ ...row, flow_label: flowLabel(row.provider, row.flow) ?? row.flow_label }));
 const outDir = values.out || dirname(positionals[0]);
 mkdirSync(outDir, { recursive: true });
 

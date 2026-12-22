@@ -14,14 +14,9 @@ import { parseArgs } from 'node:util';
 import { loadEnv } from './env.js';
 import { createMailSlurp, describeEmail, describeSms, DELIVERY_TIMEOUT_MS, waitForEmail, waitForSms } from './mailbox.js';
 import { sleep } from './timing.js';
-import supabase from './drivers/supabase.js';
-import clerk from './drivers/clerk.js';
-import appwrite from './drivers/appwrite.js';
-import firebase from './drivers/firebase.js';
-import { cognito, sns } from './drivers/playgrounds.js';
+import { DRIVERS } from './drivers/index.js';
 
 loadEnv();
-const DRIVERS = [supabase, clerk, appwrite, firebase, cognito, sns];
 
 const { values: args } = parseArgs({
   options: {

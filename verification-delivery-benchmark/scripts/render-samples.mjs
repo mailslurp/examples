@@ -15,6 +15,7 @@ mkdirSync(outDir, { recursive: true });
 const MASK_COLOR = '#d9dde3';
 const browser = await chromium.launch();
 const WIDTH = 640;
+const MONTHS = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
 const page = await browser.newPage({ viewport: { width: WIDTH, height: 200 }, deviceScaleFactor: 2 });
 // Remote images (logos) load normally; scripts never run in email HTML.
 await page.route('**/*', route => (route.request().resourceType() === 'script' ? route.abort() : route.continue()));
@@ -24,13 +25,15 @@ for (const file of readdirSync(samplesDir).filter(name => name.endsWith('.json')
   const html = sample.isHTML === false ? `<pre style="font: 14px/1.5 sans-serif; white-space: pre-wrap; padding: 16px">${escape(sample.html)}</pre>` : sample.html;
   await page.setContent(html, { waitUntil: 'networkidle' });
   const secrets = [sample.code].filter(Boolean);
-  await page.evaluate(({ secrets, maskColor }) => {
+  await page.evaluate(({ secrets, maskColor, MONTHS }) => {
     const patterns = [
       ...secrets.map(s => new RegExp(s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')),
       /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,      // addresses
       /https?:\/\/\S+/g,                             // raw links with one-time tokens
       /\b\d{1,3}(?:\.\d{1,3}){3}\b/g,                // requester IP
-      /\b[A-Z][a-z]+, (?:New Zealand|Australia|United States|United Kingdom|Canada)\b/g // requester location
+      /\b[A-Z][a-z]+, (?:New Zealand|Australia|United States|United Kingdom|Canada)\b/g, // requester location
+      new RegExp(`\\b\\d{1,2} ${MONTHS} \\d{4},? \\d{1,2}:\\d{2}(?: UTC)?`, 'g'), // request time: 21 December 2026, 23:37 UTC
+      new RegExp(`\\b\\d{4} ${MONTHS} \\d{1,2},? \\d{1,2}:\\d{2}(?: UTC)?`, 'g')  // request time: 2026 December 21 23:50 UTC
     ];
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const nodes = [];
@@ -67,10 +70,13 @@ for (const file of readdirSync(samplesDir).filter(name => name.endsWith('.json')
         document.body.append(bar);
       }
     }
-  }, { secrets, maskColor: MASK_COLOR });
+  }, { secrets, maskColor: MASK_COLOR, MONTHS });
   const name = file.replace(/\.json$/, '.png');
   // Long unbroken links can widen the page; keep the reading width and the content's own height.
-  const height = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight));
+  const height = await page.evaluate(() => {
+    const bottoms = [...document.body.querySelectorAll('*')].map(el => el.getBoundingClientRect().bottom);
+    return Math.ceil(Math.min(document.documentElement.scrollHeight, Math.max(0, ...bottoms) + 16));
+  });
   await page.screenshot({
     path: join(outDir, name), fullPage: true, clip: { x: 0, y: 0, width: WIDTH, height }
   });
