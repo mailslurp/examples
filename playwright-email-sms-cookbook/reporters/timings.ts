@@ -1,7 +1,8 @@
 // Writes one CSV row per email or SMS wait (and one per test) when TIMINGS_FILE is set.
 // Tests record waits as annotations of type "wait", for example
 // "email verification code: waited 4273 ms, delivered 1618 ms after the action".
-import { appendFileSync, existsSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 import type { Reporter, TestCase, TestResult } from "@playwright/test/reporter";
 
 const header = "run,project,file,test,status,test_ms,wait_kind,wait_label,wait_ms,delivery_ms\n";
@@ -11,7 +12,9 @@ export default class TimingsReporter implements Reporter {
   private run = process.env.TIMINGS_RUN ?? new Date().toISOString();
 
   onBegin() {
-    if (this.file && !existsSync(this.file)) writeFileSync(this.file, header);
+    if (!this.file || existsSync(this.file)) return;
+    mkdirSync(dirname(this.file), { recursive: true });
+    writeFileSync(this.file, header);
   }
 
   onTestEnd(test: TestCase, result: TestResult) {
