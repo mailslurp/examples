@@ -1,0 +1,27 @@
+{
+  "name": "email-testing-api-comparison",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One Playwright signup test run against several email testing services through a small adapter.",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:unit": "playwright test --project=unit",
+    "loc": "node scripts/count-setup-lines.mjs",
+    "summary": "node scripts/summarize.mjs",
+    "mailpit:up": "docker compose up -d mailpit",
+    "mailpit:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "mailinator-client": "1.1.2",
+    "mailosaur": "11.2.0",
+    "mailslurp-client": "17.6.0",
+    "mailtrap": "6.3.1",
+    "nodemailer": "10.6.10"
+  }
+}

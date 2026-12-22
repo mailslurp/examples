@@ -1,0 +1,123 @@
+# Runs email-testing-api-comparison nightly: the same Playwright signup test against each email
+# testing service, sequentially and with 8 parallel workers, and keeps the timings as an artifact.
+#
+# Secrets (a service without its secrets is skipped, not failed):
+#   MailSlurp:  MAILSLURP_API_KEY (or API_KEY)
+#   Mailosaur:  MAILOSAUR_API_KEY, MAILOSAUR_SERVER_ID
+#   Mailtrap:   MAILTRAP_API_TOKEN, MAILTRAP_ACCOUNT_ID, MAILTRAP_SANDBOX_ID and either
+#               MAILTRAP_SANDBOX_ADDRESS or MAILTRAP_SMTP_USER + MAILTRAP_SMTP_PASSWORD
+#   testmail:   TESTMAIL_API_KEY, TESTMAIL_NAMESPACE
+#   Mailinator: MAILINATOR_API_TOKEN, MAILINATOR_DOMAIN
+# Mailpit needs no secrets: it runs as a service container next to the Northwind Tickets demo app.
+name: email-testing-api-comparison
+
+on:
+  schedule:
+    - cron: "41 15 * * *" # nightly
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "email-testing-api-comparison/**"
+      - ".github/workflows/email-testing-api-comparison.yml"
+  pull_request:
+    paths:
+      - "email-testing-api-comparison/**"
+      - ".github/workflows/email-testing-api-comparison.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: email-testing-api-comparison-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        service: [mailslurp, mailpit, mailosaur, mailtrap, testmail, mailinator]
+    services:
+      mailpit:
+        image: axllent/mailpit:v1.35.1
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      EMAIL_SERVICE: ${{ matrix.service }}
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      MAILPIT_URL: http://127.0.0.1:8025
+      MAILPIT_SMTP_PORT: 1025
+      MAILOSAUR_API_KEY: ${{ secrets.MAILOSAUR_API_KEY }}
+      MAILOSAUR_SERVER_ID: ${{ secrets.MAILOSAUR_SERVER_ID }}
+      MAILTRAP_API_TOKEN: ${{ secrets.MAILTRAP_API_TOKEN }}
+      MAILTRAP_ACCOUNT_ID: ${{ secrets.MAILTRAP_ACCOUNT_ID }}
+      MAILTRAP_SANDBOX_ID: ${{ secrets.MAILTRAP_SANDBOX_ID }}
+      MAILTRAP_SANDBOX_ADDRESS: ${{ secrets.MAILTRAP_SANDBOX_ADDRESS }}
+      MAILTRAP_SMTP_USER: ${{ secrets.MAILTRAP_SMTP_USER }}
+      MAILTRAP_SMTP_PASSWORD: ${{ secrets.MAILTRAP_SMTP_PASSWORD }}
+      TESTMAIL_API_KEY: ${{ secrets.TESTMAIL_API_KEY }}
+      TESTMAIL_NAMESPACE: ${{ secrets.TESTMAIL_NAMESPACE }}
+      MAILINATOR_API_TOKEN: ${{ secrets.MAILINATOR_API_TOKEN }}
+      MAILINATOR_DOMAIN: ${{ secrets.MAILINATOR_DOMAIN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: email-testing-api-comparison/package-lock.json
+      - name: Install the demo app (used by SMTP-only services)
+        if: hashFiles('auth-test-app/package-lock.json') != ''
+        run: npm ci
+        working-directory: auth-test-app
+      - name: Install
+        run: npm ci && npx playwright install --with-deps chromium
+        working-directory: email-testing-api-comparison
+      - name: Unit tests (no network)
+        run: npx playwright test --project=unit
+        working-directory: email-testing-api-comparison
+      - name: Adapter contract test
+        run: npx playwright test tests/contract.spec.ts --project=e2e
+        working-directory: email-testing-api-comparison
+      - name: Signup, 10 sequential runs
+        if: matrix.service != 'mailpit' || hashFiles('auth-test-app/server.js') != ''
+        run: npx playwright test tests/signup.spec.ts --project=e2e --repeat-each=10 --workers=1
+        working-directory: email-testing-api-comparison
+        env:
+          RUN_LABEL: sequential
+      - name: Signup, 8 parallel workers
+        if: matrix.service != 'mailpit' || hashFiles('auth-test-app/server.js') != ''
+        run: npx playwright test tests/signup.spec.ts --project=e2e --repeat-each=8 --workers=8
+        working-directory: email-testing-api-comparison
+        env:
+          RUN_LABEL: parallel-8
+      - uses: actions/setup-python@v5
+        if: matrix.service == 'mailpit' || (matrix.service == 'mailslurp' && env.MAILSLURP_API_KEY != '')
+        with:
+          python-version: "3.12"
+      - name: Python and curl examples
+        if: matrix.service == 'mailpit' || (matrix.service == 'mailslurp' && env.MAILSLURP_API_KEY != '')
+        run: |
+          python -m pip install -r python/requirements.txt
+          python python/read_code.py "$EMAIL_SERVICE"
+          ./curl/wait-for-email.sh "$EMAIL_SERVICE"
+        working-directory: email-testing-api-comparison
+      - name: Summarise
+        if: always()
+        run: |
+          node scripts/count-setup-lines.mjs
+          if [ -f results/runs.jsonl ]; then node scripts/summarize.mjs; fi
+        working-directory: email-testing-api-comparison
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: email-testing-api-comparison-${{ matrix.service }}
+          path: |
+            email-testing-api-comparison/results/
+            email-testing-api-comparison/playwright-report/
+          if-no-files-found: ignore
+          retention-days: 30
