@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["es2023", "dom"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node", "mocha", "@wdio/globals/types", "@wdio/mocha-framework"]
+  },
+  "include": ["wdio.conf.ts", "wdio.capture.conf.ts", "test/**/*.ts", "capture/**/*.ts"]
+}

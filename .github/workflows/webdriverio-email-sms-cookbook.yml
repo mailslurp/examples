@@ -1,0 +1,80 @@
+# Runs webdriverio-email-sms-cookbook nightly and on changes: sign-up email codes, magic links,
+# password resets, SMS codes, TOTP two-factor and receipt attachments against the auth-test-app
+# demo, plus a real Amazon Cognito sign-up email from MailSlurp's Playground, in headless Chrome.
+#
+# Secrets: MAILSLURP_API_KEY (or API_KEY). Optional MAILSLURP_SMS_API_KEY, for an account
+# with a US phone number, enables the real-SMS test on manual runs.
+name: webdriverio-email-sms-cookbook
+
+on:
+  schedule:
+    - cron: "53 14 * * *" # nightly
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - "webdriverio-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/webdriverio-email-sms-cookbook.yml"
+  pull_request:
+    paths:
+      - "webdriverio-email-sms-cookbook/**"
+      - "auth-test-app/**"
+      - ".github/workflows/webdriverio-email-sms-cookbook.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webdriverio-email-sms-cookbook-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  webdriverio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MAILSLURP_API_KEY: ${{ secrets.MAILSLURP_API_KEY || secrets.API_KEY }}
+      # Real texts only when someone starts the workflow by hand and the secret exists.
+      MAILSLURP_SMS_API_KEY: ${{ github.event_name == 'workflow_dispatch' && secrets.MAILSLURP_SMS_API_KEY || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            auth-test-app/package-lock.json
+            webdriverio-email-sms-cookbook/package-lock.json
+      - name: Install the cookbook and the demo app
+        run: npm run setup
+        working-directory: webdriverio-email-sms-cookbook
+      - name: Type-check and unit-test the message helpers
+        run: npm run typecheck && npm run test:unit
+        working-directory: webdriverio-email-sms-cookbook
+      # Chrome is preinstalled on ubuntu-latest; WebdriverIO fetches the matching chromedriver.
+      # wdio.conf.ts starts the demo app in onPrepare and stops it in onComplete.
+      - name: Run the recipes
+        run: npx wdio run wdio.conf.ts
+        working-directory: webdriverio-email-sms-cookbook
+        env:
+          TIMINGS_FILE: ${{ github.workspace }}/webdriverio-email-sms-cookbook/timings/ci.csv
+          TIMINGS_RUN: ${{ github.run_id }}
+      - name: Summarise email and SMS wait times
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -f timings/ci.csv ]; then
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            node scripts/summarise-timings.mjs timings/ci.csv >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+        working-directory: webdriverio-email-sms-cookbook
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: webdriverio-screenshots-logs
+          path: |
+            webdriverio-email-sms-cookbook/output/
+            webdriverio-email-sms-cookbook/timings/
+          retention-days: 14
+          if-no-files-found: ignore
