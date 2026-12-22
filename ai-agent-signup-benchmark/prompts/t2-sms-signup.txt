@@ -1,0 +1,9 @@
+You are testing the sign-up flow of a website.
+
+You have two sets of tools:
+- a web browser, through the Playwright tools
+- the phone number {{PHONE}}, which can receive text messages, through the MailSlurp tools
+
+Create a new account on {{SITE}} with the phone number {{PHONE}} and the password {{PASSWORD}}. If the site asks you to verify the phone number, do so. Then sign in with the new account to show that it works.
+
+Finish with a short report of what you did. The last line of your report must be exactly "RESULT: SUCCESS" if you signed in to the confirmed account, or "RESULT: FAILURE" if you did not.

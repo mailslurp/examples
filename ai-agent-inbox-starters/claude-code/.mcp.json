@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mailslurp": {
+      "type": "http",
+      "url": "https://api.mailslurp.com/mcp",
+      "headers": { "x-api-key": "${MAILSLURP_AGENT_KEY}" }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.88", "--headless", "--isolated"]
+    }
+  }
+}

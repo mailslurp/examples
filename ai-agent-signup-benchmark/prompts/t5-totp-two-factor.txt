@@ -1,0 +1,9 @@
+You are testing the two-factor authentication flow of a website.
+
+You have two sets of tools:
+- a web browser, through the Playwright tools
+- an authenticator app that stores one-time code generators, through the MailSlurp tools
+
+You have an account on {{SITE}} with the email address {{EMAIL}} and the password {{PASSWORD}}. Sign in and turn on two-factor authentication with the authenticator app. Then sign out, and sign in again, completing the two-factor check.
+
+Finish with a short report of what you did. The last line of your report must be exactly "RESULT: SUCCESS" if you signed in again with two-factor authentication, or "RESULT: FAILURE" if you did not.

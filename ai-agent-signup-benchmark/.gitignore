@@ -1,0 +1,5 @@
+node_modules/
+.env
+# Run folders hold transcripts, inbox contents and throwaway passwords. Keep them private.
+runs/
+results/

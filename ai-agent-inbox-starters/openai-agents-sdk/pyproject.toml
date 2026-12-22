@@ -1,0 +1,6 @@
+[project]
+name = "mailslurp-openai-agents-starter"
+version = "0.1.0"
+description = "An OpenAI Agents SDK agent with its own MailSlurp inbox and phone number, plus a browser."
+requires-python = ">=3.11"
+dependencies = ["openai-agents==0.29.0"]

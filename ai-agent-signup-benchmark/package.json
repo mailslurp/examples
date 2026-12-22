@@ -1,0 +1,25 @@
+{
+  "name": "ai-agent-signup-benchmark",
+  "private": true,
+  "type": "module",
+  "description": "Measure how reliably AI agents complete sign-ups that need an email or SMS verification code, using MailSlurp inboxes and phone numbers through MCP.",
+  "scripts": {
+    "bench": "tsx src/run.ts",
+    "summarise": "tsx src/summarise.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test src/*.test.ts"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@playwright/mcp": "0.0.88",
+    "mailslurp-client": "17.6.0",
+    "playwright": "1.66.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.9.0"
+  }
+}

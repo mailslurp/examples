@@ -1,0 +1,14 @@
+# Add this to ~/.codex/config.toml (or a project's .codex/config.toml) to give Codex a MailSlurp
+# inbox and phone number in every session. Export MAILSLURP_AGENT_KEY before starting Codex.
+#
+# The name mailslurp_agent keeps the key separate from any OAuth sign-in you made for a server
+# called mailslurp (Codex stores those per server name and would use them instead of the header).
+
+[mcp_servers.mailslurp_agent]
+url = "https://api.mailslurp.com/mcp"
+env_http_headers = { "x-api-key" = "MAILSLURP_AGENT_KEY" }
+
+[mcp_servers.playwright]
+command = "npx"
+args = ["-y", "@playwright/mcp@0.0.88", "--headless", "--isolated"]
+startup_timeout_sec = 60

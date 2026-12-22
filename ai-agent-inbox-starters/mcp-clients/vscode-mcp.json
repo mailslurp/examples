@@ -1,0 +1,22 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "mailslurp-agent-key",
+      "description": "MailSlurp scoped agent key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "mailslurp": {
+      "type": "http",
+      "url": "https://api.mailslurp.com/mcp",
+      "headers": { "x-api-key": "${input:mailslurp-agent-key}" }
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["@playwright/mcp@0.0.88"]
+    }
+  }
+}

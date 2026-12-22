@@ -1,0 +1,9 @@
+You are testing the sign-in flow of a website.
+
+You have two sets of tools:
+- a web browser, through the Playwright tools
+- the email inbox {{EMAIL}}, through the MailSlurp tools
+
+You already have an account on {{SITE}} with the email address {{EMAIL}}. Sign in to it without a password, by asking the site to email you a sign-in link. Then open the account page to show that you are signed in.
+
+Finish with a short report of what you did. The last line of your report must be exactly "RESULT: SUCCESS" if you signed in to the account, or "RESULT: FAILURE" if you did not.
