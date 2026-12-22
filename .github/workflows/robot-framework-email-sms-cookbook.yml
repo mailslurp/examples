@@ -68,6 +68,10 @@ jobs:
           python -m venv .venv
           .venv/bin/pip install -r requirements.txt
           .venv/bin/rfbrowser init --with-deps chromium
+      # A cached virtualenv has Chromium but not the system libraries it needs on a fresh runner.
+      - name: Install Chromium's system libraries
+        if: steps.venv.outputs.cache-hit == 'true'
+        run: sudo env "PATH=$PATH" .venv/lib/python*/site-packages/Browser/wrapper/node_modules/.bin/playwright install-deps chromium
       - name: Unit-test the message keywords
         run: .venv/bin/robot --outputdir results/unit unit
       # Parses every suite and resolves every keyword, including the gated real-SMS test,
