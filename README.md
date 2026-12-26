@@ -15,6 +15,7 @@ Use MailSlurp when your tests need real, private inboxes and phone numbers: each
 | Test sign-up, password reset and magic-link emails in Playwright | [playwright-email-testing](./playwright-email-testing) | [Playwright email testing](https://www.mailslurp.com/blog/playwright-email-testing/) |
 | Test email flows in Cypress | [cypress-email-testing-starter](./cypress-email-testing-starter) | [Cypress email testing](https://www.mailslurp.com/blog/cypress-email-testing/) |
 | Test SMS two-factor login with a real phone number | [playwright-sms-2fa-real-number](./playwright-sms-2fa-real-number) | [SMS OTP testing](https://www.mailslurp.com/guides/sms-otp-testing/) |
+| Test a Laravel password reset through a database queue and retry | [laravel-queued-sandbox](./laravel-queued-sandbox) | [SMTP sandbox](https://www.mailslurp.com/product/email-sandbox/) |
 | Render email templates on real email clients in CI | [email-rendering-ci](./email-rendering-ci) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
 | Comment real-client screenshots on pull requests that change your emails | [email-preview-action](./email-preview-action) | [Device previews](https://www.mailslurp.com/docs/device-renders/) |
 | Check a receipt before sending | [Next.js](./nextjs-device-previews), [Laravel Blade](./laravel-device-previews), [Rails Action Mailer](./rails-device-previews) | [Cursor, Codex and Claude Code](./email-preview-recipes) |
