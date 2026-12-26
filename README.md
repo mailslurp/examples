@@ -147,6 +147,7 @@ Use MailSlurp when your tests need real, private inboxes and phone numbers: each
 - [telnet-imap-smtp-sh](./telnet-imap-smtp-sh)
 - [totp-mfa-auth0-selenium](./totp-mfa-auth0-selenium)
 - [uipath-email-otp-test](./uipath-email-otp-test)
+- [vercel-preview-sandbox](./vercel-preview-sandbox)
 - [visualbasic](./visualbasic)
 - [wait-for-methods-vitest](./wait-for-methods-vitest)
 

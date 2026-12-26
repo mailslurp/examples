@@ -1,5 +1,7 @@
 # Test a Supabase magic link with a real inbox and Playwright
 
+**Testing preview builds?** [Run two Supabase Auth instances with Playwright and an SMTP sandbox](PREVIEW-TESTING.md). It covers expired links, retry, recovery and isolation. The staging example below uses delivered mail.
+
 A new user and a returning user can enter the same address on the same sign-in form and receive different messages. Supabase can send a signup confirmation for the first request. After the account exists, it sends a magic link. A test that creates a fresh address every time can pass for weeks without checking the message your returning users receive.
 
 This example takes one address through both journeys. Playwright requests the link from a small browser app. MailSlurp gives the test its own email address and lets it read the delivered message from Node. After each click, the app asks Supabase who is signed in, then does it again after a reload. A separate browser context opens the same app to check that a visitor without the session still sees the sign-in form.

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Northstar Coffee · Order preview</title>
+<style>
+  :root { font: 16px/1.55 system-ui,sans-serif; background:#f5f3ef; color:#163a2f }
+  main { max-width:28rem; margin:12vh auto; background:white; border-radius:1rem; overflow:hidden; border:1px solid #dad8cf }
+  header { display:flex; align-items:center; justify-content:space-between; background:#174b3b; color:white; padding:1.4rem 2rem; font-size:.9rem }
+  section { padding:2rem }
+  h1 { margin:0 0 1.25rem; font:2rem Georgia,serif }
+  p:not([hidden]) { display:flex; align-items:center; justify-content:space-between; padding:1rem 0; border-top:1px solid #e6e4db; margin:0; gap:1rem }
+  small { color:#51635d }
+</style>
+<main>
+  <header><b>✳ &nbsp; Northstar Coffee</b> Preview</header>
+  <section>
+    <h1>Open a test receipt</h1>
+    <p hidden>Colombia · Single origin <b>250 g</b></p>
+    <small>Test order only. No payment or shipment.</small>
+  </section>
+</main>
+<script>
+  const order = new URLSearchParams(location.search).get('order');
+  if (/^[0-9a-f]{8}$/.test(order)) {
+    document.querySelector('h1').textContent = 'Order #' + order;
+    document.querySelector('p').hidden = false;
+  }
+</script>
+</html>
