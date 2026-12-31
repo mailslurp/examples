@@ -29,13 +29,14 @@ assert.equal(definition.swagger, '2.0');
 assert.deepEqual(definition.schemes, ['https']);
 assert.deepEqual(definition.securityDefinitions.apiKey, { type: 'apiKey', in: 'header', name: 'x-api-key' });
 assert.deepEqual(definition.security, [{ apiKey: [] }]);
-for (const [action, inputs, outputs] of [
-  [createAction, ['expiresIn'], ['id', 'emailAddress']],
-  [waitAction, ['inboxId', 'timeout', 'since'], ['id', 'to', 'subject', 'createdAt']],
+for (const [action, status, inputs, outputs] of [
+  [createAction, 201, ['expiresIn'], ['id', 'emailAddress']],
+  [waitAction, 200, ['inboxId', 'timeout', 'since'], ['id', 'to', 'subject', 'createdAt']],
 ]) {
   assert.deepEqual(action.parameters.filter(p => p.required && p.in === 'query').map(p => p.name), inputs);
-  assert.deepEqual(Object.keys(action.responses['200'].schema.properties), outputs);
+  assert.deepEqual(Object.keys(action.responses[status].schema.properties), outputs);
 }
+assert.ok(waitAction.responses[408], 'Missing receipt timeout response');
 if (process.argv.includes('--check')) {
   console.log('PASS: connector security, required inputs and receipt outputs match the example.');
   process.exit(0);
@@ -44,7 +45,7 @@ if (!key) throw new Error('Set MAILSLURP_API_KEY to a QA workspace key.');
 
 async function freshInbox() {
   const response = await request('POST', create, { expiresIn: 600000 });
-  assert.ok(response.ok, 'Inbox creation returned HTTP ' + response.status);
+  assert.equal(response.status, 201, 'Inbox creation returned HTTP ' + response.status);
   const inbox = await response.json();
   assert.ok(inbox.id && inbox.emailAddress);
   return inbox;

@@ -3,7 +3,7 @@
   "info": {
     "title": "MailSlurp QA receipts",
     "description": "Create an expiring test inbox and wait for the notification delivered to it.",
-    "version": "1.0"
+    "version": "1.1"
   },
   "host": "api.mailslurp.com",
   "basePath": "/",
@@ -44,8 +44,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Successful response",
+          "201": {
+            "description": "Receipt inbox created",
             "schema": {
               "type": "object",
               "properties": {
@@ -120,6 +120,9 @@
                 }
               }
             }
+          },
+          "408": {
+            "description": "No matching notification arrived before the timeout."
           }
         }
       }
